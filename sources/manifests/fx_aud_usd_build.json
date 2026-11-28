@@ -4,11 +4,11 @@
   "alias": "AUDUSD",
   "quote_convention": "USD per 1 AUD",
   "build_timestamp_utc": "2026-11-14T02:02:12.947060+00:00",
-  "row_count": 14453,
+  "row_count": 14454,
   "first_date": "1970-01-02",
-  "last_date": "2026-11-26",
+  "last_date": "2026-11-27",
   "csv_path": "data/processed/fx_aud_usd.csv",
-  "csv_sha256": "c83f3ffa422ce810aa39ab0ad61802ffb0a059f8dd10af7a34026986f0421b3b",
+  "csv_sha256": "6e8a52bf6e9711139c234cb4e860616f09f82c5f73d02e8336b033d28ef3e832",
   "parquet_written": true,
   "quality_flags": [
     "model_sterling_peg_cross_from_bis_gbp_usd",
@@ -63,10 +63,10 @@
     "max_relative_difference": "3.279E-7"
   },
   "notes": "Spot exchange rate. Adj Close equals Close; the series carries no interest income.",
-  "last_incremental_update_utc": "2026-11-27T22:44:06.856097+00:00",
+  "last_incremental_update_utc": "2026-11-28T21:45:25.720064+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-11-10",
-    "requested_end_date": "2026-11-26",
+    "overlap_anchor": "2026-11-11",
+    "requested_end_date": "2026-11-27",
     "recent_sources": {
       "ECB_EUROFXREF": {
         "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
@@ -74,7 +74,7 @@
         "sha256": "5100374d7fe6f8cd5dd552f077341d41578464ad4d33a7a6d8d0cf02c0950ab4",
         "first_date": "1999-01-04",
         "last_date": "2026-11-27",
-        "accessed_at_utc": "2026-11-27T22:44:06.556911+00:00"
+        "accessed_at_utc": "2026-11-28T21:45:25.311828+00:00"
       }
     }
   }
