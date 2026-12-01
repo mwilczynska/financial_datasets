@@ -16,4 +16,4 @@ DBC,USD,2006-02-06,2026-11-27,9,1,8,0,cash_paying,unavailable
 SSO,USD,2006-06-21,2026-11-27,71,46,25,0,cash_paying,available
 WLDU,USD,2026-03-10,2026-11-27,0,0,0,0,cash_paying,vendor_only_no_issuer_history
 UST,USD,2010-02-02,2026-11-27,51,48,3,0,cash_paying,available
-UBT,USD,2010-01-21,2026-11-27,49,42,7,1,cash_paying,available
+UBT,USD,2010-01-21,2026-11-27,49,42,7,6,cash_paying,available
