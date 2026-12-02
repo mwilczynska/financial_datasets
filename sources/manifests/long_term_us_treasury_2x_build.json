@@ -9,13 +9,13 @@
   "observed_etf": "UBT",
   "reference_fund": "ProShares Ultra 20+ Year Treasury",
   "build_timestamp_utc": "2026-10-31T17:57:07.122573+00:00",
-  "row_count": 14289,
+  "row_count": 14291,
   "first_date": "1970-01-02",
-  "last_date": "2026-11-27",
+  "last_date": "2026-12-01",
   "synthetic_rows": 10050,
   "observed_etf_rows": 4217,
   "csv_path": "data/processed/long_term_us_treasury_2x.csv",
-  "csv_sha256": "0f30d349e4a67535b91b27a302d2bf97837ea0e10ed27f3c91ffe591c1876ff6",
+  "csv_sha256": "05cbf8ae292c9424edc7f228b46dedb2ee11619389f69a6c23df32918ff0dc22",
   "parquet_written": true,
   "quality_flags": [
     "model_2x_daily_reset_synthetic_from_ltt_total_return_minus_financing_and_ubt_fee",
@@ -32,17 +32,17 @@
     "etf_inception": "2010-01-21"
   },
   "notes": "Synthetic 2x daily-reset total-return NAV: lev_ret = 2*LTT_total_return - 1*(^IRX/100+-0.0035)*days/360 - 0.0095*days/365. Close == Adj Close. Model-derived, not observed UBT history.",
-  "last_incremental_update_utc": "2026-11-28T21:45:42.835819+00:00",
+  "last_incremental_update_utc": "2026-12-02T12:29:39.631175+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-11-25",
-    "requested_end_date": "2026-11-27",
+    "overlap_anchor": "2026-11-27",
+    "requested_end_date": "2026-12-01",
     "recent_sources": {
       "UBT": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/UBT",
         "path": "sources/raw/incremental/long_term_us_treasury_2x_ubt.json",
-        "sha256": "9f92a9881d3b25d78581fe085dc4e5da7d4d6c15375cd96bce1b040cc3d555eb",
-        "first_date": "2026-10-27",
-        "last_date": "2026-11-27"
+        "sha256": "53750eb3394e212117c5dd92220d9aeb5e371010b42a28d403ce17feea11c39c",
+        "first_date": "2026-10-29",
+        "last_date": "2026-12-01"
       }
     }
   }

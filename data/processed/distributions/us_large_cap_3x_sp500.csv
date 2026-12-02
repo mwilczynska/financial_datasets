@@ -14348,3 +14348,5 @@ Date,Asset,Currency,Unit Price USD,Total Return,Distribution Return,Return Ex Di
 2026-11-24,USLCAP3X,USD,22947.61056829,-0.0151995969,0,-0.0151995969,0,0,0,0,observed,observed_no_vendor_cash_event,
 2026-11-25,USLCAP3X,USD,22729.65591861,-0.0094979235,0,-0.0094979235,0,0,0,0,observed,observed_no_vendor_cash_event,
 2026-11-27,USLCAP3X,USD,23852.51580664,0.0494006549,0,0.0494006549,0,0,0,0,observed,observed_no_vendor_cash_event,
+2026-11-30,USLCAP3X,USD,24181.39571142,0.0137880594,0,0.0137880594,0,0,0,0,observed,observed_no_vendor_cash_event,
+2026-12-01,USLCAP3X,USD,24874.18267536,0.0286495855,0,0.0286495855,0,0,0,0,observed,observed_no_vendor_cash_event,
