@@ -14349,3 +14349,4 @@ Date,Asset,Currency,Unit Price USD,Total Return,Distribution Return,Return Ex Di
 2026-11-27,GLBOND2X,USD,794.10578484,-0.0045886675,0,-0.0045886675,0,0,0,0,modeled,modeled_no_scheduled_payout,usd_cash_v1:c85300c888bc
 2026-11-30,GLBOND2X,USD,793.27790216,-0.0010425345,0,-0.0010425345,0,0,0,0,modeled,modeled_no_scheduled_payout,usd_cash_v1:c85300c888bc
 2026-12-01,GLBOND2X,USD,778.7359302,-0.0183314976,0,-0.0183314976,0,0,0,0,modeled,modeled_no_scheduled_payout,usd_cash_v1:c85300c888bc
+2026-12-02,GLBOND2X,USD,779.56071193,0.0010591289,0,0.0010591289,0,0,0,0,modeled,modeled_no_scheduled_payout,usd_cash_v1:c85300c888bc

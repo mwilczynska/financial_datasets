@@ -4,11 +4,11 @@
   "alias": "GBPUSD",
   "quote_convention": "USD per 1 GBP",
   "build_timestamp_utc": "2026-11-14T01:57:07.987901+00:00",
-  "row_count": 14468,
+  "row_count": 14469,
   "first_date": "1970-01-02",
-  "last_date": "2026-12-01",
+  "last_date": "2026-12-02",
   "csv_path": "data/processed/fx_gbp_usd.csv",
-  "csv_sha256": "a7932807fc3cd993699695f91eae3588ea6154ccdfd6f2f19fc12a26ee4f0afc",
+  "csv_sha256": "087fa3367d950d859e1335f820cf0232548ad9f88e97cc0bc2b5c3a5dcf584e6",
   "parquet_written": true,
   "quality_flags": [
     "observed_bis_daily_gbp_usd",
@@ -44,18 +44,18 @@
     "max_relative_difference": "8.002E-7"
   },
   "notes": "Spot exchange rate. Adj Close equals Close; the series carries no interest income.",
-  "last_incremental_update_utc": "2026-12-02T12:29:24.240447+00:00",
+  "last_incremental_update_utc": "2026-12-03T16:37:51.208831+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-11-12",
-    "requested_end_date": "2026-12-01",
+    "overlap_anchor": "2026-11-16",
+    "requested_end_date": "2026-12-02",
     "recent_sources": {
       "ECB_EUROFXREF": {
         "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
         "path": "sources/raw/incremental/fx_gbp_usd_ecb_eurofxref_hist.zip",
-        "sha256": "a38f07dbc8fe467f8be0b93a5518e07193dbe2f1f7846f17af242e1355d99401",
+        "sha256": "1e90d502b63226955d03f7a082489577b843144d8efd78e1e1af90617764fdb3",
         "first_date": "1999-01-04",
-        "last_date": "2026-12-01",
-        "accessed_at_utc": "2026-12-02T12:29:23.763381+00:00"
+        "last_date": "2026-12-03",
+        "accessed_at_utc": "2026-12-03T16:37:50.856859+00:00"
       }
     }
   }
