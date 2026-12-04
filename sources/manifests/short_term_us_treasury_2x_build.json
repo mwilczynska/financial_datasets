@@ -9,13 +9,13 @@
   "observed_etf": null,
   "reference_fund": "none (modeled with ProShares UST parameters)",
   "build_timestamp_utc": "2026-10-31T17:56:55.998148+00:00",
-  "row_count": 14276,
+  "row_count": 14277,
   "first_date": "1970-01-02",
-  "last_date": "2026-12-02",
+  "last_date": "2026-12-03",
   "synthetic_rows": 14251,
   "observed_etf_rows": 0,
   "csv_path": "data/processed/short_term_us_treasury_2x.csv",
-  "csv_sha256": "f2800a0911809ce7516ca7afab0a8e705f9c04d45fce1db01e639b6d3daab768",
+  "csv_sha256": "1d15fc8273d39ab4f85ac2d735a20d7a68009546087fd3b71e7486bd5e824835",
   "parquet_written": true,
   "quality_flags": [
     "model_2x_daily_reset_synthetic_from_stt_total_return_minus_financing_and_proshares_treasury_style_fee"
@@ -25,17 +25,17 @@
     "etf_inception": null
   },
   "notes": "Synthetic 2x daily-reset total-return NAV: lev_ret = 2*STT_total_return - 1*(^IRX/100+-0.0033)*days/360 - 0.0095*days/365. Close == Adj Close. Model-derived, not observed fund history; no 2x fund exists.",
-  "last_incremental_update_utc": "2026-12-03T16:38:00.525116+00:00",
+  "last_incremental_update_utc": "2026-12-04T22:01:45.249984+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-12-01",
-    "requested_end_date": "2026-12-02",
+    "overlap_anchor": "2026-12-02",
+    "requested_end_date": "2026-12-03",
     "recent_sources": {
       "^IRX": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIRX",
         "path": "sources/raw/incremental/short_term_us_treasury_2x_irx.json",
-        "sha256": "87ab5360895406e3ace0819857e12cc3ea7a338e5cdd40e17c8c1cdb2e22bc65",
-        "first_date": "2026-11-02",
-        "last_date": "2026-12-02"
+        "sha256": "3da41d5938ddee8e51b01bcbb32c27c9b25bf260a0029ab2855514614a833149",
+        "first_date": "2026-11-03",
+        "last_date": "2026-12-03"
       }
     }
   }
