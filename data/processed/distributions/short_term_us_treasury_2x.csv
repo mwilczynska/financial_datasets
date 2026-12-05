@@ -14276,3 +14276,4 @@ Date,Asset,Currency,Unit Price USD,Total Return,Distribution Return,Return Ex Di
 2026-12-01,STT2X,USD,793.87030619,-0.0099460984,0,-0.0099460984,0,0,0,0,modeled,modeled_no_scheduled_payout,usd_cash_v1:c85300c888bc
 2026-12-02,STT2X,USD,793.37263104,-0.0006268973,0,-0.0006268973,0,0,0,0,modeled,modeled_no_scheduled_payout,usd_cash_v1:c85300c888bc
 2026-12-03,STT2X,USD,793.07073696,-0.0003805199,0,-0.0003805199,0,0,0,0,modeled,modeled_no_scheduled_payout,usd_cash_v1:c85300c888bc
+2026-12-04,STT2X,USD,795.70253063,0.0033184854,0,0.0033184854,0,0,0,0,modeled,modeled_no_scheduled_payout,usd_cash_v1:c85300c888bc
