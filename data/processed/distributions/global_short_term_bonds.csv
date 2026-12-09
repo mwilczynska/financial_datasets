@@ -14352,3 +14352,4 @@ Date,Asset,Currency,Unit Price USD,Total Return,Distribution Return,Return Ex Di
 2026-12-02,GLSTBOND,USD,545.28559627,-0.000308227,0,-0.000308227,0,0,0,1.07323027651,observed,observed_no_vendor_cash_event,
 2026-12-03,GLSTBOND,USD,544.4854925,-0.0014673114,0,-0.0014673114,0,0,0,1.07323027651,observed,observed_no_vendor_cash_event,
 2026-12-04,GLSTBOND,USD,545.3136729,0.001521033,0,0.001521033,0,1.07323027651,0,-0,observed,observed_no_vendor_cash_event,
+2026-12-07,GLSTBOND,USD,546.12599734,0.0014896462,0,0.0014896462,0,0,0,-0,observed,observed_no_vendor_cash_event,
