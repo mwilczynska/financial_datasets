@@ -3,11 +3,11 @@
   "asset_name": "Unhedged Global Short-Term (1-3yr) Government Bonds Total-Return Proxy",
   "alias": "GLSTBOND",
   "build_timestamp_utc": "2026-07-23T02:34:03.407741+00:00",
-  "row_count": 14356,
+  "row_count": 14357,
   "first_date": "1970-01-02",
-  "last_date": "2026-12-09",
+  "last_date": "2026-12-10",
   "csv_path": "data/processed/global_short_term_bonds.csv",
-  "csv_sha256": "4ec801b92ba946efef4b54d5fe2d8e1bf880dae895f09989582bb37ccc840b0b",
+  "csv_sha256": "b1a0a2f728b1a6dd9dac915316e98c37970728345908c5c544ea3dba4bd1e9ed",
   "parquet_written": true,
   "quality_flags": [
     "model_direct_daily_fx_2y_yield_global_short_govt_bond_unhedged_net_of_fee",
@@ -73,31 +73,31 @@
     "year": 2026,
     "weight": "0.4631379278994452669217428412472860334023"
   },
-  "last_incremental_update_utc": "2026-12-10T05:04:45.119326+00:00",
+  "last_incremental_update_utc": "2026-12-11T07:09:11.749063+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-11-20",
-    "requested_end_date": "2026-12-09",
+    "overlap_anchor": "2026-12-09",
+    "requested_end_date": "2026-12-10",
     "recent_sources": {
       "SHY": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/SHY",
         "path": "sources/raw/incremental/global_short_term_bonds_shy.json",
-        "sha256": "b64d70ec3f946c57213227210ed5c3c9b834e7d72a1cc15a539e44d03f8fce38",
-        "first_date": "2026-11-06",
-        "last_date": "2026-12-09"
+        "sha256": "376ab7768424d4dd56c7f29020d4ebddf30d730874ba676b2bbee4b41b4182d1",
+        "first_date": "2026-11-10",
+        "last_date": "2026-12-10"
       },
       "ISHG": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/ISHG",
         "path": "sources/raw/incremental/global_short_term_bonds_ishg.json",
-        "sha256": "d45521f4a338c57ce3122051711a308086ce1f9eb527340b129fe639d8446b88",
-        "first_date": "2026-11-06",
-        "last_date": "2026-12-09"
+        "sha256": "2f842dc9c362cb852f85a1f8860f1ddb4ebbdb12aa63867a78080a835598da31",
+        "first_date": "2026-11-10",
+        "last_date": "2026-12-10"
       },
       "BWZ": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/BWZ",
         "path": "sources/raw/incremental/global_short_term_bonds_bwz.json",
-        "sha256": "5fbc949ff514c85d0c2b8e01da3cde6a441b97480472019ef85abf66e5f50c65",
-        "first_date": "2026-11-06",
-        "last_date": "2026-12-09"
+        "sha256": "70797b6906b4e9e965b343f153ef8f5783294512ddb48d3fcdaba6f7d59007ae",
+        "first_date": "2026-11-10",
+        "last_date": "2026-12-10"
       }
     }
   }

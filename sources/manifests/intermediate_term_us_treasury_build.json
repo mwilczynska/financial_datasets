@@ -3,11 +3,11 @@
   "asset_name": "Intermediate-Term U.S. Treasury / IEF-like Total Return",
   "source": "Federal Reserve nominal yield curve; Yahoo Finance chart API (VFITX and IEF adjusted close)",
   "build_timestamp_utc": "2026-07-23T02:33:18.408502+00:00",
-  "row_count": 14281,
+  "row_count": 14282,
   "first_date": "1970-01-02",
-  "last_date": "2026-12-09",
+  "last_date": "2026-12-10",
   "csv_path": "data/processed/intermediate_term_us_treasury.csv",
-  "csv_sha256": "ba1d59beec5d6f1485ae41af7e03421589635a9e06010d75490dfba9041763e2",
+  "csv_sha256": "0cf78e7fbcaaac63c078889ad3926cc5e495063fc74aaf66c8f5f10e3106ef47",
   "parquet_written": true,
   "quality_flags": [
     "model_fed_yield_curve_8pt5y_par_treasury_total_return",
@@ -15,17 +15,17 @@
     "observed_yahoo_vfitx_intermediate_treasury_total_return_proxy"
   ],
   "notes": "IEF-like intermediate Treasury total-return proxy. Federal Reserve nominal yield curves are used for a synthetic 8.5-year par Treasury segment before VFITX; VFITX is used before IEF daily history is available.",
-  "last_incremental_update_utc": "2026-12-10T05:04:31.778365+00:00",
+  "last_incremental_update_utc": "2026-12-11T07:09:00.688896+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-11-20",
-    "requested_end_date": "2026-12-09",
+    "overlap_anchor": "2026-12-09",
+    "requested_end_date": "2026-12-10",
     "recent_sources": {
       "IEF": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/IEF",
         "path": "sources/raw/incremental/intermediate_term_us_treasury_ief.json",
-        "sha256": "e897668989371da7b57cefd2cbabfce11ee2c55ba0461eaa7affd445e667878e",
-        "first_date": "2026-11-06",
-        "last_date": "2026-12-09"
+        "sha256": "d843b6c38e9d81bb57782e27b7c2cbe7cec022a4e681e0811e3df647cb662ed6",
+        "first_date": "2026-11-10",
+        "last_date": "2026-12-10"
       }
     }
   }
