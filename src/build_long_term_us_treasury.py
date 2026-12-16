@@ -15,8 +15,10 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import requests
 
 try:
+    from .treasury_model import flat_yield_discount, step_returns
     from .historical_sources import load_historical_source, read_json, source_record, validate_dated_rows, validate_yahoo_chart, write_json
 except ImportError:  # direct script execution
+    from treasury_model import flat_yield_discount, step_returns
     from historical_sources import load_historical_source, read_json, source_record, validate_dated_rows, validate_yahoo_chart, write_json
 
 
@@ -192,34 +194,6 @@ def fitted_zero_rate(curve: dict[str, float | str], maturity: float) -> float:
     return value / 100.0
 
 
-def price_coupon_bond_from_zero_curve(curve: dict[str, float | str], coupon_rate: float, maturity_years: float) -> float:
-    coupon = coupon_rate / 2.0 * 100.0
-    periods = max(1, int(math.ceil(maturity_years * 2)))
-    price = 0.0
-    for period in range(1, periods + 1):
-        cashflow_time = min(period / 2.0, maturity_years)
-        cashflow = coupon
-        if period == periods:
-            cashflow += 100.0
-        zero_rate = interpolated_zero_rate(curve, cashflow_time)
-        price += cashflow * math.exp(-zero_rate * cashflow_time)
-    return price
-
-
-def price_coupon_bond_at_flat_yield(coupon_rate: float, yield_rate: float, maturity_years: float) -> float:
-    """Price a semi-annual coupon bond at a single flat yield (all cashflows discounted at yield_rate)."""
-    coupon = coupon_rate / 2.0 * 100.0
-    periods = max(1, int(math.ceil(maturity_years * 2)))
-    price = 0.0
-    for period in range(1, periods + 1):
-        cashflow_time = min(period / 2.0, maturity_years)
-        cashflow = coupon
-        if period == periods:
-            cashflow += 100.0
-        price += cashflow * math.exp(-yield_rate * cashflow_time)
-    return price
-
-
 def stable_long_yield(day: str, curve: dict[str, float | str], tyx_by_date: dict[str, float]) -> float:
     """
     Return the best available stable long-end Treasury yield for the given day.
@@ -258,6 +232,7 @@ def build_fed_synthetic_rows(
     eligible = [row for row in fed_rows if str(row["Date"]) < stop_before]
     rows: dict[str, dict[str, float | str]] = {}
     previous_yield: float | None = None
+    previous_day = ""
     close_level = 100.0
     adjusted_level = 100.0
     for curve in eligible:
@@ -266,20 +241,22 @@ def build_fed_synthetic_rows(
         if previous_yield is None:
             rows[day] = {"Date": day, "Close": close_level, "Adj Close": adjusted_level}
         else:
-            coupon_rate = previous_yield
-            # previous_price is NOT 100 in continuous compounding even when coupon=yield; compute explicitly
-            previous_price = price_coupon_bond_at_flat_yield(coupon_rate, coupon_rate, SYNTHETIC_MATURITY_YEARS)
-            current_maturity = SYNTHETIC_MATURITY_YEARS - 1.0 / 365.25
-            current_price = price_coupon_bond_at_flat_yield(coupon_rate, current_yield, current_maturity)
-            coupon_carry = coupon_rate * 100.0 / 365.25
-            close_level *= current_price / previous_price
-            adjusted_level *= (current_price + coupon_carry) / previous_price
+            elapsed_days = (date.fromisoformat(day) - date.fromisoformat(previous_day)).days
+            price_return, total_return = step_returns(
+                flat_yield_discount(previous_yield),
+                flat_yield_discount(current_yield),
+                SYNTHETIC_MATURITY_YEARS,
+                elapsed_days,
+            )
+            close_level *= 1.0 + price_return
+            adjusted_level *= 1.0 + total_return
             rows[day] = {
                 "Date": day,
                 "Close": close_level,
                 "Adj Close": adjusted_level,
             }
         previous_yield = current_yield
+        previous_day = day
     return rows
 
 
@@ -428,13 +405,8 @@ def write_build_metadata(path: Path, rows: list[dict[str, str]], csv_path: Path,
     path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
 
 
-def main() -> None:
-    args = parse_args()
-    root = Path(args.root)
-    end_date = date.fromisoformat(args.end_date)
-    raw_dir = root / "sources" / "raw"
-    raw_dir.mkdir(parents=True, exist_ok=True)
-
+def load_fed_curve(raw_dir: Path, refresh: bool = False) -> tuple[str, str, Path]:
+    """Return the validated Fed nominal curve CSV, its cache mode and cache path."""
     fed_path = raw_dir / f"{ASSET_ID}_fed_nominal_yield_curve.csv"
     fed_csv, fed_mode = load_historical_source(
         fed_path,
@@ -445,16 +417,13 @@ def main() -> None:
             "1970-01-02", "1986-05-19", 4000, value_columns=(),
         ),
         fetch_fed_nominal_yield_curve,
-        refresh=args.refresh_historical_sources,
+        refresh=refresh,
     )
-    vustx_path = raw_dir / f"{ASSET_ID}_yahoo_vustx_chart.json"
-    vustx_payload, vustx_mode = load_historical_source(
-        vustx_path, read_json, write_json,
-        lambda value: validate_yahoo_chart(value, VUSTX_SYMBOL, chart_rows, "1986-05-19", "2002-07-30", 4000),
-        lambda: fetch_chart(VUSTX_SYMBOL, end_date),
-        refresh=args.refresh_historical_sources,
-    )
-    tlt_payload = fetch_chart(TLT_SYMBOL, end_date)
+    return fed_csv, fed_mode, fed_path
+
+
+def load_tyx_yields(raw_dir: Path, end_date: date, refresh: bool = False) -> tuple[dict[str, float], str, Path]:
+    """Return validated daily ^TYX yields, their cache mode and cache path."""
     tyx_path = raw_dir / f"{ASSET_ID}_yahoo_tyx_chart.json"
     tyx_by_date, tyx_mode = load_historical_source(
         tyx_path, read_json, write_json,
@@ -463,8 +432,28 @@ def main() -> None:
             "1977-02-15", "1986-05-19", 2200,
         ),
         lambda: fetch_tyx_yields(end_date),
+        refresh=refresh,
+    )
+    return tyx_by_date, tyx_mode, tyx_path
+
+
+def main() -> None:
+    args = parse_args()
+    root = Path(args.root)
+    end_date = date.fromisoformat(args.end_date)
+    raw_dir = root / "sources" / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    fed_csv, fed_mode, fed_path = load_fed_curve(raw_dir, args.refresh_historical_sources)
+    vustx_path = raw_dir / f"{ASSET_ID}_yahoo_vustx_chart.json"
+    vustx_payload, vustx_mode = load_historical_source(
+        vustx_path, read_json, write_json,
+        lambda value: validate_yahoo_chart(value, VUSTX_SYMBOL, chart_rows, "1986-05-19", "2002-07-30", 4000),
+        lambda: fetch_chart(VUSTX_SYMBOL, end_date),
         refresh=args.refresh_historical_sources,
     )
+    tlt_payload = fetch_chart(TLT_SYMBOL, end_date)
+    tyx_by_date, tyx_mode, tyx_path = load_tyx_yields(raw_dir, end_date, args.refresh_historical_sources)
     (raw_dir / f"{ASSET_ID}_yahoo_tlt_chart.json").write_text(json.dumps(tlt_payload), encoding="utf-8")
 
     rows = build_normalized_rows(

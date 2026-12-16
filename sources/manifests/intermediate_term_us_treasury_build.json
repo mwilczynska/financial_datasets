@@ -7,7 +7,7 @@
   "first_date": "1970-01-02",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/intermediate_term_us_treasury.csv",
-  "csv_sha256": "a483fe0f71529d8d306b05bc51d4043c1a77374df71b3c2f67438939e5558fe1",
+  "csv_sha256": "8c13f63570c6fc95d11ef8a63a9090a15e191eaf1194813419eba6b2c5fb1fd8",
   "parquet_written": true,
   "quality_flags": [
     "model_fed_yield_curve_8pt5y_par_treasury_total_return",
@@ -28,5 +28,20 @@
         "last_date": "2026-12-14"
       }
     }
-  }
+  },
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T02:32:02.525875+00:00",
+      "reason": "Treasury par-bond model: roll every cash flow by calendar days and count coupon income once (STT overstated, LTT understated, ITT slightly overstated)",
+      "segment_flag": "model_fed_yield_curve_8pt5y_par_treasury_total_return",
+      "rows_replaced": 5439,
+      "inputs": {
+        "fed_nominal_yield_curve": {
+          "mode": "cached",
+          "path": "sources/raw/intermediate_term_us_treasury_fed_nominal_yield_curve.csv",
+          "sha256": "027531562d98533a3dd3066dfc2e79ac6d78ae49d9c5bde0e178b893d4a2827f"
+        }
+      }
+    }
+  ]
 }

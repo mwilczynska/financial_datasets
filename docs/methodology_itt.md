@@ -48,7 +48,7 @@ The 8.5-year synthetic maturity approximates the midpoint of the IEF 7-10 year t
 
 - **Raw VFITX Yahoo chart payload**: exact daily return match against the processed VFITX segment.
 - **Raw IEF Yahoo chart payload**: exact daily return match against the processed IEF segment.
-- **Federal Reserve yield curve raw CSV**: confirms the model-derived pre-VFITX `Adj Close` grows cumulatively rather than remaining flat.
+- **Federal Reserve yield curve raw CSV**: rebuilds the model-derived pre-VFITX `Adj Close`, which compounds from 100 to about 687 by 1991-10-28 (9.2% a year; 0.16 points a year below the version published before December 2026, see the [2026-12-16 correction](operations/2026-12-16-treasury-model-correction.md)).
 
 ## Rejected or Limited Sources
 
@@ -57,10 +57,10 @@ The 8.5-year synthetic maturity approximates the midpoint of the IEF 7-10 year t
 ## Build Method
 
 1. Download the Federal Reserve nominal yield curve CSV; store under `sources/raw/`.
-2. For each trading day from `1970-01-02` until VFITX adjusted fund returns begin:
-   a. Evaluate the fitted nominal zero curve at 8.5-year maturity using the Svensson parameterisation.
-   b. Price a synthetic constant-maturity par Treasury bond.
-   c. `Price Return` = price change only; `Total Return` = price change plus daily coupon carry.
+2. For each step between consecutive Fed curve dates from `1970-01-02` until VFITX adjusted fund returns begin:
+   a. On the earlier date, issue a 8.5-year semi-annual Treasury whose coupon prices it at par on that day's fitted zero curve (zero rates interpolated between the published `SVENY` maturities, Svensson parameters where a maturity is not published).
+   b. Roll every cash flow forward by the calendar days to the next curve date and reprice it on that curve (`src/treasury_model.py`); a weekend or holiday accrues its full calendar time.
+   c. `Total Return` = change in dirty price, so coupon income is counted once; `Price Return` = change in clean price (dirty price less the coupon accrued over the elapsed days).
    d. Compound cumulative `Close` and `Adj Close` levels starting at 100.
 3. Splice VFITX adjusted-close returns from the first available VFITX return date through the day before IEF daily returns are usable.
 4. Splice IEF adjusted-close returns from the first available IEF return date onward.
@@ -83,7 +83,8 @@ The ordinary update starts from the committed processed CSV, fetches a 14-calend
 - Positive `Close` and `Adj Close` levels throughout.
 - `Price Return` arithmetic from `Close`.
 - `Total Return` arithmetic from `Adj Close`.
-- Fed model segment is present, starts on `1970-01-02`, ends before `1991-11-01`, and has cumulative `Adj Close` growth above 150 (confirming coupon carry compounds correctly).
+- Fed model segment is present, starts on `1970-01-02`, ends before `1991-11-01`, and has cumulative `Adj Close` growth above 150.
+- `tests/automation/test_treasury_model.py` checks the shared par-bond model on unchanged curves.
 - Exact daily `Total Return` match against raw Yahoo VFITX adjusted-close returns for the VFITX segment (>2,000 rows checked).
 - Exact daily `Total Return` match against raw Yahoo IEF adjusted-close returns for the IEF segment (>5,000 rows checked).
 

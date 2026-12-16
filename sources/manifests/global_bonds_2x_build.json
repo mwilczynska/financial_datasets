@@ -15,7 +15,7 @@
   "synthetic_rows": 14326,
   "observed_etf_rows": 0,
   "csv_path": "data/processed/global_bonds_2x.csv",
-  "csv_sha256": "a17bc0e4ae12d247b021c57d87a7a6ca48b446c2c0205c3dd25c6d92aecdafa5",
+  "csv_sha256": "3a63e84f709390fb1ff7bcc174798ff729f18c80bba3bfac91334326ac75b230",
   "parquet_written": true,
   "quality_flags": [
     "model_2x_daily_reset_synthetic_from_glbond_total_return_minus_financing_and_proshares_treasury_style_fee"
@@ -38,5 +38,14 @@
         "last_date": "2026-12-14"
       }
     }
-  }
+  },
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T02:32:06.016455+00:00",
+      "reason": "Treasury par-bond model: roll every cash flow by calendar days and count coupon income once (STT overstated, LTT understated, ITT slightly overstated)",
+      "segment_flag": "model_2x_daily_reset_synthetic_from_glbond_total_return_minus_financing_and_proshares_treasury_style_fee",
+      "rows_replaced": 5559,
+      "method": "return + 2 x change in global_bonds daily total return"
+    }
+  ]
 }

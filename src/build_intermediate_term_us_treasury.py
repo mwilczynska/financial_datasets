@@ -15,8 +15,10 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import requests
 
 try:
+    from .treasury_model import step_returns, zero_curve_discount
     from .historical_sources import load_historical_source, read_json, source_record, validate_dated_rows, validate_yahoo_chart, write_json
 except ImportError:  # direct script execution
+    from treasury_model import step_returns, zero_curve_discount
     from historical_sources import load_historical_source, read_json, source_record, validate_dated_rows, validate_yahoo_chart, write_json
 
 
@@ -180,20 +182,6 @@ def fitted_zero_rate(curve: dict[str, float | str], maturity: float) -> float:
     return value / 100.0
 
 
-def price_coupon_bond_from_zero_curve(curve: dict[str, float | str], coupon_rate: float, maturity_years: float) -> float:
-    coupon = coupon_rate / 2.0 * 100.0
-    periods = max(1, int(math.ceil(maturity_years * 2)))
-    price = 0.0
-    for period in range(1, periods + 1):
-        cashflow_time = min(period / 2.0, maturity_years)
-        cashflow = coupon
-        if period == periods:
-            cashflow += 100.0
-        zero_rate = interpolated_zero_rate(curve, cashflow_time)
-        price += cashflow * math.exp(-zero_rate * cashflow_time)
-    return price
-
-
 def build_fed_synthetic_rows(fed_rows: list[dict[str, float | str]], stop_before: str) -> dict[str, dict[str, float | str]]:
     eligible = [row for row in fed_rows if str(row["Date"]) < stop_before]
     rows: dict[str, dict[str, float | str]] = {}
@@ -205,15 +193,15 @@ def build_fed_synthetic_rows(fed_rows: list[dict[str, float | str]], stop_before
         if previous_curve is None:
             rows[day] = {"Date": day, "Close": close_level, "Adj Close": adjusted_level}
         else:
-            coupon_rate = interpolated_zero_rate(previous_curve, SYNTHETIC_MATURITY_YEARS)
-            previous_price = price_coupon_bond_from_zero_curve(
-                previous_curve, coupon_rate, SYNTHETIC_MATURITY_YEARS
+            elapsed_days = (date.fromisoformat(day) - date.fromisoformat(str(previous_curve["Date"]))).days
+            price_return, total_return = step_returns(
+                zero_curve_discount(lambda maturity, c=previous_curve: interpolated_zero_rate(c, maturity)),
+                zero_curve_discount(lambda maturity, c=curve: interpolated_zero_rate(c, maturity)),
+                SYNTHETIC_MATURITY_YEARS,
+                elapsed_days,
             )
-            current_maturity = SYNTHETIC_MATURITY_YEARS - 1.0 / 365.25
-            current_price = price_coupon_bond_from_zero_curve(curve, coupon_rate, current_maturity)
-            coupon_carry = coupon_rate * 100.0 / 365.25
-            close_level *= current_price / previous_price
-            adjusted_level *= (current_price + coupon_carry) / previous_price
+            close_level *= 1.0 + price_return
+            adjusted_level *= 1.0 + total_return
             rows[day] = {
                 "Date": day,
                 "Close": close_level,
@@ -367,13 +355,8 @@ def write_build_metadata(path: Path, rows: list[dict[str, str]], csv_path: Path,
     path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
 
 
-def main() -> None:
-    args = parse_args()
-    root = Path(args.root)
-    end_date = date.fromisoformat(args.end_date)
-    raw_dir = root / "sources" / "raw"
-    raw_dir.mkdir(parents=True, exist_ok=True)
-
+def load_fed_curve(raw_dir: Path, refresh: bool = False) -> tuple[str, str, Path]:
+    """Return the validated Fed nominal curve CSV, its cache mode and cache path."""
     fed_path = raw_dir / f"{ASSET_ID}_fed_nominal_yield_curve.csv"
     fed_csv, fed_mode = load_historical_source(
         fed_path,
@@ -384,8 +367,19 @@ def main() -> None:
             "1970-01-02", "1991-10-28", 5000, value_columns=(),
         ),
         fetch_fed_nominal_yield_curve,
-        refresh=args.refresh_historical_sources,
+        refresh=refresh,
     )
+    return fed_csv, fed_mode, fed_path
+
+
+def main() -> None:
+    args = parse_args()
+    root = Path(args.root)
+    end_date = date.fromisoformat(args.end_date)
+    raw_dir = root / "sources" / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    fed_csv, fed_mode, fed_path = load_fed_curve(raw_dir, args.refresh_historical_sources)
     vfitx_path = raw_dir / f"{ASSET_ID}_yahoo_vfitx_chart.json"
     vfitx_payload, vfitx_mode = load_historical_source(
         vfitx_path, read_json, write_json,

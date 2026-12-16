@@ -16,7 +16,7 @@ Public repository: https://github.com/mwilczynska/financial_datasets
 ![Long-horizon growth of selected asset-class total-return proxies](docs/assets/asset-class-growth.png)
 
 The 1920 × 1080 chart compares six unlevered total-return proxies over their
-common published history, 1970-01-02–2026-09-28. Levels are rebased to 100 and
+common published history, 1970-01-02–2026-12-14. Levels are rebased to 100 and
 shown on a logarithmic scale; modeled and source-spliced periods remain subject
 to each dataset's methodology. The commodity curve includes the daily GSCI
 replacement described below.

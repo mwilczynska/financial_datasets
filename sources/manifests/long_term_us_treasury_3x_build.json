@@ -14,7 +14,7 @@
   "synthetic_rows": 9857,
   "observed_etf_rows": 4342,
   "csv_path": "data/processed/long_term_us_treasury_3x.csv",
-  "csv_sha256": "3ce0e2cedfa6522e7b6481c932668848696da5eace301e7f36d54971b8a0b084",
+  "csv_sha256": "30df6db458713e7391517398702599ac985c91c7a9cecd75fcf6ea76e21a3fdd",
   "parquet_written": true,
   "quality_flags": [
     "model_3x_daily_reset_synthetic_from_ltt_total_return_minus_financing_and_fee",
@@ -44,5 +44,14 @@
         "last_date": "2026-12-14"
       }
     }
-  }
+  },
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T02:32:04.625479+00:00",
+      "reason": "Treasury par-bond model: roll every cash flow by calendar days and count coupon income once (STT overstated, LTT understated, ITT slightly overstated)",
+      "segment_flag": "model_3x_daily_reset_synthetic_from_ltt_total_return_minus_financing_and_fee",
+      "rows_replaced": 4078,
+      "method": "return + 3 x change in long_term_us_treasury daily total return"
+    }
+  ]
 }

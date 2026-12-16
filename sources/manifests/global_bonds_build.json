@@ -7,7 +7,7 @@
   "first_date": "1970-01-02",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/global_bonds.csv",
-  "csv_sha256": "07501eb83b50653a75f13ec7b076f1d43ea97cb07c24b358b4955da5deedcae9",
+  "csv_sha256": "6bc91e7a4b65f4e0fa4af4705ceb9a6701ba0f3bfafdf05538a56883e33bbc90",
   "parquet_written": true,
   "quality_flags": [
     "model_jst_anchored_daily_fx_monthly_yield_global_govt_bond_unhedged",
@@ -85,5 +85,14 @@
         "last_date": "2026-12-14"
       }
     }
-  }
+  },
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T02:32:05.609978+00:00",
+      "reason": "Treasury par-bond model: roll every cash flow by calendar days and count coupon income once (STT overstated, LTT understated, ITT slightly overstated)",
+      "segment_flag": "model_jst_anchored_daily_fx_monthly_yield_global_govt_bond_unhedged",
+      "rows_replaced": 5559,
+      "method": "published return + (path rebuilt with corrected ITT - path rebuilt with published ITT); annual JST anchors unchanged"
+    }
+  ]
 }

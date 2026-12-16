@@ -1,5 +1,21 @@
 # Project Log
 
+## 2026-12-16 — Treasury model accrual correction
+
+- The STT, ITT and LTT model segments advanced each trading-day row by one
+  calendar day, added one day of coupon carry and moved only the final cash
+  flow. STT counted most income twice (11.81% a year over 1970–1991, now
+  9.32%); LTT missed weekends and holidays (6.16% a year over 1970–1986, now
+  8.40%); ITT moved 0.16 points a year. The three builders now share
+  `src/treasury_model.py`, which rolls every cash flow by calendar days and
+  takes total return from the dirty price; `tests/automation/test_treasury_model.py`
+  checks unchanged-curve invariants.
+- `scripts/rechain_treasury_models.py` regenerated STT, ITT, LTT, their five
+  leveraged variants, GLSTBOND and GLBOND without refetching observed fund
+  data; all observed fund returns are unchanged. Corrected STT matches
+  Stocker's observed 1–3-year Treasury returns over 1970–1982 (8.48% against
+  8.46% a year). See the [correction note](docs/operations/2026-12-16-treasury-model-correction.md).
+
 ## 2026-11-14 — Daily spot exchange rates (AUDUSD, EURUSD, GBPUSD)
 
 - Added three spot-rate datasets in USD per unit of foreign currency, built by

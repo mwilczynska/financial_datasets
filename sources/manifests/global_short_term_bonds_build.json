@@ -7,7 +7,7 @@
   "first_date": "1970-01-02",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/global_short_term_bonds.csv",
-  "csv_sha256": "2e7ff38bcde091af64cf8976e06e08ca1627df5d5453871fdf6a92f9b5ed52be",
+  "csv_sha256": "63ed49963a9b2c1b14dce3b826473e185479e2d6ba79d67eaab52d69ffb28902",
   "parquet_written": true,
   "quality_flags": [
     "model_direct_daily_fx_2y_yield_global_short_govt_bond_unhedged_net_of_fee",
@@ -100,5 +100,21 @@
         "last_date": "2026-12-14"
       }
     }
-  }
+  },
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T02:32:05.147288+00:00",
+      "reason": "Treasury par-bond model: roll every cash flow by calendar days and count coupon income once (STT overstated, LTT understated, ITT slightly overstated)",
+      "segment_flag": "model_direct_daily_fx_2y_yield_global_short_govt_bond_unhedged_net_of_fee",
+      "rows_replaced": 5437,
+      "method": "gross + JST prior-year U.S. GDP weight x change in STT daily total return; net keeps its published fee factor",
+      "inputs": {
+        "jst": {
+          "mode": "cached",
+          "path": "sources/raw/global_short_term_bonds_jst_macrohistory_r6.xlsx",
+          "sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d"
+        }
+      }
+    }
+  ]
 }

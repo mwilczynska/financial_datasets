@@ -51,7 +51,7 @@ Within the Fed model segment, the **yield input** follows a stability hierarchy 
 
 - **Raw VUSTX Yahoo chart payload**: exact daily return match against the processed VUSTX segment.
 - **Raw TLT Yahoo chart payload**: exact daily return match against the processed TLT segment.
-- **Federal Reserve yield curve raw CSV**: confirms the model-derived pre-VUSTX `Adj Close` compounds from 100 to approximately 194 between 1970 and 1986, consistent with high nominal coupon carry during that period.
+- **Federal Reserve yield curve raw CSV**: rebuilds the model-derived pre-VUSTX `Adj Close`, which compounds from 100 to about 375 by 1986-05-19 (8.4% a year). Before December 2026 the segment accrued coupon for one calendar day per trading row, about 68% of each year's coupon, and compounded at 6.2% a year (4.3% over 1971–1985); see the [2026-12-16 correction](operations/2026-12-16-treasury-model-correction.md).
 
 ## Rejected or Limited Sources
 
@@ -62,15 +62,16 @@ Within the Fed model segment, the **yield input** follows a stability hierarchy 
 ## Build Method
 
 1. Download the Federal Reserve nominal yield curve CSV and Yahoo `^TYX` (30-year yield); store under `sources/raw/`.
-2. For each trading day from `1970-01-02` until VUSTX adjusted fund returns begin:
+2. For each step between consecutive Fed curve dates from `1970-01-02` until VUSTX adjusted fund returns begin:
    a. Determine the best available stable long-rate proxy using the hierarchy:
       - `SVENY25` or `SVENY30` from the Fed curve (available Nov 1985 to VUSTX start).
       - Yahoo `^TYX` 30-year observed yield (available 1977-02-15 to Nov 1985).
       - `SVENY10` from the Fed curve as a proxy (available Aug 1971 to Feb 1977; curve was flat/inverted so 10y ≈ 25y within ~50 bps).
       - Svensson-fitted 10-year yield from BETA parameters (1970 to Aug 1971; stable at 10-year maturity).
-   b. Price a synthetic 25-year constant-maturity par Treasury at a flat yield (all cashflows discounted at the selected rate). The previous-day price is computed explicitly (not assumed to be 100, since continuous compounding yields ≠ par at 100 exactly).
-   c. `Price Return` = price change only; `Total Return` = price change plus daily coupon carry.
-   d. Compound cumulative `Close` and `Adj Close` levels starting at 100.
+   b. On the earlier date, issue a 25-year semi-annual Treasury whose coupon prices it at par at the selected flat yield (continuously compounded).
+   c. Roll every cash flow forward by the calendar days to the next curve date and reprice it on that curve (`src/treasury_model.py`); a weekend or holiday accrues its full calendar time.
+   d. `Total Return` = change in dirty price, so coupon income is counted once; `Price Return` = change in clean price (dirty price less the coupon accrued over the elapsed days).
+   e. Compound cumulative `Close` and `Adj Close` levels starting at 100.
 3. Splice VUSTX adjusted-close returns from the first available VUSTX return date through the day before TLT daily returns are usable.
 4. Splice TLT adjusted-close returns from the first available TLT return date onward.
 5. Normalize the full series: `Close` starts at 100 and compounds source price returns; `Adj Close` starts at 100 and compounds source total returns.
@@ -103,7 +104,8 @@ The ordinary update starts from the committed processed CSV, fetches a 14-calend
 - Positive `Close` and `Adj Close` levels throughout.
 - `Price Return` arithmetic from `Close`.
 - `Total Return` arithmetic from `Adj Close`.
-- Fed model segment is present, starts on `1970-01-02`, ends before `1986-05-20`, and has cumulative `Adj Close` growth above 150 (confirming coupon carry compounds correctly).
+- Fed model segment is present, starts on `1970-01-02`, ends before `1986-05-20`, and has cumulative `Adj Close` growth above 150.
+- `tests/automation/test_treasury_model.py` checks the shared par-bond model on unchanged curves.
 - Exact daily `Total Return` match against raw Yahoo VUSTX adjusted-close returns for the VUSTX segment (>3,000 rows checked).
 - Exact daily `Total Return` match against raw Yahoo TLT adjusted-close returns for the TLT segment (>5,000 rows checked).
 

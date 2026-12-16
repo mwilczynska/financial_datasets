@@ -10,11 +10,11 @@
     },
     "data/processed/distributions/asset_cash_events.csv": {
       "row_count": 21056,
-      "sha256": "d18a97f9dbeb3911e3a0f70be3196f21fa022cbc74d4f8169e8841ceed645ca4"
+      "sha256": "f286959df2ebeb6fd78dc0df9803be0c9dd034cc286c8558f781b5f57b3c6c8a"
     },
     "data/processed/distributions/asset_cash_events.parquet": {
       "row_count": 21056,
-      "sha256": "cb7203c15430c2442133a42878e59c420b61f502359579aab2a6152004362994"
+      "sha256": "bd2bd907fedb6bb135e6f8998fd90f1a3bc7d441094ece8bb34dc868cd975b4b"
     },
     "data/processed/distributions/broad_commodities.csv": {
       "row_count": 14282,
@@ -50,35 +50,35 @@
     },
     "data/processed/distributions/fund_prices.csv": {
       "row_count": 84277,
-      "sha256": "ac62ff9fdb5b42e9f7c89a35b7bf4bea54ebd2a37f2ceed7041a9fd74c51fb5f"
+      "sha256": "0a91331978f4ab9aa58deba4c9b1bccb8b6cb1a1444a0bf593550eec0b8f0c6f"
     },
     "data/processed/distributions/fund_prices.parquet": {
       "row_count": 84277,
-      "sha256": "c35044957da8a4e89abe50a71429cd3d9b0e09e04bcea4bcf321fe02eea8249a"
+      "sha256": "60c0c8b97cb86a14520d2be6a618e42fd5dfc9b1f25aee99193c62ae6b21155a"
     },
     "data/processed/distributions/global_bonds.csv": {
       "row_count": 14359,
-      "sha256": "74f83d2515f32bfbf46cdb8bdf2d5bc8b370169f82b6af3a9fe45ea76453dfad"
+      "sha256": "cf5aa884c2a0d7df3761db5d896d289351fec20c6f7b62e74fe7fdd243236586"
     },
     "data/processed/distributions/global_bonds.parquet": {
       "row_count": 14359,
-      "sha256": "287456846062817f2a6c45647adafbda6fe2098c8e33e523f4aa4a878a2438df"
+      "sha256": "1fdae26f91eb69fa6c42cf30147cabfe52dacc3092edca0a1da5413b1988f55e"
     },
     "data/processed/distributions/global_bonds_2x.csv": {
       "row_count": 14359,
-      "sha256": "38f73c11231d5df21fd864b8e0dbcbf1b07df37964d10342ddbed24675d547b8"
+      "sha256": "af75a309379553b623bc4137c84bdeff1afa7c54f27da9900bde0259492b6152"
     },
     "data/processed/distributions/global_bonds_2x.parquet": {
       "row_count": 14359,
-      "sha256": "abdd0626821158bf2b99278ab0e10de12125e610a35fa5e106cd21c4075fa5e6"
+      "sha256": "a3a498eb5839b3b9d0a891c8179dc4c8ec26e1785a55528a364aca7d32dc16b1"
     },
     "data/processed/distributions/global_short_term_bonds.csv": {
       "row_count": 14359,
-      "sha256": "f230ee6caaf2b2a56968c69e926cf4ab46df9216f6fb39ce53e1f4d699ccce81"
+      "sha256": "1ec68647e024b84f21b4a6fb0b5a8e01eaf26b38df31ca8b47bd4eef36b4310c"
     },
     "data/processed/distributions/global_short_term_bonds.parquet": {
       "row_count": 14359,
-      "sha256": "224c16716321766c6317bf508dbc9a003f9d783895bc53b34da2aa0edaedf958"
+      "sha256": "f71785185aebb9f0254117a5a629e85077643510849cc410c0e7c962538cf6c2"
     },
     "data/processed/distributions/global_stocks.csv": {
       "row_count": 14519,
@@ -90,11 +90,11 @@
     },
     "data/processed/distributions/global_stocks_2x.csv": {
       "row_count": 14519,
-      "sha256": "8ffbc6bff4b11be5f59b3e8186df0055297bec2fff1a0c3423d4394b4903863d"
+      "sha256": "169fe22c073058dfeebb2294272ae29599461e1951f89b16f8fbfdaa10e6fce5"
     },
     "data/processed/distributions/global_stocks_2x.parquet": {
       "row_count": 14519,
-      "sha256": "f42ca2232dff285f8ae41494465036a1eaf36ff5fdcfc8d72827483df9b4c278"
+      "sha256": "7aca5dd4b99fe03c1d389e88c216aa333f5b4280e7122ebce464bab8afbcff62"
     },
     "data/processed/distributions/gold.csv": {
       "row_count": 14323,
@@ -114,86 +114,86 @@
     },
     "data/processed/distributions/intermediate_term_us_treasury.csv": {
       "row_count": 14284,
-      "sha256": "6142c310959ee1c66086360455ff06ebb67af5fc8cb773bd3acb57dd7406eba5"
+      "sha256": "dc3dc4bea35e1312e3c2068eeb9bbe5f02a2dfdffb4494f9bb3f756ca2958a9e"
     },
     "data/processed/distributions/intermediate_term_us_treasury.parquet": {
       "row_count": 14284,
-      "sha256": "f91b6b8415be88ba0e2f16d3655bc163d2684ef8d1fb4a7b3e10da01207dd333"
+      "sha256": "783e696eb1f359fb7eb6313ea8ddcd258eccbe4660963b73efcaff408e4ac4db"
     },
     "data/processed/distributions/intermediate_term_us_treasury_2x.csv": {
       "row_count": 14284,
-      "sha256": "c38ea867c31223785b2b7b3bc2cb2d121c1b7da764afb20adc06d2f6e4a0e1fa"
+      "sha256": "c35fc1b8eb074133045d7f2120315124ea24f66d2aea43d77334511494f777a4"
     },
     "data/processed/distributions/intermediate_term_us_treasury_2x.parquet": {
       "row_count": 14284,
-      "sha256": "70dc1fcdaf3e9cc8ec6a4953bc8a246639323f3967899b8597548b35b80bbfa4"
+      "sha256": "5e546806be18e87911d627bee5c4ae93454f1c171f5315125b33d8a83cb084be"
     },
     "data/processed/distributions/intermediate_term_us_treasury_3x.csv": {
       "row_count": 14284,
-      "sha256": "0950d12231c36e7e3ba626d889c011641fdac948768ecd8f25f4673701d60901"
+      "sha256": "eee899b9812548311f0c14111047fde347b667209051805ef3a5f8ffe24c4e17"
     },
     "data/processed/distributions/intermediate_term_us_treasury_3x.parquet": {
       "row_count": 14284,
-      "sha256": "69a1637c1aa1939f57bd40946346b3b1947f15c22057d61ab2e9ef13742b680f"
+      "sha256": "2114559f0cf5fd2a2251d6dc5c6a2e228be6b74468286cff3153ecaf1534b0a2"
     },
     "data/processed/distributions/long_term_us_treasury.csv": {
       "row_count": 14300,
-      "sha256": "6d95ba2c518ebdf673ba651e1cc512dd97a74befba14630e81a1ee98553cbdb6"
+      "sha256": "9cd4f0a79ad37e4f1c1c94ede20082c5bb24e1cb8ad9fdbca87bcabbdbf53dec"
     },
     "data/processed/distributions/long_term_us_treasury.parquet": {
       "row_count": 14300,
-      "sha256": "e0c05c68cd4d9a8558d51d646de2d3ad355d70b45ebf66215331afb3fea7dea7"
+      "sha256": "f044754a3f2f2386d7a281a6093fe5799f0b43ed6cc64fc794fa9dc78de72018"
     },
     "data/processed/distributions/long_term_us_treasury_2x.csv": {
       "row_count": 14300,
-      "sha256": "45617f34da7313ada5129ef057bbe350571e583613218e639442991303f5fba5"
+      "sha256": "83d46607d175cf74e8d058f53e5703a78ba73067b845f797d2658a7a2f368a34"
     },
     "data/processed/distributions/long_term_us_treasury_2x.parquet": {
       "row_count": 14300,
-      "sha256": "c9afecd73f869b512ce3b3366daf996497ccfa319516226965bc7350a91d3f8f"
+      "sha256": "272e8e91505481138cac4ae6179e3ed778c19f3ece23d622291d33d9e096217b"
     },
     "data/processed/distributions/long_term_us_treasury_3x.csv": {
       "row_count": 14300,
-      "sha256": "f9f707c2801af04df3d38dbd1d8022b20aa80027b3f3de48b71531ce0752fa75"
+      "sha256": "7c7e7a02335fce21560d0bd1f93132572df56cfc58cc79495520df214e2cb000"
     },
     "data/processed/distributions/long_term_us_treasury_3x.parquet": {
       "row_count": 14300,
-      "sha256": "c32b0cdee748291deb074fe28169484f515790fb5881eba33042a92d7c9cd874"
+      "sha256": "30d75cfb1569ad4e1f5ffcd6a0631509b3c6df092a09cf6a6164713e5ccd8d10"
     },
     "data/processed/distributions/model_parameters.json": {
       "sha256": "5d6a25ec78822863d0bf5f3c8439f50698aeedaa5f8c03c778dcc5a857558d37"
     },
     "data/processed/distributions/short_term_us_treasury.csv": {
       "row_count": 14284,
-      "sha256": "a6390c2ccc7f8a56bfda7951854f9488b8648706f892036bd6587c8110a3bab9"
+      "sha256": "dd03f7bd4dd7f37a8ba6b2d0719d0620484a9af3ad7a043eaa66c4adb32d12cb"
     },
     "data/processed/distributions/short_term_us_treasury.parquet": {
       "row_count": 14284,
-      "sha256": "58f8ede9face7435411c7128a59e1addfd2996d71991f7e76b075ab86de3920e"
+      "sha256": "f83dfb65512549b85b2f5f2613a884ded09576b8d2dc0d61b9df8297ee68e908"
     },
     "data/processed/distributions/short_term_us_treasury_2x.csv": {
       "row_count": 14284,
-      "sha256": "bb770d441c4d4abf1fb9a0454954d179d303653922ec52c0df3a7767ed0718a7"
+      "sha256": "20ce55dc4a924f2db5aa3692ae4060c56237e739fd502b52326c7ecb932f8c7f"
     },
     "data/processed/distributions/short_term_us_treasury_2x.parquet": {
       "row_count": 14284,
-      "sha256": "5187f098d13686b0add56fc6180cb5e58ee95570d2ce88f1e783938e8772cf84"
+      "sha256": "e2f737a8a38da57f92baa6ea2f4407e405fc9a2f23fb943e934f079773d9ffd7"
     },
     "data/processed/distributions/us_large_cap_2x_sp500.csv": {
       "row_count": 14360,
-      "sha256": "7f3a9dd9db70f870a95556dbbdfe1234dc2ac1775ebc92bc6df2e0aa64861aa7"
+      "sha256": "2274fdb0195976fe381c3410b2abdde597ab5843402073c4d908312370a8e387"
     },
     "data/processed/distributions/us_large_cap_2x_sp500.parquet": {
       "row_count": 14360,
-      "sha256": "332cb69b8a5c77dd85418479967c934724ab9c2e2b6e5226277740bbd85f2076"
+      "sha256": "e670b232b99f90b990a6fef24bb16c1c2e81b8aebadffa0138d90de660851038"
     },
     "data/processed/distributions/us_large_cap_3x_sp500.csv": {
       "row_count": 14360,
-      "sha256": "bd38f33890db0195c55c37460c9549caf19d624528400eac461d02368ce7725a"
+      "sha256": "391cedb2405fd4a08d33159a392a1552d6534029e89a2652705c075b92630617"
     },
     "data/processed/distributions/us_large_cap_3x_sp500.parquet": {
       "row_count": 14360,
-      "sha256": "8a05ac3497cc6cdf5a8f1903251fb0fbb8ea4de699e500fac0d21ae8081b1a29"
+      "sha256": "aa45d1622ff584c091082b8294d63904860869a738a1731b10a8144b1ce9fea8"
     },
     "data/processed/distributions/us_large_cap_sp500.csv": {
       "row_count": 14360,
@@ -262,8 +262,8 @@
         "first_date": "1970-01-02",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_current_fund_income_state": 99,
-          "modeled_current_fund_income_state_extrapolated": 128,
+          "modeled_current_fund_income_state": 91,
+          "modeled_current_fund_income_state_extrapolated": 136,
           "modeled_no_scheduled_payout": 14132
         },
         "row_count": 14359,
@@ -279,12 +279,12 @@
         "first_date": "1970-01-02",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_current_fund_income_state;modeled_no_scheduled_payout": 10,
-          "modeled_current_fund_income_state;modeled_no_scheduled_payout;modeled_treasury_income_calendar": 17,
-          "modeled_current_fund_income_state;modeled_treasury_income_calendar": 67,
-          "modeled_current_fund_income_state_extrapolated;modeled_no_scheduled_payout": 45,
-          "modeled_current_fund_income_state_extrapolated;modeled_no_scheduled_payout;modeled_treasury_income_calendar": 77,
-          "modeled_current_fund_income_state_extrapolated;modeled_treasury_income_calendar": 307,
+          "modeled_current_fund_income_state;modeled_no_scheduled_payout": 7,
+          "modeled_current_fund_income_state;modeled_no_scheduled_payout;modeled_treasury_income_calendar": 12,
+          "modeled_current_fund_income_state;modeled_treasury_income_calendar": 48,
+          "modeled_current_fund_income_state_extrapolated;modeled_no_scheduled_payout": 48,
+          "modeled_current_fund_income_state_extrapolated;modeled_no_scheduled_payout;modeled_treasury_income_calendar": 82,
+          "modeled_current_fund_income_state_extrapolated;modeled_treasury_income_calendar": 326,
           "modeled_no_scheduled_payout": 9341,
           "observed_issuer": 13,
           "observed_issuer;observed_issuer_vendor_conflict": 1,
@@ -324,8 +324,8 @@
         "first_date": "1970-01-02",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_current_fund_income_state": 104,
-          "modeled_current_fund_income_state_extrapolated": 120,
+          "modeled_current_fund_income_state": 96,
+          "modeled_current_fund_income_state_extrapolated": 128,
           "modeled_no_scheduled_payout": 14102,
           "observed_no_vendor_cash_event": 193
         },
@@ -394,8 +394,8 @@
         "first_date": "1970-01-02",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_current_fund_income_state": 32,
-          "modeled_current_fund_income_state_extrapolated": 128,
+          "modeled_current_fund_income_state": 24,
+          "modeled_current_fund_income_state_extrapolated": 136,
           "modeled_no_scheduled_payout": 9882,
           "observed_issuer": 48,
           "observed_no_vendor_cash_event": 4191,
@@ -414,8 +414,8 @@
         "first_date": "1970-01-02",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_current_fund_income_state": 29,
-          "modeled_current_fund_income_state_extrapolated": 128,
+          "modeled_current_fund_income_state": 21,
+          "modeled_current_fund_income_state_extrapolated": 136,
           "modeled_no_scheduled_payout": 9684,
           "observed_no_vendor_cash_event": 4403,
           "observed_primary_transcribed": 5,
@@ -452,8 +452,8 @@
         "first_date": "1970-01-02",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_current_fund_income_state": 32,
-          "modeled_current_fund_income_state_extrapolated": 128,
+          "modeled_current_fund_income_state": 24,
+          "modeled_current_fund_income_state_extrapolated": 136,
           "modeled_no_scheduled_payout": 9890,
           "observed_issuer": 36,
           "observed_issuer_vendor_conflict": 6,
@@ -473,8 +473,8 @@
         "first_date": "1970-01-02",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_current_fund_income_state": 29,
-          "modeled_current_fund_income_state_extrapolated": 128,
+          "modeled_current_fund_income_state": 21,
+          "modeled_current_fund_income_state_extrapolated": 136,
           "modeled_no_scheduled_payout": 9700,
           "observed_no_vendor_cash_event": 4393,
           "observed_primary_transcribed": 4,
@@ -512,8 +512,8 @@
         "first_date": "1970-01-02",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_current_fund_income_state": 99,
-          "modeled_current_fund_income_state_extrapolated": 128,
+          "modeled_current_fund_income_state": 91,
+          "modeled_current_fund_income_state_extrapolated": 136,
           "modeled_no_scheduled_payout": 14057
         },
         "row_count": 14284,
@@ -548,8 +548,8 @@
         "first_date": "1970-01-02",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_current_fund_income_state": 25,
-          "modeled_current_fund_income_state_extrapolated": 120,
+          "modeled_current_fund_income_state": 17,
+          "modeled_current_fund_income_state_extrapolated": 128,
           "modeled_no_scheduled_payout": 9063,
           "observed_issuer": 46,
           "observed_no_vendor_cash_event": 5081,
@@ -568,8 +568,8 @@
         "first_date": "1970-01-02",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_current_fund_income_state": 30,
-          "modeled_current_fund_income_state_extrapolated": 128,
+          "modeled_current_fund_income_state": 22,
+          "modeled_current_fund_income_state_extrapolated": 136,
           "modeled_no_scheduled_payout": 9808,
           "observed_issuer": 39,
           "observed_no_vendor_cash_event": 4347,
@@ -2675,21 +2675,21 @@
   },
   "input_return_sha256": {
     "broad_commodities": "8ec155959ea2464c668b0fc7555dc327144e33eaada7360b74ec85058eb4b47b",
-    "global_bonds": "07501eb83b50653a75f13ec7b076f1d43ea97cb07c24b358b4955da5deedcae9",
-    "global_bonds_2x": "a17bc0e4ae12d247b021c57d87a7a6ca48b446c2c0205c3dd25c6d92aecdafa5",
-    "global_short_term_bonds": "2e7ff38bcde091af64cf8976e06e08ca1627df5d5453871fdf6a92f9b5ed52be",
+    "global_bonds": "6bc91e7a4b65f4e0fa4af4705ceb9a6701ba0f3bfafdf05538a56883e33bbc90",
+    "global_bonds_2x": "3a63e84f709390fb1ff7bcc174798ff729f18c80bba3bfac91334326ac75b230",
+    "global_short_term_bonds": "63ed49963a9b2c1b14dce3b826473e185479e2d6ba79d67eaab52d69ffb28902",
     "global_stocks": "59e9621e928c69a1ecdaca662c581aad2d532a9a6ebc0611c319a86eaf45abb5",
     "global_stocks_2x": "da7a586719ad3217edacb323892afffa794e462b6ba92a06defb5b88b15506a5",
     "gold": "b8daec67b6c2b9113408371d2289dd106bb24c7c631107af4bfd59fa07da4612",
     "gold_2x": "5737b8c6bc2e8da401abb80f9682d98be982e1f41fd33f7e50e4fb75212517b5",
-    "intermediate_term_us_treasury": "a483fe0f71529d8d306b05bc51d4043c1a77374df71b3c2f67438939e5558fe1",
-    "intermediate_term_us_treasury_2x": "98fc1d03d8ee2126014d1a0b13b4f215f1f268e93d582e528c24c666ac9cb928",
-    "intermediate_term_us_treasury_3x": "6bad6cbde2a6da9f6f35ab5ee71f0dc876432cb964207bb10b458a35f4ab4991",
-    "long_term_us_treasury": "2626c7552912744f2b12f7898037f7f9d655b68fbdc3c7a51c24bf2518829fc1",
-    "long_term_us_treasury_2x": "dbac50196601c3e82ddaba5f98c5ec160b034745709dce4dba76b2c5d6ecb482",
-    "long_term_us_treasury_3x": "3ce0e2cedfa6522e7b6481c932668848696da5eace301e7f36d54971b8a0b084",
-    "short_term_us_treasury": "613407e7505250d451b95514d38323c92de146cc9ff6f3d134f4b09e92122503",
-    "short_term_us_treasury_2x": "75510c43e9444a2714b30522d60f9f27155ff3b8efee209a5261bf91e464f668",
+    "intermediate_term_us_treasury": "8c13f63570c6fc95d11ef8a63a9090a15e191eaf1194813419eba6b2c5fb1fd8",
+    "intermediate_term_us_treasury_2x": "12ef7efac6c46793611b4cbad137ff753c05b5de432d9edc5a21d2ee520498b6",
+    "intermediate_term_us_treasury_3x": "de7d0831526a136a141b41a508a792e1546b85f2df67eaada3ce9257b2571413",
+    "long_term_us_treasury": "2705108889726a4c829cd6c9323668c7cb79d93ce639c9154bee8dd9c0a68b71",
+    "long_term_us_treasury_2x": "23d01b7570e4d72496be7f8a3889342d7d0a4c746a36e41cb8f5bdc6989be685",
+    "long_term_us_treasury_3x": "30df6db458713e7391517398702599ac985c91c7a9cecd75fcf6ea76e21a3fdd",
+    "short_term_us_treasury": "a7ff659da113b9f76fd5904ae5942303d3b802829676f6e47dad819c7f7bcab5",
+    "short_term_us_treasury_2x": "907765b8868180a11dbfe9ccc876c8115093576045d24b12287ca508e6d9d409",
     "us_large_cap_2x_sp500": "f3982fbd67f4d6f28dc28a2a50f2b476f2115ec7049c9766a82c19e19dcbc76d",
     "us_large_cap_3x_sp500": "c0296be985dd6b92a41adfaf86a3e81c288b1c0023f535d0dba302945d2aac80",
     "us_large_cap_sp500": "dbd31f6d8548ec88aa7215735ad99d088ca5429ea1ec1f3b04218d60661359c9"
@@ -3042,7 +3042,7 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/13fd4710273e99f84397b51b3aaacce73485f8ef2c7f871afc7213eb231cfedf",
-        "retrieved_at_utc": "2026-12-15T11:29:47.401628+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:29.705887+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "13fd4710273e99f84397b51b3aaacce73485f8ef2c7f871afc7213eb231cfedf",
         "url": "https://advisors.vanguard.com/investments/products/api/funds/0928/pricing/distributions?hasDistributionYield=true"
@@ -3051,7 +3051,7 @@
         "accepted": false,
         "http_status": 406,
         "path": "sources/raw/distributions/objects/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "retrieved_at_utc": "2026-12-15T11:29:47.875977+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:31.401420+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-db-commodity-index-tracking-fund.html"
@@ -3063,10 +3063,10 @@
           "IEF": 292
         },
         "http_status": 200,
-        "path": "sources/raw/distributions/objects/7ef143949335957eaf54d6a70de3bfadb4f943cc5ce2086466b11f25b62f6686",
-        "retrieved_at_utc": "2026-12-15T11:29:46.498429+00:00",
+        "path": "sources/raw/distributions/objects/11b47a1690efff5b22b0fa06d591ceffe7bfbcaa1189140bff7a9be0457cda03",
+        "retrieved_at_utc": "2026-12-16T02:32:26.748001+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "7ef143949335957eaf54d6a70de3bfadb4f943cc5ce2086466b11f25b62f6686",
+        "sha256": "11b47a1690efff5b22b0fa06d591ceffe7bfbcaa1189140bff7a9be0457cda03",
         "url": "https://www.ishares.com/us/products/239456/ishares-710-year-treasury-bond-etf"
       },
       "issuer_ISHG.html": {
@@ -3076,10 +3076,10 @@
           "ISHG": 75
         },
         "http_status": 200,
-        "path": "sources/raw/distributions/objects/c6ad678943d537017c4e52fe79e20671b881ae3dc2cfcc6d93c081443314b48e",
-        "retrieved_at_utc": "2026-12-15T11:29:47.635200+00:00",
+        "path": "sources/raw/distributions/objects/51180540d793c3a2a37b04e62b7bd54178e73fd6c109eee33ac224da96d56865",
+        "retrieved_at_utc": "2026-12-16T02:32:30.342117+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "c6ad678943d537017c4e52fe79e20671b881ae3dc2cfcc6d93c081443314b48e",
+        "sha256": "51180540d793c3a2a37b04e62b7bd54178e73fd6c109eee33ac224da96d56865",
         "url": "https://www.ishares.com/us/products/239829/ishares-13-year-international-treasury-bond-etf"
       },
       "issuer_SHY.html": {
@@ -3089,10 +3089,10 @@
           "SHY": 292
         },
         "http_status": 200,
-        "path": "sources/raw/distributions/objects/099b40e1569a8e29a4fcccf80b10b6a588f59ced5ce1bfe6c52d16c37148b382",
-        "retrieved_at_utc": "2026-12-15T11:29:46.193680+00:00",
+        "path": "sources/raw/distributions/objects/78bdd1044ee9ac78bda186f761c4f6da6ca58ed4a51c746aab1d1d3a173cc987",
+        "retrieved_at_utc": "2026-12-16T02:32:26.151506+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "099b40e1569a8e29a4fcccf80b10b6a588f59ced5ce1bfe6c52d16c37148b382",
+        "sha256": "78bdd1044ee9ac78bda186f761c4f6da6ca58ed4a51c746aab1d1d3a173cc987",
         "url": "https://www.ishares.com/us/products/239452/ishares-13-year-treasury-bond-etf"
       },
       "issuer_SSO_2025.json": {
@@ -3103,7 +3103,7 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/d2f5e112165df3b1771d1d2b772e3c28bd8355eb025b59d1d52b25b58540009c",
-        "retrieved_at_utc": "2026-12-15T11:29:49.574217+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:36.811892+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "d2f5e112165df3b1771d1d2b772e3c28bd8355eb025b59d1d52b25b58540009c",
         "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2025"
@@ -3116,7 +3116,7 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/3391205c9d9ada068947be4c8e5ebcf28ee13bd51da9420b6479e46e16ad400d",
-        "retrieved_at_utc": "2026-12-15T11:29:49.749084+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:37.374359+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "3391205c9d9ada068947be4c8e5ebcf28ee13bd51da9420b6479e46e16ad400d",
         "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2026"
@@ -3128,28 +3128,28 @@
           "TLT": 292
         },
         "http_status": 200,
-        "path": "sources/raw/distributions/objects/1a108f8b4f73be50e20f3f30d7af7f58d0c38d2b6553f7670677b48c16c453b8",
-        "retrieved_at_utc": "2026-12-15T11:29:46.697759+00:00",
+        "path": "sources/raw/distributions/objects/661dbd2291cde598f1ceb202b09b8bb9d586ad9cee0fc053259a58ece9e38f03",
+        "retrieved_at_utc": "2026-12-16T02:32:27.314557+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "1a108f8b4f73be50e20f3f30d7af7f58d0c38d2b6553f7670677b48c16c453b8",
+        "sha256": "661dbd2291cde598f1ceb202b09b8bb9d586ad9cee0fc053259a58ece9e38f03",
         "url": "https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf"
       },
       "issuer_TMF.html": {
         "accepted": false,
         "http_status": 403,
-        "path": "sources/raw/distributions/objects/2005fb7e17095d91955ad6565149e5302fd42c1910887dabfdb2d5077d9af61a",
-        "retrieved_at_utc": "2026-12-15T11:29:50.830133+00:00",
+        "path": "sources/raw/distributions/objects/86e3f7f73c771795787b39a74536d65fc45109c69e618e6b8c5961917006b152",
+        "retrieved_at_utc": "2026-12-16T02:32:42.212161+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "2005fb7e17095d91955ad6565149e5302fd42c1910887dabfdb2d5077d9af61a",
+        "sha256": "86e3f7f73c771795787b39a74536d65fc45109c69e618e6b8c5961917006b152",
         "url": "https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs"
       },
       "issuer_TYD.html": {
         "accepted": false,
         "http_status": 403,
-        "path": "sources/raw/distributions/objects/efd6cc0cc2ad17504cff44fa0ab85c47c7335379a0b0b184e92d798db78504df",
-        "retrieved_at_utc": "2026-12-15T11:29:50.788903+00:00",
+        "path": "sources/raw/distributions/objects/1dae3093887bf8e12bb05222403c59bde2e228c66064cbff76e5f381b88b8301",
+        "retrieved_at_utc": "2026-12-16T02:32:41.448433+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "efd6cc0cc2ad17504cff44fa0ab85c47c7335379a0b0b184e92d798db78504df",
+        "sha256": "1dae3093887bf8e12bb05222403c59bde2e228c66064cbff76e5f381b88b8301",
         "url": "https://www.direxion.com/product/daily-7-10-year-treasury-bull-bear-3x-etfs"
       },
       "issuer_UBT_2025.json": {
@@ -3160,7 +3160,7 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/f8ac492fea1f30395d30917846e4fd51594041cfb2c01bd588f12402b87a1969",
-        "retrieved_at_utc": "2026-12-15T11:29:50.522394+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:39.878359+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "f8ac492fea1f30395d30917846e4fd51594041cfb2c01bd588f12402b87a1969",
         "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2025"
@@ -3173,7 +3173,7 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/c2517e77b84f1021f2887db7dd3663d7c034ab5eb1dddf2efbb3a1245ca19842",
-        "retrieved_at_utc": "2026-12-15T11:29:50.700920+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:40.444017+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "c2517e77b84f1021f2887db7dd3663d7c034ab5eb1dddf2efbb3a1245ca19842",
         "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2026"
@@ -3186,7 +3186,7 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/d959d8289519ee44d63b0e53739a444976a8fe9aa84346ddffd8423f45e82cc9",
-        "retrieved_at_utc": "2026-12-15T11:29:49.194673+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:35.672551+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "d959d8289519ee44d63b0e53739a444976a8fe9aa84346ddffd8423f45e82cc9",
         "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2025"
@@ -3199,7 +3199,7 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/028c7a0d9c4c816a076af2ef7a00b377b46b908dbb88d1eef3d82e257c323d36",
-        "retrieved_at_utc": "2026-12-15T11:29:49.384282+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:36.248981+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "028c7a0d9c4c816a076af2ef7a00b377b46b908dbb88d1eef3d82e257c323d36",
         "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2026"
@@ -3212,7 +3212,7 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/2e5fa49d12ccfa87cfbe294860bfb97ab61cf5018fae26e73e9e26a9c69af4fa",
-        "retrieved_at_utc": "2026-12-15T11:29:49.928350+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:37.959025+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "2e5fa49d12ccfa87cfbe294860bfb97ab61cf5018fae26e73e9e26a9c69af4fa",
         "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2025"
@@ -3225,7 +3225,7 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/f05e223c5cbcb08e74ab611231c7e566a6de98472e7ee202cea3312feb32abbe",
-        "retrieved_at_utc": "2026-12-15T11:29:50.151818+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:38.518724+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "f05e223c5cbcb08e74ab611231c7e566a6de98472e7ee202cea3312feb32abbe",
         "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2026"
@@ -3238,7 +3238,7 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/176aa53804827219fe50167ca50ad22ef51dd2c3b380aaa0485687bf1808ed96",
-        "retrieved_at_utc": "2026-12-15T11:29:47.087435+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:29.033849+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "176aa53804827219fe50167ca50ad22ef51dd2c3b380aaa0485687bf1808ed96",
         "url": "https://advisors.vanguard.com/investments/products/api/funds/3141/pricing/distributions?hasDistributionYield=true"
@@ -3252,7 +3252,7 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/7012b78bb2fea80ba3c341f571c26e22a90f60923a94cabfcf6ed2c900efdc3a",
-        "retrieved_at_utc": "2026-12-15T11:29:48.364772+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:32.506838+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "7012b78bb2fea80ba3c341f571c26e22a90f60923a94cabfcf6ed2c900efdc3a",
         "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx"
@@ -3273,13 +3273,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/160c9ae9efeb03e7263d495614a6f0f8a279377d7593a1de379a370dafa741c8",
+        "path": "sources/raw/distributions/objects/e7e0ba76f5887e64d904d4177a3e0c37c31a3050bae1c9c1dba30a42b188f5a9",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.747589+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:21.542147+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "160c9ae9efeb03e7263d495614a6f0f8a279377d7593a1de379a370dafa741c8",
+        "sha256": "e7e0ba76f5887e64d904d4177a3e0c37c31a3050bae1c9c1dba30a42b188f5a9",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_BWX_2025-11-02.json": {
         "accepted": true,
@@ -3289,13 +3289,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/7426d9da0c01fcbe450c82d33d57c6909dd78a2631e5455054a41c3acafbc631",
+        "path": "sources/raw/distributions/objects/f286cd51fa95bd7751990445a27fff0bf99ebb5ef91e0a2e0c8b350a701d3063",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.754726+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:21.529716+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "7426d9da0c01fcbe450c82d33d57c6909dd78a2631e5455054a41c3acafbc631",
+        "sha256": "f286cd51fa95bd7751990445a27fff0bf99ebb5ef91e0a2e0c8b350a701d3063",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/BWX?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/BWX?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_BWZ_2025-11-02.json": {
         "accepted": true,
@@ -3305,13 +3305,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/fa734303eb0233806384ffa7524b08f6ad4e57876c0da9696e8a820b7e203c39",
+        "path": "sources/raw/distributions/objects/32c1e78f6b4f84e4a65a395c9cdd059c942a101a4effc1c7d408aca3d007678e",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.760190+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:21.694949+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "fa734303eb0233806384ffa7524b08f6ad4e57876c0da9696e8a820b7e203c39",
+        "sha256": "32c1e78f6b4f84e4a65a395c9cdd059c942a101a4effc1c7d408aca3d007678e",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/BWZ?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/BWZ?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_DBC_2025-11-02.json": {
         "accepted": true,
@@ -3321,13 +3321,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/2dca016a365d5aa735f076482648e23ffae30d1eb8aab37fcb313a2522cce83c",
+        "path": "sources/raw/distributions/objects/1144247531770380540b686b2f08c8fdc98ef3cbf2175c39f092dd98cc37b7ca",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.854916+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:22.038932+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "2dca016a365d5aa735f076482648e23ffae30d1eb8aab37fcb313a2522cce83c",
+        "sha256": "1144247531770380540b686b2f08c8fdc98ef3cbf2175c39f092dd98cc37b7ca",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_GLD_2025-11-02.json": {
         "accepted": true,
@@ -3337,13 +3337,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/8cd38be8a082d53a3a0d327f854a7f89b0e73c7190ef0e1407888278581f9f63",
+        "path": "sources/raw/distributions/objects/feb48316cc6749cf79b965da7541b5dedd055010e9884bc12143a91cbec9f236",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.803560+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:21.898604+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "8cd38be8a082d53a3a0d327f854a7f89b0e73c7190ef0e1407888278581f9f63",
+        "sha256": "feb48316cc6749cf79b965da7541b5dedd055010e9884bc12143a91cbec9f236",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_IEF_2025-11-02.json": {
         "accepted": true,
@@ -3353,13 +3353,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/063dc2d62654346ebd116903f4842a375417e9ec38978e9073d19f77f1b8049d",
+        "path": "sources/raw/distributions/objects/76000bd9e3d2e252d21d9aa0dfcf0a68c2468f9ed9a00d02737639fce70c5dcd",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.699197+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:21.346883+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "063dc2d62654346ebd116903f4842a375417e9ec38978e9073d19f77f1b8049d",
+        "sha256": "76000bd9e3d2e252d21d9aa0dfcf0a68c2468f9ed9a00d02737639fce70c5dcd",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/IEF?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/IEF?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_ISHG_2025-11-02.json": {
         "accepted": true,
@@ -3369,13 +3369,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/fb0c54cec695c4e203ecc550e88a6285b54040afe718d5684aaa125b20eaa3f2",
+        "path": "sources/raw/distributions/objects/9ace57a86432e2bb567067fb0f399398375499167ca05babc5182b0e2beae698",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.757899+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:21.558807+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "fb0c54cec695c4e203ecc550e88a6285b54040afe718d5684aaa125b20eaa3f2",
+        "sha256": "9ace57a86432e2bb567067fb0f399398375499167ca05babc5182b0e2beae698",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/ISHG?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/ISHG?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_SHY_2025-11-02.json": {
         "accepted": true,
@@ -3385,13 +3385,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/54bbb32162bcb1b5a3b2bc20a85416625627e0a30bb0ea2df0fa77b6a1dc0233",
+        "path": "sources/raw/distributions/objects/35a492b0e274d11ea604e2f33295c831f46b1bc31cf23d117fb4d3dd9ed41cea",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.705872+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:21.375629+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "54bbb32162bcb1b5a3b2bc20a85416625627e0a30bb0ea2df0fa77b6a1dc0233",
+        "sha256": "35a492b0e274d11ea604e2f33295c831f46b1bc31cf23d117fb4d3dd9ed41cea",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/SHY?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/SHY?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_SSO_2025-11-02.json": {
         "accepted": true,
@@ -3401,13 +3401,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/e306be7402f9c8eecc1ad76668be393e12d075d3ddceeabbb25baffe3106c01c",
+        "path": "sources/raw/distributions/objects/d9c40d9a783e1720aadd544797e28a8a7b80541803ace768dbb538eb4d5bb85c",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.862837+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:22.064878+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "e306be7402f9c8eecc1ad76668be393e12d075d3ddceeabbb25baffe3106c01c",
+        "sha256": "d9c40d9a783e1720aadd544797e28a8a7b80541803ace768dbb538eb4d5bb85c",
         "split_events": 1,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_TLT_2025-11-02.json": {
         "accepted": true,
@@ -3417,13 +3417,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/513e681bd20c5b5f118d7b717c1898885c0e496528f71257775dcd5d87a33f35",
+        "path": "sources/raw/distributions/objects/5ab8b5fa88699faaa1eadb747e70d4a6e1715db3969dfb060f4edf8e90c887a8",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.700579+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:24.754543+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "513e681bd20c5b5f118d7b717c1898885c0e496528f71257775dcd5d87a33f35",
+        "sha256": "5ab8b5fa88699faaa1eadb747e70d4a6e1715db3969dfb060f4edf8e90c887a8",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_TMF_2025-11-02.json": {
         "accepted": true,
@@ -3433,13 +3433,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/5fa9e09dcda8a357d85d41e1841a309e5d7283394be655cc1789f989785cee4c",
+        "path": "sources/raw/distributions/objects/aca924e2146835dcad4d4db6f44f2994512f95e391fa9449161fe4c682dc56e3",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.817124+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:21.903137+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "5fa9e09dcda8a357d85d41e1841a309e5d7283394be655cc1789f989785cee4c",
+        "sha256": "aca924e2146835dcad4d4db6f44f2994512f95e391fa9449161fe4c682dc56e3",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_TYD_2025-11-02.json": {
         "accepted": true,
@@ -3449,13 +3449,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/b38469e2c33c0d440d04cecfff41559dcb7045e20fed20f1c8985ccd8fb060bf",
+        "path": "sources/raw/distributions/objects/464f53cc3c7db62eb3f55015d13350b6cffd19a1d5e273c6e2c0a9748cdff399",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.806789+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:21.747279+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "b38469e2c33c0d440d04cecfff41559dcb7045e20fed20f1c8985ccd8fb060bf",
+        "sha256": "464f53cc3c7db62eb3f55015d13350b6cffd19a1d5e273c6e2c0a9748cdff399",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_UBT_2025-11-02.json": {
         "accepted": true,
@@ -3465,13 +3465,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/c250bcea09680e0ccfc81cb390e9c9e76d0005cc96b3a86a4f898ec828744f49",
+        "path": "sources/raw/distributions/objects/4c813f82ea5fd0ba8a10535516f692fa6e6a8a821e3af5bf62d5b24bffa71653",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.907429+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:22.208118+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "c250bcea09680e0ccfc81cb390e9c9e76d0005cc96b3a86a4f898ec828744f49",
+        "sha256": "4c813f82ea5fd0ba8a10535516f692fa6e6a8a821e3af5bf62d5b24bffa71653",
         "split_events": 1,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UBT?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UBT?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_UGL_2025-11-02.json": {
         "accepted": true,
@@ -3481,13 +3481,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/9059c48f3cfd3e6005a55d298281109e60db0281e0f4cd47250f6239f766aa35",
+        "path": "sources/raw/distributions/objects/5c9e37aef0f7d5f0e12e8852fc8343a3d093aec253d4529976ccba75cde1959a",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.839152+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:21.887292+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "9059c48f3cfd3e6005a55d298281109e60db0281e0f4cd47250f6239f766aa35",
+        "sha256": "5c9e37aef0f7d5f0e12e8852fc8343a3d093aec253d4529976ccba75cde1959a",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UGL?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UGL?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_UPRO_2025-11-02.json": {
         "accepted": true,
@@ -3497,13 +3497,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/bd8eea4ab232d00fa0ea3f9a34d424997477d396410aabbaf034ed05c4965b36",
+        "path": "sources/raw/distributions/objects/d4baf1ed589c5c2d4fac81aa22a33d47b322c91ae7856377e4cb11dd30cc89a3",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.797061+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:21.699358+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "bd8eea4ab232d00fa0ea3f9a34d424997477d396410aabbaf034ed05c4965b36",
+        "sha256": "d4baf1ed589c5c2d4fac81aa22a33d47b322c91ae7856377e4cb11dd30cc89a3",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UPRO?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UPRO?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_UST_2025-11-02.json": {
         "accepted": true,
@@ -3513,13 +3513,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/c55da1b01cd395cba480d32cace31952d0b64a26ff23b3dce15180322e6a1c91",
+        "path": "sources/raw/distributions/objects/a5382bdf4b4b94ba160b29c16db547c3261430264c9b86efd147227dfa6ee950",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.888147+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:22.201030+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "c55da1b01cd395cba480d32cace31952d0b64a26ff23b3dce15180322e6a1c91",
+        "sha256": "a5382bdf4b4b94ba160b29c16db547c3261430264c9b86efd147227dfa6ee950",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UST?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UST?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_VT_2025-11-02.json": {
         "accepted": true,
@@ -3529,13 +3529,13 @@
         "first_quote": "2025-11-03",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/438d8bcbe9b578195c298c8bcd13e20bb5e1393603bf86330f85eec9d7965ca3",
+        "path": "sources/raw/distributions/objects/46c2f54a8009391a4b4f046a190a80c15900c72b79dadfc680aba979cc9a6ebc",
         "quote_count": 280,
-        "retrieved_at_utc": "2026-12-15T11:29:45.694455+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:21.389657+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "438d8bcbe9b578195c298c8bcd13e20bb5e1393603bf86330f85eec9d7965ca3",
+        "sha256": "46c2f54a8009391a4b4f046a190a80c15900c72b79dadfc680aba979cc9a6ebc",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       "yahoo_WLDU_2025-11-02.json": {
         "accepted": true,
@@ -3545,13 +3545,13 @@
         "first_quote": "2026-03-10",
         "http_status": 200,
         "last_quote": "2026-12-14",
-        "path": "sources/raw/distributions/objects/07b13ce4493b8d587cae79218b0e786f5efd03f134d4bce23a985a880798e9e6",
+        "path": "sources/raw/distributions/objects/5ff5a1df39481f92a880643970e47609c806368e2757a4e9eeb6fa75bf8914ba",
         "quote_count": 194,
-        "retrieved_at_utc": "2026-12-15T11:29:45.857815+00:00",
+        "retrieved_at_utc": "2026-12-16T02:32:22.043397+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "07b13ce4493b8d587cae79218b0e786f5efd03f134d4bce23a985a880798e9e6",
+        "sha256": "5ff5a1df39481f92a880643970e47609c806368e2757a4e9eeb6fa75bf8914ba",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/WLDU?period1=1762041600&period2=1797379200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/WLDU?period1=1762041600&period2=1797465600&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       }
     }
   },
@@ -4867,7 +4867,7 @@
     "http_status": 200,
     "last_year": 2026,
     "path": "sources/raw/distributions/objects/c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d",
-    "retrieved_at_utc": "2026-12-15T11:29:51.945494+00:00",
+    "retrieved_at_utc": "2026-10-28T16:30:53.534916+00:00",
     "rights": "JST data and derived weights retain the source non-commercial restrictions.",
     "sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d",
     "url": "https://sfff5b3ac9317c4be.jimcontent.com/download/version/1720600177/module/9834512569/name/JSTdatasetR6.xlsx"
