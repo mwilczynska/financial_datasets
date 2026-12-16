@@ -3,11 +3,11 @@
   "asset_name": "Broad Commodities / DBC-like Total Return",
   "source": "Pinned Trading_Commo public GSCI daily ER/TR workbook (author-claimed Bloomberg PX_LAST; provider back-calculated before 1991-05-01), on preserved CMDTY dates through 1991-01-02; Yahoo ^BCOM excess return plus ^IRX collateral through 2006-02-06; Yahoo DBC ETF thereafter",
   "build_timestamp_utc": "2026-10-01T02:13:40.386407+00:00",
-  "row_count": 14282,
-  "first_date": "1970-01-02",
+  "row_count": 14283,
+  "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/broad_commodities.csv",
-  "csv_sha256": "8ec155959ea2464c668b0fc7555dc327144e33eaada7360b74ec85058eb4b47b",
+  "csv_sha256": "66092c89395ec9f9acfb5eb294976b584ebf6bb9967710798b9b09ba21b55500",
   "parquet_written": true,
   "quality_flags": [
     "backcalculated_gsci_daily_excess_and_total_return",
@@ -15,7 +15,7 @@
     "observed_yahoo_dbc_dblci_total_return_etf"
   ],
   "segment_row_counts": {
-    "backcalculated_gsci_daily_excess_and_total_return": 5255,
+    "backcalculated_gsci_daily_excess_and_total_return": 5256,
     "model_bcom_excess_return_plus_tbill_collateral": 3781,
     "observed_yahoo_dbc_dblci_total_return_etf": 5246
   },
@@ -143,5 +143,19 @@
       }
     }
   },
-  "parquet_sha256": "ad7f007aba23618c0e13acb9472e837c4346a2a2e72646e98e15de5d58cf5786"
+  "parquet_sha256": "5861557fd8464c6b5a759eab27799b2986f5761bbf07e0fa8cf9740802beccec",
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T03:44:44.019177+00:00",
+      "reason": "BCOM collateral accrued over calendar days instead of one day per observation",
+      "rows_replaced": 821,
+      "segment_flag": "model_bcom_excess_return_plus_tbill_collateral",
+      "method": "IRX recovered from each published row; total = (1 + excess) * (1 + IRX/100 * days/365) - 1"
+    },
+    {
+      "timestamp_utc": "2026-12-16T05:47:04.708168+00:00",
+      "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
+      "method": "GSCI December 1969 base level 100; 1970-01-02 return zero; levels unchanged"
+    }
+  ]
 }

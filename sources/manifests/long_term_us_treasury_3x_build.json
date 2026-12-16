@@ -8,13 +8,13 @@
   "financing_benchmark": "^IRX",
   "observed_etf": "TMF",
   "build_timestamp_utc": "2026-07-23T02:34:09.378071+00:00",
-  "row_count": 14300,
-  "first_date": "1970-01-02",
+  "row_count": 14301,
+  "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "synthetic_rows": 9857,
   "observed_etf_rows": 4342,
   "csv_path": "data/processed/long_term_us_treasury_3x.csv",
-  "csv_sha256": "3ce0e2cedfa6522e7b6481c932668848696da5eace301e7f36d54971b8a0b084",
+  "csv_sha256": "1f745d883fced05cb4513598da90ca03b714fc7550b8e264fac8835dfb86d44a",
   "parquet_written": true,
   "quality_flags": [
     "model_3x_daily_reset_synthetic_from_ltt_total_return_minus_financing_and_fee",
@@ -44,5 +44,34 @@
         "last_date": "2026-12-14"
       }
     }
-  }
+  },
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T02:32:04.625479+00:00",
+      "reason": "Treasury par-bond model: roll every cash flow by calendar days and count coupon income once (STT overstated, LTT understated, ITT slightly overstated)",
+      "segment_flag": "model_3x_daily_reset_synthetic_from_ltt_total_return_minus_financing_and_fee",
+      "rows_replaced": 4078,
+      "method": "return + 3 x change in long_term_us_treasury daily total return"
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:04:02.710577+00:00",
+      "reason": "LTT 1970-01-02 to 1977-02-14 uses the H.15 20-year constant-maturity yield instead of the Fed 10-year yield; observed par yields (H.15, ^TYX) converted from bond-equivalent to continuous compounding",
+      "segment_flag": "model_3x_daily_reset_synthetic_from_ltt_total_return_minus_financing_and_fee",
+      "rows_replaced": 3959,
+      "method": "return + 3 x change in long_term_us_treasury daily total return"
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:05:58.787560+00:00",
+      "reason": "LTT long-yield source switches measured within one series; removes one-day jumps at 1977-02-15 and 1985-11-25",
+      "segment_flag": "model_3x_daily_reset_synthetic_from_ltt_total_return_minus_financing_and_fee",
+      "rows_replaced": 2,
+      "method": "return + 3 x change in long_term_us_treasury daily total return"
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:17:16.820804+00:00",
+      "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
+      "returns_changed": 1,
+      "method": "3x daily-reset model on the base 1970-01-02 return; ^IRX 7.920000076293945"
+    }
+  ]
 }

@@ -17,6 +17,9 @@ REQUIRED_RAW_BY_TEST = {
     "test_global_bonds_contract.py::test_global_bonds_early_segment_anchors_to_jst_annual_returns": Path(
         "sources/raw/global_bonds_jst_macrohistory_r6.xlsx"
     ),
+    "test_global_bonds_contract.py::test_global_bonds_anchor_includes_canada_with_its_gdp_weight": Path(
+        "sources/raw/global_bonds_jst_macrohistory_r6.xlsx"
+    ),
     "test_global_short_term_bonds_contract.py::test_glstbond_basket_weights_are_economically_sane": Path(
         "sources/raw/global_short_term_bonds_jst_macrohistory_r6.xlsx"
     ),

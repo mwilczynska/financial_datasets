@@ -67,7 +67,7 @@ def test_global_stocks_minimum_coverage_and_unique_sorted_dates():
     rows = read_csv(DATASET)
     dates = [date.fromisoformat(row["Date"]) for row in rows]
     first_date = dates[0]
-    assert first_date >= date(1970, 1, 1)
+    assert first_date >= date(1969, 12, 31)
     assert first_date <= date(1970, 1, 1) + timedelta(days=7)
     assert dates == sorted(dates)
     assert len(dates) == len(set(dates))
@@ -143,3 +143,24 @@ def test_global_stocks_vt_segment_matches_raw_vt_adjusted_returns():
         if adj is not None:
             previous_adj = adj
     assert checked > 4000
+
+
+def test_global_stocks_early_segment_is_not_a_us_only_path():
+    import math
+
+    def monthly(rows):
+        by_month: dict[str, Decimal] = {}
+        for row in rows:
+            if row["Total Return"] and "1970-02-01" <= row["Date"] <= "1989-12-31":
+                by_month[row["Date"][:7]] = by_month.get(row["Date"][:7], Decimal("1")) * (Decimal("1") + dval(row["Total Return"]))
+        return {month: float(growth) - 1 for month, growth in by_month.items()}
+
+    world = monthly(read_csv(DATASET))
+    us = monthly(read_csv(Path("data/processed/us_large_cap_sp500.csv")))
+    months = sorted(set(world) & set(us))
+    assert len(months) == 239
+    a, b = [world[m] for m in months], [us[m] for m in months]
+    mean_a, mean_b = sum(a) / len(a), sum(b) / len(b)
+    covariance = sum((x - mean_a) * (y - mean_b) for x, y in zip(a, b))
+    correlation = covariance / math.sqrt(sum((x - mean_a) ** 2 for x in a) * sum((y - mean_b) ** 2 for y in b))
+    assert 0.6 < correlation < 0.95

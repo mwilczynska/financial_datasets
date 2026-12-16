@@ -20,18 +20,20 @@ except ImportError:
     import build_cpi_inflation as cpi
 
 
-FRED_SERIES = "CPIAUCSL"
+FRED_SERIES = "CPIAUCNS"
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
-FRED_TABLE_URL = "https://fred.stlouisfed.org/data/CPIAUCSL"
+FRED_TABLE_URL = f"https://fred.stlouisfed.org/data/{FRED_SERIES}"
 FRED_USER_AGENT = "financial_datasets/1.0 (+https://github.com/mwilczynska/financial_datasets)"
 TRANSIENT_STATUS = (429, 500, 502, 503, 504)
+BLS_KEY = f"BLS_{cpi.BLS_SERIES}"
+FRED_KEY = f"FRED_{FRED_SERIES}"
+FRED_TABLE_KEY = f"FRED_{FRED_SERIES}_TABLE"
 SOURCE_FILES = {
-    "BLS_CUSR0000SA0": "sources/raw/incremental/cpi_bls_recent.json",
-    "FRED_CPIAUCSL": "sources/raw/incremental/cpi_fred_recent.csv",
-    "FRED_CPIAUCSL_TABLE": "sources/raw/incremental/cpi_fred_recent.html",
+    BLS_KEY: "sources/raw/incremental/cpi_bls_recent.json",
+    FRED_KEY: "sources/raw/incremental/cpi_fred_recent.csv",
+    FRED_TABLE_KEY: "sources/raw/incremental/cpi_fred_recent.html",
 }
-SOURCE_URLS = {"BLS_CUSR0000SA0": cpi.BLS_API_URL, "FRED_CPIAUCSL": FRED_URL,
-               "FRED_CPIAUCSL_TABLE": FRED_TABLE_URL}
+SOURCE_URLS = {BLS_KEY: cpi.BLS_API_URL, FRED_KEY: FRED_URL, FRED_TABLE_KEY: FRED_TABLE_URL}
 
 
 def transient_error(error: requests.RequestException) -> bool:
@@ -46,12 +48,12 @@ def parse_fred_table(content: str, start_year: int, end: date) -> list[tuple[dat
              for row in page.xpath("//tr")]
     pairs = [row for row in cells if len(row) == 2]
     metadata = {key.rstrip(":"): value for key, value in pairs}
-    if (metadata.get("Series ID") != FRED_SERIES or metadata.get("Seasonal Adjustment") != "Seasonally Adjusted"
+    if (metadata.get("Series ID") != FRED_SERIES or metadata.get("Seasonal Adjustment") != "Not Seasonally Adjusted"
             or metadata.get("Frequency") != "Monthly" or metadata.get("Units") != "Index 1982-1984=100"
             or "Bureau of Labor Statistics" not in metadata.get("Source", "")):
         definition = {key: metadata.get(key) for key in ("Series ID", "Source", "Seasonal Adjustment", "Frequency", "Units")}
         raise RuntimeError(f"FRED data table has incorrect CPI series, source, units, or adjustment: {definition}")
-    rows = ["observation_date,CPIAUCSL"]
+    rows = [f"observation_date,{FRED_SERIES}"]
     rows.extend(f"{day},{value}" for day, value in pairs if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day))
     return parse_fred_monthly("\n".join(rows), start_year, end)
 
@@ -72,7 +74,9 @@ def parse_fred_monthly(content: str, start_year: int, end: date) -> list[tuple[d
         value = float(raw_value)
         if day.day != 1 or not math.isfinite(value) or value <= 0:
             raise RuntimeError(f"Invalid FRED CPI observation on {day}")
-        monthly.append((day, value))
+        placed = cpi.month_end(day.year, day.month)
+        if placed <= end:
+            monthly.append((placed, value))
     return validate_monthly(monthly, end)
 
 
@@ -80,7 +84,8 @@ def validate_monthly(monthly: list[tuple[date, float]], end: date) -> list[tuple
     days = [day for day, _ in monthly]
     if not days or days != sorted(set(days)):
         raise RuntimeError("CPI monthly source has empty, duplicate, or unsorted observations")
-    if any(day.day != 1 or day > end or not math.isfinite(value) or value <= 0 for day, value in monthly):
+    if any(day != cpi.month_end(day.year, day.month) or day > end or not math.isfinite(value) or value <= 0
+           for day, value in monthly):
         raise RuntimeError("CPI monthly source has invalid dates or levels")
     if (end - days[-1]).days > 90:
         raise RuntimeError(f"CPI monthly source is stale: {days[-1]}")
@@ -130,7 +135,7 @@ def fetch_recent_monthly(root: Path, existing: list[dict[str, str]], previous_mo
             raise
         fallback_reason = str(error)
         print(f"BLS CPI temporarily unavailable; checking FRED {FRED_SERIES}: {error}", flush=True)
-        key, parser = "FRED_CPIAUCSL", parse_fred_monthly
+        key, parser = FRED_KEY, parse_fred_monthly
         try:
             # Fetch the standard series export and slice locally, avoiding graph-render date parameters.
             response = session.get(FRED_URL, params={"id": FRED_SERIES}, timeout=(10, 20),
@@ -143,7 +148,7 @@ def fetch_recent_monthly(root: Path, existing: list[dict[str, str]], previous_mo
             response = session.get(FRED_TABLE_URL, timeout=(10, 30),
                                    headers={"User-Agent": FRED_USER_AGENT, "Accept": "text/html"})
             response.raise_for_status()
-            key, parser = "FRED_CPIAUCSL_TABLE", parse_fred_table
+            key, parser = FRED_TABLE_KEY, parse_fred_table
         content = response.content
         monthly = parser(content.decode("utf-8-sig"), start_year, end)
         validate_fred_overlap(monthly, existing, previous_monthly)
@@ -152,7 +157,7 @@ def fetch_recent_monthly(root: Path, existing: list[dict[str, str]], previous_mo
         body = response.json()
         monthly = parse_bls_recent(body, end)
         content = json.dumps(body).encode("utf-8")
-        key, url, series_id = "BLS_CUSR0000SA0", cpi.BLS_API_URL, cpi.BLS_SERIES
+        key, url, series_id = BLS_KEY, cpi.BLS_API_URL, cpi.BLS_SERIES
     if previous_monthly not in dict(monthly):
         raise RuntimeError(f"CPI response omitted committed monthly anchor {previous_monthly}")
     path = root / SOURCE_FILES[key]
@@ -176,7 +181,7 @@ def load_recent_monthly(root: Path, records: dict, end: date,
         raise RuntimeError("Missing or unexpected current CPI source record")
     key, record = next(iter(records.items()))
     expected_url = SOURCE_URLS[key]
-    expected_series = cpi.BLS_SERIES if key == "BLS_CUSR0000SA0" else FRED_SERIES
+    expected_series = cpi.BLS_SERIES if key == BLS_KEY else FRED_SERIES
     if (record.get("path") != SOURCE_FILES[key] or record.get("url") != expected_url
             or record.get("series_id") != expected_series or record.get("requested_end_date") != end.isoformat()):
         raise RuntimeError("CPI source provenance does not match the requested delivery route/date")
@@ -186,11 +191,11 @@ def load_recent_monthly(root: Path, records: dict, end: date,
     content = (root / SOURCE_FILES[key]).read_bytes()
     if hashlib.sha256(content).hexdigest() != record.get("sha256"):
         raise RuntimeError("CPI source response hash disagrees with build metadata")
-    if key == "BLS_CUSR0000SA0":
+    if key == BLS_KEY:
         monthly = parse_bls_recent(json.loads(content), end)
     else:
         previous = max(date.fromisoformat(row["Date"]) for row in baseline if row["Quality Flag"] == cpi.MONTHLY_FLAG)
-        parser = parse_fred_monthly if key == "FRED_CPIAUCSL" else parse_fred_table
+        parser = parse_fred_monthly if key == FRED_KEY else parse_fred_table
         monthly = parser(content.decode("utf-8-sig"), max(1970, previous.year - 1), end)
         validate_fred_overlap(monthly, baseline, previous)
     if record.get("first_date") != monthly[0][0].isoformat() or record.get("last_date") != monthly[-1][0].isoformat():

@@ -21,7 +21,7 @@ sources:
     status: active
     url: https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip
     coverage_used: 1999-01-04 onward
-    notes: Set around 14:15 CET on TARGET business days and published for information purposes only.
+    notes: Set around 14:10 CET on TARGET business days and published for information purposes only.
 method:
   close: spot rate, USD per 1 EUR
   adj_close: equal to Close; no interest carry

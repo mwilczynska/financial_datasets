@@ -39,7 +39,7 @@ sources:
     url: https://leverageshares.com/us/etfs/leverage-shares-2x-long-world-stock-daily-etf/
 validation:
   coverage_anchor_date: 1970-01-01
-  current_first_observation: 1970-01-02
+  current_first_observation: 1969-12-31
   live_overlap_target: WLDU
 automated_publication:
   mode: incremental_from_committed_processed_csv

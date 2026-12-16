@@ -8,6 +8,8 @@ import hashlib
 import io
 import json
 import math
+import re
+import zipfile
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -15,19 +17,25 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import requests
 
 try:
+    from .treasury_model import flat_yield_discount, step_returns
     from .historical_sources import load_historical_source, read_json, source_record, validate_dated_rows, validate_yahoo_chart, write_json
 except ImportError:  # direct script execution
+    from treasury_model import flat_yield_discount, step_returns
     from historical_sources import load_historical_source, read_json, source_record, validate_dated_rows, validate_yahoo_chart, write_json
 
 
 ASSET_ID = "long_term_us_treasury"
 ASSET_NAME = "Long-Term U.S. Treasury / TLT-like Total Return"
-START_DATE = date(1970, 1, 1)
+# Base observation: the last trading day of 1969, so the 1970-01-02 return is captured.
+START_DATE = date(1969, 12, 31)
 FED_NOMINAL_YIELD_CURVE_URL = "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv"
 SYNTHETIC_MATURITY_YEARS = 25.0
 VUSTX_SYMBOL = "VUSTX"
 TLT_SYMBOL = "TLT"
 TYX_SYMBOL = "^TYX"  # CBOE 30-year Treasury yield index; available from 1977-02-15
+H15_PACKAGE_URL = "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip"
+H15_20Y_SERIES = "RIFLGFCY20_N.B"  # Federal Reserve H.15 20-year Treasury constant maturity, business day
+TYX_START = "1977-02-15"
 SOURCE = "Federal Reserve nominal yield curve; Yahoo ^TYX 30y yield; Yahoo Finance chart API (VUSTX and TLT adjusted close)"
 YAHOO_COLUMNS = ["Date", "Open", "High", "Low", "Close", "Adj Close", "Volume"]
 PROJECT_COLUMNS = ["Price Return", "Total Return", "Source", "Quality Flag", "Source Notes"]
@@ -37,10 +45,10 @@ VUSTX_FLAG = "observed_yahoo_vustx_long_treasury_total_return_proxy"
 TLT_FLAG = "observed_yahoo_tlt_20_plus_treasury_total_return"
 FED_SYNTHETIC_NOTES = (
     "Synthetic 25-year constant-maturity par Treasury model. Yield source hierarchy: (1) Fed SVENY25/SVENY30 "
-    "pre-computed smoothed yields when available (from Nov 1985); (2) Yahoo ^TYX 30-year observed yield "
-    "(from Feb 1977); (3) Fed SVENY10 as proxy when curve was flat/inverted (from Aug 1971); "
-    "(4) Svensson BETA-fitted 10-year yield as last resort (1970-Aug 1971). Adj Close includes coupon carry; "
-    "this is model-derived, not an observed fund or constituent-level index."
+    "zero yields when available (from Nov 1985); (2) Yahoo ^TYX observed 30-year par yield (from Feb 1977); "
+    "(3) Federal Reserve H.15 20-year constant-maturity par yield (1970 to Feb 1977). Par yields are converted "
+    "from bond-equivalent to continuous compounding. Adj Close includes coupon income; this is model-derived, "
+    "not an observed fund or constituent-level index."
 )
 VUSTX_NOTES = (
     "Normalized index. Close compounds VUSTX close returns; Adj Close compounds VUSTX adjusted-close returns. "
@@ -137,7 +145,7 @@ def chart_rows(payload: dict) -> list[dict[str, float | int | str]]:
 
         rows.append(
             {
-                "Date": datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat(),
+                "Date": (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat(),
                 "Close": float(close),
                 "Adj Close": float(adjusted),
                 "Volume": quote.get("volume", [None])[index],
@@ -192,94 +200,131 @@ def fitted_zero_rate(curve: dict[str, float | str], maturity: float) -> float:
     return value / 100.0
 
 
-def price_coupon_bond_from_zero_curve(curve: dict[str, float | str], coupon_rate: float, maturity_years: float) -> float:
-    coupon = coupon_rate / 2.0 * 100.0
-    periods = max(1, int(math.ceil(maturity_years * 2)))
-    price = 0.0
-    for period in range(1, periods + 1):
-        cashflow_time = min(period / 2.0, maturity_years)
-        cashflow = coupon
-        if period == periods:
-            cashflow += 100.0
-        zero_rate = interpolated_zero_rate(curve, cashflow_time)
-        price += cashflow * math.exp(-zero_rate * cashflow_time)
-    return price
+def continuous_from_bond_equivalent(yield_rate: float) -> float:
+    """Convert a semi-annual bond-equivalent par yield into a continuously compounded yield."""
+    return 2.0 * math.log1p(yield_rate / 2.0)
 
 
-def price_coupon_bond_at_flat_yield(coupon_rate: float, yield_rate: float, maturity_years: float) -> float:
-    """Price a semi-annual coupon bond at a single flat yield (all cashflows discounted at yield_rate)."""
-    coupon = coupon_rate / 2.0 * 100.0
-    periods = max(1, int(math.ceil(maturity_years * 2)))
-    price = 0.0
-    for period in range(1, periods + 1):
-        cashflow_time = min(period / 2.0, maturity_years)
-        cashflow = coupon
-        if period == periods:
-            cashflow += 100.0
-        price += cashflow * math.exp(-yield_rate * cashflow_time)
-    return price
-
-
-def stable_long_yield(day: str, curve: dict[str, float | str], tyx_by_date: dict[str, float]) -> float:
+def long_yield_candidates(
+    day: str, curve: dict[str, float | str], tyx_by_date: dict[str, float],
+    h15_20y: dict[str, float] | None = None,
+) -> dict[str, float]:
     """
-    Return the best available stable long-end Treasury yield for the given day.
+    Every long-end Treasury yield available on the day, continuously compounded, in priority order.
 
-    Priority order:
-    1. Fed pre-computed SVENY25 or SVENY30 (stable, available Nov 1985+).
-    2. Yahoo ^TYX observed 30-year yield (available Feb 1977+).
-    3. Fed SVENY10 as a proxy — the yield curve was flat/inverted in 1971-1977,
-       so the 10-year rate was within ~50 bps of the 25-30 year rate.
-    4. Svensson-fitted 10-year rate (BETA parameters) — stable at this maturity
-       unlike the extrapolation to 25 years.
+    1. `fed_long`: Fed pre-computed SVENY25 (else SVENY30) zero yield (available Nov 1985+).
+    2. `tyx`: Yahoo ^TYX observed 30-year par yield (available Feb 1977+).
+    3. `h15_20y`: Federal Reserve H.15 20-year constant-maturity par yield (daily from 1962),
+       latest value within five days.
+    4. `fed_10y`: Fed SVENY10, else the Svensson-fitted 10-year rate; used only where no
+       longer yield exists.
 
-    Using observed or near-maturity yields eliminates the Svensson instability
-    that arises from extrapolating BETA0 (the long-run asymptote) to 25 years
-    when the model is poorly identified in the early 1970s.
+    Observed par yields are quoted on a semi-annual bond-equivalent basis and are converted to
+    continuous compounding. Before December 2026 the 1970-1977 input was the Fed 10-year yield,
+    below the 20-30 year yields a TLT-like bond earns.
     """
+    candidates: dict[str, float] = {}
     for key in ("SVENY25", "SVENY30"):
         val = curve.get(key)
         if val is not None and isinstance(val, float):
-            return val
+            candidates["fed_long"] = val
+            break
     if day in tyx_by_date:
-        return tyx_by_date[day]
+        candidates["tyx"] = continuous_from_bond_equivalent(tyx_by_date[day])
+    if h15_20y:
+        current = date.fromisoformat(day)
+        for lag in range(6):
+            key = (current - timedelta(days=lag)).isoformat()
+            if key in h15_20y:
+                candidates["h15_20y"] = continuous_from_bond_equivalent(h15_20y[key])
+                break
     val = curve.get("SVENY10")
-    if val is not None and isinstance(val, float):
-        return val
-    return fitted_zero_rate(curve, 10.0)
+    candidates["fed_10y"] = val if val is not None and isinstance(val, float) else fitted_zero_rate(curve, 10.0)
+    return candidates
+
+
+def parse_h15_series(zip_bytes: bytes, series_name: str) -> dict[str, float]:
+    """Daily observations (decimal yields) of one series in the H.15 SDMX package."""
+    with zipfile.ZipFile(io.BytesIO(zip_bytes)) as archive:
+        text = archive.read("H15_data.xml").decode("utf-8")
+    start = text.find(f'SERIES_NAME="{series_name}"')
+    if start < 0:
+        raise ValueError(f"H.15 package lacks {series_name}")
+    end = text.find("</kf:Series>", start)
+    values: dict[str, float] = {}
+    for status, value, period in re.findall(r'OBS_STATUS="(\w+)" OBS_VALUE="([^"]+)" TIME_PERIOD="([0-9-]+)"', text[start:end]):
+        if status == "A":
+            values[period] = float(value) / 100.0
+    return values
+
+
+def load_h15_20y(raw_dir: Path, refresh: bool = False) -> tuple[dict[str, float], str, Path]:
+    """Daily H.15 20-year constant-maturity yields, cached as a compact extracted CSV."""
+    path = raw_dir / f"{ASSET_ID}_h15_20y_cmt.csv"
+
+    def parse(text: str) -> dict[str, float]:
+        return {row["Date"]: float(row["Yield"]) for row in csv.DictReader(io.StringIO(text))}
+
+    def validate(text: str) -> None:
+        validate_dated_rows(
+            [{"Date": day, "Close": value} for day, value in sorted(parse(text).items()) if day <= "1977-02-14"],
+            "1962-01-02", "1977-02-14", 3700,
+        )
+
+    def fetch() -> str:
+        response = requests.get(H15_PACKAGE_URL, timeout=180, headers={"User-Agent": "Mozilla/5.0"})
+        response.raise_for_status()
+        series = parse_h15_series(response.content, H15_20Y_SERIES)
+        lines = ["Date,Yield"] + [f"{day},{value:.6f}" for day, value in sorted(series.items())]
+        return "\n".join(lines) + "\n"
+
+    text, mode = load_historical_source(
+        path, lambda source: source.read_text(encoding="utf-8"),
+        lambda target, value: target.write_text(value, encoding="utf-8"), validate, fetch, refresh=refresh,
+    )
+    return parse(text), mode, path
 
 
 def build_fed_synthetic_rows(
     fed_rows: list[dict[str, float | str]],
     stop_before: str,
     tyx_by_date: dict[str, float] | None = None,
+    h15_20y: dict[str, float] | None = None,
 ) -> dict[str, dict[str, float | str]]:
     if tyx_by_date is None:
         tyx_by_date = {}
     eligible = [row for row in fed_rows if str(row["Date"]) < stop_before]
     rows: dict[str, dict[str, float | str]] = {}
-    previous_yield: float | None = None
+    previous_candidates: dict[str, float] | None = None
+    previous_day = ""
     close_level = 100.0
     adjusted_level = 100.0
     for curve in eligible:
         day = str(curve["Date"])
-        current_yield = stable_long_yield(day, curve, tyx_by_date)
-        if previous_yield is None:
+        candidates = long_yield_candidates(day, curve, tyx_by_date, h15_20y)
+        if previous_candidates is None:
             rows[day] = {"Date": day, "Close": close_level, "Adj Close": adjusted_level}
         else:
-            coupon_rate = previous_yield
-            # previous_price is NOT 100 in continuous compounding even when coupon=yield; compute explicitly
-            previous_price = price_coupon_bond_at_flat_yield(coupon_rate, coupon_rate, SYNTHETIC_MATURITY_YEARS)
-            current_maturity = SYNTHETIC_MATURITY_YEARS - 1.0 / 365.25
-            current_price = price_coupon_bond_at_flat_yield(coupon_rate, current_yield, current_maturity)
-            coupon_carry = coupon_rate * 100.0 / 365.25
-            close_level *= current_price / previous_price
-            adjusted_level *= (current_price + coupon_carry) / previous_price
+            # Each step uses the highest-priority series quoted on both days, so a change of
+            # source never books the level gap between two series as a price move.
+            source = next(key for key in candidates if key in previous_candidates)
+            previous_yield, current_yield = previous_candidates[source], candidates[source]
+            elapsed_days = (date.fromisoformat(day) - date.fromisoformat(previous_day)).days
+            price_return, total_return = step_returns(
+                flat_yield_discount(previous_yield),
+                flat_yield_discount(current_yield),
+                SYNTHETIC_MATURITY_YEARS,
+                elapsed_days,
+            )
+            close_level *= 1.0 + price_return
+            adjusted_level *= 1.0 + total_return
             rows[day] = {
                 "Date": day,
                 "Close": close_level,
                 "Adj Close": adjusted_level,
             }
-        previous_yield = current_yield
+        previous_candidates = candidates
+        previous_day = day
     return rows
 
 
@@ -288,6 +333,7 @@ def build_normalized_rows(
     vustx_rows: list[dict],
     tlt_rows: list[dict],
     tyx_by_date: dict[str, float] | None = None,
+    h15_20y: dict[str, float] | None = None,
 ) -> list[dict[str, str]]:
     by_source = {
         VUSTX_SYMBOL: {row["Date"]: row for row in vustx_rows},
@@ -297,7 +343,7 @@ def build_normalized_rows(
     if len(vustx_dates) < 2:
         raise RuntimeError("VUSTX history is too short to splice")
     vustx_return_start = vustx_dates[1]
-    by_source["FED25Y"] = build_fed_synthetic_rows(fed_rows, vustx_return_start, tyx_by_date or {})
+    by_source["FED25Y"] = build_fed_synthetic_rows(fed_rows, vustx_return_start, tyx_by_date or {}, h15_20y)
     tlt_dates = sorted(by_source[TLT_SYMBOL])
     if len(tlt_dates) < 2:
         raise RuntimeError("TLT history is too short to splice")
@@ -428,13 +474,8 @@ def write_build_metadata(path: Path, rows: list[dict[str, str]], csv_path: Path,
     path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
 
 
-def main() -> None:
-    args = parse_args()
-    root = Path(args.root)
-    end_date = date.fromisoformat(args.end_date)
-    raw_dir = root / "sources" / "raw"
-    raw_dir.mkdir(parents=True, exist_ok=True)
-
+def load_fed_curve(raw_dir: Path, refresh: bool = False) -> tuple[str, str, Path]:
+    """Return the validated Fed nominal curve CSV, its cache mode and cache path."""
     fed_path = raw_dir / f"{ASSET_ID}_fed_nominal_yield_curve.csv"
     fed_csv, fed_mode = load_historical_source(
         fed_path,
@@ -442,19 +483,16 @@ def main() -> None:
         lambda path, value: path.write_text(value, encoding="utf-8"),
         lambda value: validate_dated_rows(
             parse_fed_yield_curve_csv(value, date(1986, 5, 19)),
-            "1970-01-02", "1986-05-19", 4000, value_columns=(),
+            "1969-12-31", "1986-05-19", 4000, value_columns=(),
         ),
         fetch_fed_nominal_yield_curve,
-        refresh=args.refresh_historical_sources,
+        refresh=refresh,
     )
-    vustx_path = raw_dir / f"{ASSET_ID}_yahoo_vustx_chart.json"
-    vustx_payload, vustx_mode = load_historical_source(
-        vustx_path, read_json, write_json,
-        lambda value: validate_yahoo_chart(value, VUSTX_SYMBOL, chart_rows, "1986-05-19", "2002-07-30", 4000),
-        lambda: fetch_chart(VUSTX_SYMBOL, end_date),
-        refresh=args.refresh_historical_sources,
-    )
-    tlt_payload = fetch_chart(TLT_SYMBOL, end_date)
+    return fed_csv, fed_mode, fed_path
+
+
+def load_tyx_yields(raw_dir: Path, end_date: date, refresh: bool = False) -> tuple[dict[str, float], str, Path]:
+    """Return validated daily ^TYX yields, their cache mode and cache path."""
     tyx_path = raw_dir / f"{ASSET_ID}_yahoo_tyx_chart.json"
     tyx_by_date, tyx_mode = load_historical_source(
         tyx_path, read_json, write_json,
@@ -463,8 +501,45 @@ def main() -> None:
             "1977-02-15", "1986-05-19", 2200,
         ),
         lambda: fetch_tyx_yields(end_date),
+        refresh=refresh,
+    )
+    return tyx_by_date, tyx_mode, tyx_path
+
+
+MODEL_FLAGS = (FED_SYNTHETIC_FLAG,)
+MODEL_LABELS = {FED_SYNTHETIC_FLAG: ("Federal Reserve nominal yield curve model", FED_SYNTHETIC_NOTES)}
+
+
+def rebuild_model_levels(raw_dir: Path, stop_before: str, refresh: bool = False) -> tuple[dict, dict]:
+    """Model levels before `stop_before` from cached inputs, with the sources used."""
+    fed_csv, fed_mode, fed_path = load_fed_curve(raw_dir, refresh)
+    tyx_by_date, tyx_mode, tyx_path = load_tyx_yields(raw_dir, date.fromisoformat(stop_before), refresh)
+    h15_20y, h15_mode, h15_path = load_h15_20y(raw_dir, refresh)
+    levels = build_fed_synthetic_rows(
+        parse_fed_yield_curve_csv(fed_csv, date.fromisoformat(stop_before)), stop_before, tyx_by_date, h15_20y,
+    )
+    return levels, {"fed_nominal_yield_curve": source_record(fed_path, fed_mode), "^TYX": source_record(tyx_path, tyx_mode),
+                    "h15_20y_cmt": source_record(h15_path, h15_mode)}
+
+
+def main() -> None:
+    args = parse_args()
+    root = Path(args.root)
+    end_date = date.fromisoformat(args.end_date)
+    raw_dir = root / "sources" / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    fed_csv, fed_mode, fed_path = load_fed_curve(raw_dir, args.refresh_historical_sources)
+    vustx_path = raw_dir / f"{ASSET_ID}_yahoo_vustx_chart.json"
+    vustx_payload, vustx_mode = load_historical_source(
+        vustx_path, read_json, write_json,
+        lambda value: validate_yahoo_chart(value, VUSTX_SYMBOL, chart_rows, "1986-05-19", "2002-07-30", 4000),
+        lambda: fetch_chart(VUSTX_SYMBOL, end_date),
         refresh=args.refresh_historical_sources,
     )
+    tlt_payload = fetch_chart(TLT_SYMBOL, end_date)
+    tyx_by_date, tyx_mode, tyx_path = load_tyx_yields(raw_dir, end_date, args.refresh_historical_sources)
+    h15_20y, h15_mode, h15_path = load_h15_20y(raw_dir, args.refresh_historical_sources)
     (raw_dir / f"{ASSET_ID}_yahoo_tlt_chart.json").write_text(json.dumps(tlt_payload), encoding="utf-8")
 
     rows = build_normalized_rows(
@@ -472,6 +547,7 @@ def main() -> None:
         chart_rows(vustx_payload),
         chart_rows(tlt_payload),
         tyx_by_date,
+        h15_20y,
     )
     if not rows:
         raise RuntimeError("No long-term Treasury rows generated")
@@ -487,7 +563,8 @@ def main() -> None:
         root / "sources" / "manifests" / f"{ASSET_ID}_build.json", rows, processed_csv, parquet_written,
         {"fed_nominal_yield_curve": source_record(fed_path, fed_mode),
          VUSTX_SYMBOL: source_record(vustx_path, vustx_mode),
-         TYX_SYMBOL: source_record(tyx_path, tyx_mode)},
+         TYX_SYMBOL: source_record(tyx_path, tyx_mode),
+         "h15_20y_cmt": source_record(h15_path, h15_mode)},
     )
 
     print(f"Wrote {len(rows)} rows to {processed_csv}")

@@ -11,7 +11,7 @@
 
 Daily publication now uses each committed processed CSV as its historical baseline. Current approved sources are fetched over a bounded overlap; historical raw caches and historical endpoints are used only for deliberate full rebuilds. The publication gate checks the newly fetched responses and preserves all rows outside the permitted recent revision window. This matters while Yahoo `^BCOM` is unavailable: CMDTY can extend its observed DBC segment, but changing its historical source or benchmark remains a reviewed methodology decision. See [Dataset Update Source Policy](update_source_policy.md).
 
-Full historical builders validate fixed inputs for source identity where available, required splice dates, minimum observations, sorted unique dates, finite positive levels where applicable, and gaps before reuse. USLCAP caches the Kenneth French/CRSP Hi 30 ZIP (1970-1988); STT and ITT cache the Fed curve and VFISX/VFITX; LTT caches the Fed curve, `^TYX`, and VUSTX; GLSTOCK caches the Fama/French developed-market ZIP; CMDTY uses a pinned daily GSCI workbook and a preserved observation calendar, with validated BCOM/IRX charts required for raw-source full rebuilds. GLBOND and GLSTBOND use heavy JST/BIS/OECD/MoF/BoE historical inputs. Historical cache hashes and cache/fetch modes remain in full-build metadata. `--refresh-historical-sources` and `--refresh-static-sources` explicitly invoke historical builders. Source URLs, use, licensing, and validation caveats remain in the per-source entries below and the citation files.
+Full historical builders validate fixed inputs for source identity where available, required splice dates, minimum observations, sorted unique dates, finite positive levels where applicable, and gaps before reuse. USLCAP caches the Kenneth French/CRSP Hi 30 ZIP (1970-1988); STT and ITT cache the Fed curve and VFISX/VFITX; LTT caches the Fed curve, `^TYX`, and VUSTX; GLSTOCK caches the Fama/French developed-market ZIP and the 1969-1990 OECD share prices (with GLBOND's BIS FX and the JST workbook); CMDTY uses a pinned daily GSCI workbook and a preserved observation calendar, with validated BCOM/IRX charts required for raw-source full rebuilds. GLBOND and GLSTBOND use heavy JST/BIS/OECD/MoF/BoE historical inputs. Historical cache hashes and cache/fetch modes remain in full-build metadata. `--refresh-historical-sources` and `--refresh-static-sources` explicitly invoke historical builders. Source URLs, use, licensing, and validation caveats remain in the per-source entries below and the citation files.
 
 The per-alias cache and live-fetch decisions are listed in [Dataset Update Source Policy](update_source_policy.md).
 
@@ -186,6 +186,14 @@ To be added after U.S. large-cap equities:
   - It provides fitted curves, not observed index total returns.
   - The pre-VFITX intermediate Treasury segment is model-derived at 8.5-year maturity, with coupon carry computed by the project builder.
 
+### McCulloch-Kwon Month-End Zero Curves (ITT)
+
+- Status: `active`
+- URL: https://www.asc.ohio-state.edu/mcculloch.2/ts/mcckwon/mccull.htm (file `zeroyld1`)
+- Role: month-end anchor for the 8.5-year model from 1970-01 to 1971-07, when the Fed curve publishes no yield beyond 7 years.
+- Current finding (2026-12-16): month-end zero curves 1946-12 to 1991-02 (`zeroyld1` to 1985-08), continuously compounded, fitted on actual bond quotes. The Fed curve's extrapolated 8-year yield differs by +7.8 bp on average (sd 9.8 bp) over 1961-1971.
+- Caveats: citation of McCulloch and Kwon (1993), Ohio State working paper 93-6, is required for reproduction; month-end only, so daily moves inside anchored months still come from the extrapolated Fed curve.
+
 ### CRSP US Treasury Database (ITT)
 
 - Status: `candidate_upgrade`
@@ -224,6 +232,14 @@ To be added after U.S. large-cap equities:
   - Daily yield is used to price a synthetic 25-year par bond; the bond pricing introduces a flat-yield curve assumption.
   - Yahoo terms must be reviewed before redistribution.
 
+### Federal Reserve H.15 20-Year Treasury Constant Maturity
+
+- Status: `active`
+- URL: https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip (series `RIFLGFCY20_N.B`)
+- Role: long-rate input of the LTT model for 1970-01-02 to 1977-02-14, replacing the Fed 10-year yield.
+- Current finding (2026-12-16): the Federal Reserve's H.15 package downloads with a generic client (FRED's CSV route timed out); the series is daily from 1962-01-02. Only the extracted 20-year series is cached (`sources/raw/long_term_us_treasury_h15_20y_cmt.csv`).
+- Caveats: a constant-maturity par yield on a bond-equivalent basis, converted to continuous compounding; early-1970s long Treasury quotes include low-coupon issues, so it is a yield estimate rather than a traded bond's return.
+
 ### FRED DGS30
 
 - Status: `candidate_model_input`
@@ -231,7 +247,7 @@ To be added after U.S. large-cap equities:
 - Role: alternative to Yahoo ^TYX for the 1977–1985 sub-period; not used in the implemented model after the initial FRED CSV retrieval timed out. This endpoint was not reassessed during the later CPI delivery repair.
 - Current finding: FRED documents DGS30 as a daily 30-year Treasury constant maturity yield sourced from Federal Reserve H.15.
 - Caveats:
-  - The 30-year series was discontinued from 2002-02-18 to 2006-02-09.
+  - Treasury issued no 30-year bonds from 2002-02-18 to 2006-02-09; the H.15 30-year series nevertheless carries values for that period (1,250 daily observations in 2002-2006, H.15 package checked 2026-12-16).
   - A yield series is not a coupon-aware observed total-return index.
   - CSV retrieval timed out in this environment during initial implementation.
 
@@ -291,6 +307,23 @@ an ETF index, not USD/oz. See [methodology](methodology_goldpm.md).
 - Role: same-administrator sanity reference.
 - Caveat: useful for gross checks, but not independent from LBMA PM.
 
+### goldpriceoz.com London gold fixing transcription (GOLDPM 1969-12-31 base)
+
+- Status: `secondary_transcription`; used for one value.
+- URL: https://www.goldpriceoz.com/historical-london-gold-fixing/1969.html (and `/1970.html` for checking), accessed 2026-12-16.
+- Cached: `sources/raw/gold_goldpriceoz_london_fixing_1969.html` (SHA-256 `5909b48a5fd4957f9a89ca862f83d3f8facbdf43a80d4ddb77d32031e95e4a64`) and `_1970.html` (`9b645db28b01e26f881e87f7e2ae9a7bfe0703eb0c65fb351186ec417237ff4e`).
+- Role: GOLDPM base close 35.20 USD/oz, the last 1969 London PM fixing listed (30-Dec-69).
+- Checks: its 1970 PM prices equal GOLDPM's LBMA closes on 221 of 253 days, most others by one cent. It omits some year-end fixings LBMA has (1970-12-31).
+- Caveats: secondary site; terms not reviewed. sdbullion.com lists 35.20 for 31-Dec-69 in search results but refused download (HTTP 403).
+
+### Deutsche Bundesbank Frankfurt gold fixing (GOLDPM base cross-check)
+
+- Status: `validation`.
+- URL: https://api.statistiken.bundesbank.de/rest/data/BBEX3/D.XAU.DEM.EA.AC.C01?startPeriod=1968-06-01&endPeriod=1975-12-31&format=csv&lang=en, accessed 2026-12-16.
+- Cached: `sources/raw/gold_bundesbank_frankfurt_fixing_1968_1975.csv` (SHA-256 `24cd99c27226ae339c1b2838d45b0b7bff8b92d64f85c164405e9fac88f0ff4e`); daily from 1968-06-18, DM per kg of fine gold.
+- Role: converted at BIS DEM/USD, implies 35.18 for the 1969-12-31 London base (−0.281% to 1970-01-02).
+- Caveats: Frankfurt fixing (not London); 1970–71 daily return correlation with London 0.77, median absolute difference 0.12%. The Bundesbank no longer serves the London USD fixings. Reuse with source attribution.
+
 ### FRED Gold PM
 
 - Status: `candidate_validation_source`
@@ -307,6 +340,13 @@ an ETF index, not USD/oz. See [methodology](methodology_goldpm.md).
 - Current finding: endpoint returned `403` from this environment.
 
 ## Broad Commodities / DBC-like Diversified Futures Total Return
+
+### Goldman Sachs monthly GSCI workbook (CMDTY 1969-12-31 base)
+
+- Status: `active_base_level`; cached at `sources/raw/cmdty_1970s_research/duke_gsci_0406.xls` (SHA-256 `ae7c428e26ba56c1fb433d75db58d8c51105d1a95b63eb2745e5eb7841f0b37a`).
+- URL: https://people.duke.edu/~charvey/Teaching/BA453_2005/GSCI_0406.xls (Campbell Harvey's Duke course directory), accessed 2026-09-30.
+- Role: sets GSCI spot, ER and TR to 100 at 1969-12-31, the level of the daily series on 1970-01-02, so CMDTY's base row is 100 and the 1970-01-02 return is zero. Its January 1970 returns (ER +1.15%, TR +1.78%) equal CMDTY's base-to-month-end returns.
+- Caveats: copyright 2004 The Goldman Sachs Group; a course copy, not a vendor delivery.
 
 ### Direct daily GSCI ER/TR — Trading_Commo public workbook
 
@@ -357,8 +397,8 @@ an ETF index, not USD/oz. See [methodology](methodology_goldpm.md).
   a valid permitted historical cache or another reviewed source.
 - [IRX chart](https://query1.finance.yahoo.com/v8/finance/chart/%5EIRX):
   BCOM collateral only, using a forward-filled annualized percentage rate and
-  `1 + IRX / 100 / 365` per observation. The approximation does not accrue
-  extra collateral across skipped calendar days. Direct GSCI uses its own TR.
+  `1 + IRX / 100 × days / 365` over the calendar days since the previous
+  observation (per observation only, before December 2026). Direct GSCI uses its own TR.
 - Required dates, index identity, row counts, ordering and gaps are validated.
   Optional failed refreshes preserve valid caches.
 
@@ -427,7 +467,7 @@ post-inception return source.
 
 - Status: `reference`
 - URL: https://www.proshares.com/our-etfs/leveraged-and-inverse/upro
-- Role: parameter reference (3x daily S&P 500 objective; 0.91% expense ratio).
+- Role: parameter reference (3x daily S&P 500 objective). The model keeps the 0.91% expense ratio of its calibration; the fund page listed 0.88% on 2026-12-15.
 
 ## 3x Long-Term Treasury (TMF-like) / LTT3X
 
@@ -602,12 +642,12 @@ origin of the monthly observations; FRED is an approved alternative delivery
 route during transient BLS API failures. Daily expansion and quality flags are
 unchanged by the delivery route.
 
-### BLS CPI-U / CUSR0000SA0
+### BLS CPI-U / CUUR0000SA0
 
 - Status: `active`
 - Endpoint: https://api.bls.gov/publicAPI/v2/timeseries/data/
 - Role: primary monthly CPI-U source.
-- Current finding: monthly seasonally adjusted CPI-U, all urban consumers, U.S. city average, all
+- Current finding: monthly not seasonally adjusted CPI-U, all urban consumers, U.S. city average, all
   items, index 1982-84=100. Current daily coverage and the latest monthly observation
   are recorded in the README and `sources/manifests/cpi_inflation_build.json`.
 - Caveats: BLS does not publish observed daily CPI. The processed daily dataset uses constant log
@@ -617,14 +657,14 @@ unchanged by the delivery route.
   non-transient HTTP error still fails. The explicit full historical builder
   continues to use BLS directly.
 
-### FRED CPIAUCSL
+### FRED CPIAUCNS
 
 - Status: `approved`
-- URL: https://fred.stlouisfed.org/series/CPIAUCSL
-- Deliveries: standard CSV export at `https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL`,
-  then `https://fred.stlouisfed.org/data/CPIAUCSL` after a transient CSV failure.
+- URL: https://fred.stlouisfed.org/series/CPIAUCNS
+- Deliveries: standard CSV export at `https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS`,
+  then `https://fred.stlouisfed.org/data/CPIAUCNS` after a transient CSV failure.
 - Role: validation/reference and transient-outage delivery fallback for BLS
-  `CUSR0000SA0`. This is the same upstream BLS index, not an independently calculated CPI.
+  `CUUR0000SA0`. This is the same upstream BLS index, not an independently calculated CPI.
 - Verified recovery: on 2026-10-24 both FRED formats matched all 20 committed
   observed months from January 2025 through September 2026, with the same
   unpublished October 2025 period. The standard export with an identifying
@@ -650,16 +690,30 @@ licensed source, so the early history is model-derived and heavily caveated.
 - Status: `active_model_input`
 - Role: annual return anchor for the 1970-1989 model segment.
 - Current finding: MSCI World has public annual gross total-return history from 1970.
-- Caveats: annual returns are not daily observations. The build uses USLCAP daily returns as the
-  within-year path and applies a constant log overlay so each calendar year matches the annual
-  MSCI World gross return.
+- Caveats: annual returns are not daily observations. Months follow a GDP-weighted blend of
+  USLCAP and an ex-U.S. path, days follow USLCAP, and a constant log overlay makes each calendar
+  year match the annual MSCI World gross return.
 
 ### USLCAP Base Dataset
 
 - Status: `active_model_input`
 - Path: `data/processed/us_large_cap_sp500.csv`
-- Role: early daily path proxy and short 1990 gap fill.
-- Caveats: U.S.-biased proxy, not global equity history.
+- Role: within-month daily path and U.S. monthly leg for 1970-1990, including the 1990 gap.
+- Caveats: the daily shape inside each month is U.S.; monthly co-movement comes from the blend.
+
+### OECD Share Prices (`DF_FINMARK`, measure `SHARE`)
+
+- Status: `active_model_input`
+- URL: https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/.M.SHARE......?startPeriod=1969-01&endPeriod=1990-12&format=csvfilewithlabels
+- Role: monthly ex-U.S. price path for 15 developed markets, 1969-1990, cached as
+  `sources/raw/global_stocks_oecd_share_prices_1969_1990.csv`.
+- Current finding (2026-12-16): monthly coverage from 1968 for Australia, Canada, France, Germany,
+  Italy, Japan, the Netherlands, Switzerland, Sweden, Finland and the United Kingdom; Denmark 1983,
+  Belgium and Spain 1985, Norway 1986.
+- Caveats: national price indices, not total return; some are monthly averages. Converted with
+  month-end BIS rates (GLBOND's cache), with JST `eq_dp` dividend yields added and JST real-GDP
+  weights. OECD content published since July 2024 is CC BY 4.0. Over 1975-1990 the resulting
+  ex-U.S. return correlates 0.85 monthly with French's EAFE-weighted international index.
 
 ### Kenneth French Data Library / Developed 3 Factors Daily
 
@@ -732,6 +786,20 @@ The observed segment uses a daily BND/BWX unhedged blend.
   Spain 1980, Nordics in the 1980s. Key-less.
 - Caveats: monthly frequency (not daily); countries without an early yield are basket-proxied on
   the bond-price leg until their data begins, but still carry daily FX.
+
+### Swinkels international monthly government bond workbook (GLBOND Sweden and Norway legs)
+
+- Status: `active_model_input`
+- URL: https://dataverse.nl/api/access/datafile/512630 (DataverseNL doi 10.34894/YWT2IX; figshare doi 10.25397/eur.8152748)
+- Role: month-end 10-year yields ("Yield 10Y") for Sweden (from 1919-12, Riksbank series) and Norway (from 1921-01, Norges Bank series), used in GLBOND before each country's OECD coverage (1986-12 and 1985-01).
+- Caveats: CC BY 4.0; cite Swinkels, "Data: International Government Bond Returns Since 1947". Month-end yields join OECD monthly averages at the switch month.
+
+### IMF MFS_IR government bond yields (GLBOND Italy and Spain legs)
+
+- Status: `active_model_input`
+- URL: https://api.imf.org/external/sdmx/2.1/data/IMF.STA,MFS_IR/ITA+ESP.S13BOND_RT_PT_A_PT.M
+- Role: monthly government bond yields for Italy (from 1980-01) and Spain (from 1978-03), used in GLBOND before OECD coverage (1991-03 and 1980-01); one targeted request is cached as `sources/raw/global_bonds_imf_mfs_ir_bond_yields.csv`.
+- Caveats: IMF content is reusable with attribution; automated bulk downloads need IMF permission, so only this static request is made, and only by deliberate full rebuilds. Sampling is not stated.
 
 ### MoF Japan historical JGB yields (`jgbcm_all.csv`)
 
@@ -875,7 +943,7 @@ Daily spot rates in USD per unit of foreign currency. Details, hashes and terms 
   arrived truncated, so the builder fetches decade chunks. BIS releases weekly and names the ECB as its primary source of
   recent daily data. The DBnomics mirror used by GLBOND ended on 2025-07-08.
 - Caveats: fixing time of pre-1999 observations is not stated; the German series before 1999 is the Deutsche Mark at
-  1.95583 per euro; 1970 AUD is modeled from sterling. Terms require citing the BIS and restrict commercial use that adds a
+  1.95583 per euro; 1970 AUD month ends are BIS end-of-period rates (`M.AU.AUD.E`) with days modeled from sterling. Terms require citing the BIS and restrict commercial use that adds a
   charge for users.
 
 ### ECB euro foreign exchange reference rates
@@ -886,7 +954,7 @@ Daily spot rates in USD per unit of foreign currency. Details, hashes and terms 
   are crosses through the euro.
 - Current finding (2026-11-14): coverage 1999-01-04 to 2026-11-13. The BIS AUD series equals the ECB cross at six decimals
   on all 7,133 common days since 1999, and all three pairs agree within 8.0e-7 relative on the 1999 overlap.
-- Caveats: set around 14:15 CET, not at the U.S. close; published on TARGET business days for information purposes only;
+- Caveats: set around 14:10 CET (the ECB's daily concertation time; documented as 14:15 before December 2026), not at the U.S. close; published on TARGET business days for information purposes only;
   reuse requires citing the ECB (wording read from a page summary, not verbatim).
 
 ### FRED H.10 and RBA historical rates

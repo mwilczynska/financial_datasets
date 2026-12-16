@@ -76,7 +76,7 @@ def test_long_term_treasury_yahoo_compatible_schema():
 def test_long_term_treasury_coverage_starts_at_1970():
     rows = read_csv(DATASET)
     dates = [date.fromisoformat(row["Date"]) for row in rows]
-    assert min(dates) == date(1970, 1, 2)
+    assert min(dates) == date(1969, 12, 31)
     assert len(dates) == len(set(dates))
     assert dates == sorted(dates)
 
@@ -135,7 +135,7 @@ def test_long_term_treasury_has_fed_modelled_pre_vustx_segment():
     ]
     assert RAW_FED.exists()
     assert len(fed_rows) > 4000
-    assert fed_rows[0]["Date"] == "1970-01-02"
+    assert fed_rows[0]["Date"] == "1969-12-31"
     assert fed_rows[-1]["Date"] < "1986-05-20"
     assert any(row["Total Return"] != row["Price Return"] for row in fed_rows[1:100])
     assert decimal_value(fed_rows[-1]["Adj Close"]) > decimal_value(fed_rows[0]["Adj Close"]) * Decimal("1.5")

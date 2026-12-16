@@ -16,25 +16,29 @@ import requests
 ASSET_ID = "cpi_inflation"
 ASSET_NAME = "U.S. CPI-U Inflation Index"
 ALIAS = "CPI"
-BLS_SERIES = "CUSR0000SA0"
+BLS_SERIES = "CUUR0000SA0"
 BLS_API_URL = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
-START_DATE = date(1970, 1, 1)
+# December 1969 CPI on its month end is the base observation for 1970.
+START_DATE = date(1969, 12, 31)
 YAHOO_COLUMNS = ["Date", "Open", "High", "Low", "Close", "Adj Close", "Volume"]
 PROJECT_COLUMNS = ["Price Return", "Total Return", "Source", "Quality Flag", "Source Notes"]
 OUTPUT_COLUMNS = YAHOO_COLUMNS + PROJECT_COLUMNS
 
-SOURCE = "BLS CUSR0000SA0 (monthly CPI-U, seasonally adjusted)"
+SOURCE = "BLS CUUR0000SA0 (monthly CPI-U, not seasonally adjusted)"
 MONTHLY_FLAG = "observed_bls_monthly_cpi_u_level"
 INTERPOLATED_FLAG = "model_daily_log_interpolated_monthly_cpi_u"
 CARRY_FLAG = "carried_forward_latest_monthly_cpi_u_level"
-MONTHLY_NOTES = "Exact monthly BLS CUSR0000SA0 observation date. CPI-U seasonally adjusted index, 1982-84=100."
+MONTHLY_NOTES = (
+    "Monthly BLS CUUR0000SA0 observation placed on the last day of its month. CPI-U not seasonally adjusted "
+    "index, 1982-84=100."
+)
 INTERPOLATED_NOTES = (
-    "Daily CPI level derived from adjacent monthly BLS CUSR0000SA0 observations using constant log "
-    "daily interpolation. This is not an observed daily inflation print."
+    "Daily CPI level between adjacent month-end placements of monthly BLS CUUR0000SA0 observations using "
+    "constant log daily interpolation. This is not an observed daily inflation print."
 )
 CARRY_NOTES = (
-    "Latest available monthly BLS CUSR0000SA0 level carried forward after the most recent BLS "
-    "observation. Revise by rerunning the build after BLS publishes the next month."
+    "Latest available monthly BLS CUUR0000SA0 level carried forward after its month end. "
+    "Revised when BLS publishes the next month."
 )
 
 
@@ -65,6 +69,11 @@ def fetch_bls_payload(end_date: date) -> list[dict]:
     return payloads
 
 
+def month_end(year: int, month: int) -> date:
+    """Last calendar day of a month: the date on which that month's CPI is placed."""
+    return (date(year + 1, 1, 1) if month == 12 else date(year, month + 1, 1)) - timedelta(days=1)
+
+
 def parse_bls_monthly(payloads: list[dict]) -> list[tuple[date, float]]:
     values: dict[date, float] = {}
     for payload in payloads:
@@ -81,7 +90,7 @@ def parse_bls_monthly(payloads: list[dict]) -> list[tuple[date, float]]:
             raw_value = str(row.get("value", "")).strip()
             if not raw_value or raw_value == "-":
                 continue
-            obs_date = date(int(row["year"]), month, 1)
+            obs_date = month_end(int(row["year"]), month)
             if obs_date >= START_DATE:
                 values[obs_date] = float(raw_value)
     rows = sorted(values.items(), key=lambda item: item[0])
@@ -147,7 +156,7 @@ def build_rows(monthly: list[tuple[date, float]], end_date: date) -> list[dict[s
 def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=OUTPUT_COLUMNS)
+        writer = csv.DictWriter(handle, fieldnames=OUTPUT_COLUMNS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -197,7 +206,7 @@ def write_build_metadata(
         "csv_sha256": checksum(csv_path),
         "parquet_written": parquet_written,
         "quality_flags": sorted({row["Quality Flag"] for row in rows}),
-        "notes": "Calendar-daily CPI deflator derived from monthly BLS CUSR0000SA0 observations.",
+        "notes": "Calendar-daily CPI deflator from monthly BLS CUUR0000SA0 (not seasonally adjusted), each month placed on its last day.",
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")

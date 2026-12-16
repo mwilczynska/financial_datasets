@@ -40,12 +40,14 @@ YAHOO_COLUMNS = ["Date", "Open", "High", "Low", "Close", "Adj Close", "Volume"]
 OUTPUT_COLUMNS = YAHOO_COLUMNS + ["Price Return", "Total Return", "Source", "Quality Flag", "Source Notes"]
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-START_DATE = date(1970, 1, 2)
+# Base observation: the last trading day of 1969, so the 1970-01-02 return is captured.
+START_DATE = date(1969, 12, 31)
 ECB_START = date(1999, 1, 4)  # First euro reference rate.
 BIS_FETCH_START = date(1969, 12, 1)
 BIS_FETCH_END = date(1999, 12, 31)  # One overlap year with ECB for the splice check.
 BIS_URL = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.{area}.{currency}.A"
 BIS_ACCEPT = "application/vnd.sdmx.data+csv;version=1.0.0"
+BIS_MONTH_END_URL = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/M.{area}.{currency}.E"
 ECB_URL = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
 ECB_MEMBER = "eurofxref-hist.csv"
 STALE_DAYS = 5
@@ -80,7 +82,7 @@ PAIRS = {
     "fx_aud_usd": Pair(
         "fx_aud_usd", "AUDUSD", "Australian dollar spot rate, USD per AUD", "AUD", "AU", "AUD",
         "observed_ecb_reference_rate_cross_aud_usd",
-        "USD per AUD as the cross of the ECB USD/EUR and AUD/EUR reference rates set around 14:15 CET. "
+        "USD per AUD as the cross of the ECB USD/EUR and AUD/EUR reference rates set around 14:10 CET. "
         "Spot rate only; no interest carry.",
         "observed_bis_daily_aud_usd",
         "USD per AUD as the inverse of the BIS daily AUD-per-USD rate. Spot rate only; no interest carry.",
@@ -88,7 +90,7 @@ PAIRS = {
     "fx_eur_usd": Pair(
         "fx_eur_usd", "EURUSD", "Euro spot rate, USD per EUR", "EUR", "DE", "EUR",
         "observed_ecb_reference_rate_eur_usd",
-        "USD per EUR, the ECB reference rate set around 14:15 CET. Spot rate only; no interest carry.",
+        "USD per EUR, the ECB reference rate set around 14:10 CET. Spot rate only; no interest carry.",
         "proxy_bis_deutsche_mark_at_fixed_euro_conversion_rate",
         "USD per EUR before the euro existed: inverse of the BIS German series, which is the observed "
         "Deutsche Mark rate converted at the fixed 1.95583 DEM per EUR. Spot rate only; no interest carry.",
@@ -96,19 +98,24 @@ PAIRS = {
     "fx_gbp_usd": Pair(
         "fx_gbp_usd", "GBPUSD", "Pound sterling spot rate, USD per GBP", "GBP", "GB", "GBP",
         "observed_ecb_reference_rate_cross_gbp_usd",
-        "USD per GBP as the cross of the ECB USD/EUR and GBP/EUR reference rates set around 14:15 CET. "
+        "USD per GBP as the cross of the ECB USD/EUR and GBP/EUR reference rates set around 14:10 CET. "
         "Spot rate only; no interest carry.",
         "observed_bis_daily_gbp_usd",
         "USD per GBP as the inverse of the BIS daily GBP-per-USD rate. Spot rate only; no interest carry.",
     ),
 }
-PEG_FLAG = "model_sterling_peg_cross_from_bis_gbp_usd"
-PEG_SOURCE = "BIS bilateral exchange rates WS_XRU (daily GBP per USD) and the 1971 AUD/GBP peg ratio"
-PEG_NOTES = (
-    "Modeled: BIS has no daily AUD observation before 1971-01-04. USD per AUD is the observed daily "
-    "BIS sterling rate divided by the median AUD-per-GBP ratio observed from 1971-01-04 to 1971-06-30, "
-    "when the AUD was pegged to sterling. Spot rate only; no interest carry."
+PEG_FLAG = "model_sterling_peg_path_anchored_to_bis_month_end_aud_usd"
+PEG_SOURCE = (
+    "BIS bilateral exchange rates WS_XRU (daily GBP per USD; monthly end-of-period AUD per USD) and the "
+    "1971 AUD/GBP peg ratio"
 )
+PEG_NOTES = (
+    "Modeled: BIS has no daily AUD observation before 1971-01-04. Each month end is the observed BIS "
+    "end-of-period AUD rate; days in between follow the observed daily BIS sterling rate divided by the "
+    "median AUD-per-GBP ratio of 1971-01-04 to 1971-06-30 (the AUD was pegged to sterling), with a "
+    "constant daily adjustment so the path meets each month end. Spot rate only; no interest carry."
+)
+LEGACY_PEG_FLAG = "model_sterling_peg_cross_from_bis_gbp_usd"
 
 
 def round_number(value: Decimal) -> str:
@@ -270,6 +277,32 @@ def make_rows(levels: list[tuple[str, Decimal, str, str, str]],
     return rows
 
 
+def load_bis_month_end(raw_dir: Path, session: requests.Session, area: str, currency: str,
+                       refresh: bool) -> tuple[dict[str, Decimal], dict]:
+    """BIS monthly end-of-period rates (local currency per USD) for the modeled peg months."""
+    path = raw_dir / f"fx_rates_bis_xru_m_{area.lower()}_{currency.lower()}_eop.csv"
+    url = BIS_MONTH_END_URL.format(area=area, currency=currency)
+    if refresh or not path.is_file():
+        response = session.get(url, params={"startPeriod": "1969-12", "endPeriod": "1971-01"},
+                               headers={"Accept": BIS_ACCEPT}, timeout=(10, 120))
+        response.raise_for_status()
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        path.write_text(response.text.lstrip("\ufeff"), encoding="utf-8", newline="\n")
+    content = path.read_bytes()
+    series: dict[str, Decimal] = {}
+    for row in csv.DictReader(io.StringIO(content.decode("utf-8"))):
+        if (row["FREQ"], row["REF_AREA"], row["CURRENCY"], row["COLLECTION"]) != ("M", area, currency, "E"):
+            raise RuntimeError(f"BIS month-end response has an unexpected series key on {row['TIME_PERIOD']}")
+        if row["OBS_VALUE"] not in ("", "NaN"):
+            series[row["TIME_PERIOD"]] = Decimal(row["OBS_VALUE"])
+    expected = [f"1969-12"] + [f"1970-{month:02d}" for month in range(1, 13)]
+    if any(month not in series for month in expected):
+        raise RuntimeError("BIS month-end AUD series lacks a month of 1969-12 to 1970-12")
+    record = {"url": url, "series": f"M.{area}.{currency}.E", "path": f"sources/raw/{path.name}",
+              "sha256": checksum_bytes(content), "first_month": min(series), "last_month": max(series)}
+    return series, record
+
+
 def peg_ratio(aud: dict[str, Decimal], gbp: dict[str, Decimal]) -> Decimal:
     days = [day for day in aud if PEG_WINDOW[0].isoformat() <= day <= PEG_WINDOW[1].isoformat() and day in gbp]
     ratios = [aud[day] / gbp[day] for day in days]
@@ -278,8 +311,41 @@ def peg_ratio(aud: dict[str, Decimal], gbp: dict[str, Decimal]) -> Decimal:
     return Decimal(statistics.median(ratios))
 
 
+def anchor_to_month_ends(path: dict[str, Decimal], month_end: dict[str, Decimal]) -> dict[str, Decimal]:
+    """Scale a daily USD-per-unit path so each month's last day equals its observed month-end rate.
+
+    `month_end` maps YYYY-MM to local currency per USD. Between two month ends the correction
+    factor changes geometrically by trading day, so daily moves keep the path's shape and levels
+    stay continuous. The first day must be a month end.
+    """
+    days = sorted(path)
+    last_in_month: dict[str, str] = {}
+    for day in days:
+        last_in_month[day[:7]] = day
+    anchors = {day: Decimal(1) / month_end[month] for month, day in last_in_month.items()}
+    if days[0] not in anchors or days[-1] not in anchors:
+        raise RuntimeError("The anchored path must start and end on month ends")
+    factor = {day: anchors[day] / path[day] for day in anchors}
+    result: dict[str, Decimal] = {}
+    previous = days[0]
+    result[previous] = anchors[previous]
+    pending: list[str] = []
+    for day in days[1:]:
+        pending.append(day)
+        if day not in anchors:
+            continue
+        ratio = factor[day] / factor[previous]
+        for index, between in enumerate(pending, start=1):
+            scale = factor[previous] * Decimal(str(float(ratio) ** (index / len(pending))))
+            result[between] = path[between] * scale
+        result[day] = anchors[day]
+        previous, pending = day, []
+    return result
+
+
 def historical_levels(pair: Pair, bis: dict[str, Decimal], ecb: dict[str, Decimal],
-                      gbp: dict[str, Decimal] | None = None) -> tuple[list[tuple[str, Decimal, str, str, str]], dict]:
+                      gbp: dict[str, Decimal] | None = None,
+                      month_end: dict[str, Decimal] | None = None) -> tuple[list[tuple[str, Decimal, str, str, str]], dict]:
     """Assemble the full level history and check the 1999 BIS/ECB splice."""
     start, switch = START_DATE.isoformat(), ECB_START.isoformat()
     details: dict = {}
@@ -292,8 +358,11 @@ def historical_levels(pair: Pair, bis: dict[str, Decimal], ecb: dict[str, Decima
         details["sterling_peg"] = {"aud_per_gbp_ratio": round_number(ratio),
                                    "calibration_window": [day.isoformat() for day in PEG_WINDOW],
                                    "modeled_through": max(day for day in gbp if day < first_bis)}
-        levels.extend((day, Decimal(1) / (value * ratio), PEG_SOURCE, PEG_FLAG, PEG_NOTES)
-                      for day, value in gbp.items() if start <= day < first_bis)
+        path = {day: Decimal(1) / (value * ratio) for day, value in gbp.items() if start <= day < first_bis}
+        if month_end is not None:
+            path = anchor_to_month_ends(path, month_end)
+            details["month_end_anchor"] = {"months": sorted({day[:7] for day in path}), "source": "BIS WS_XRU M.AU.AUD.E"}
+        levels.extend((day, value, PEG_SOURCE, PEG_FLAG, PEG_NOTES) for day, value in sorted(path.items()))
     levels.extend((day, Decimal(1) / value, BIS_SOURCE, pair.bis_flag, pair.bis_notes)
                   for day, value in bis.items() if max(start, first_bis) <= day < switch)
     overlap = [day for day in bis if day >= switch and day in ecb]
@@ -337,8 +406,11 @@ def build(stem: str, root: Path, end: date, refresh: bool = False,
     bis, bis_record = load_bis(raw_dir, session, pair.bis_area, pair.bis_currency, refresh)
     sources = {"BIS_WS_XRU": bis_record}
     gbp = None
+    month_end = None
     if min(bis) > START_DATE.isoformat():
         gbp, sources["BIS_WS_XRU_GBP"] = load_bis(raw_dir, session, "GB", "GBP", refresh)
+        month_end, sources["BIS_WS_XRU_MONTH_END"] = load_bis_month_end(
+            raw_dir, session, pair.bis_area, pair.bis_currency, refresh)
     ecb_content = fetch_ecb(session)
     raw_dir.mkdir(parents=True, exist_ok=True)
     ecb_path = raw_dir / f"{stem}_ecb_eurofxref_hist.zip"
@@ -349,7 +421,7 @@ def build(stem: str, root: Path, end: date, refresh: bool = False,
     sources["ECB_EUROFXREF"] = {"url": ECB_URL, "path": f"sources/raw/{ecb_path.name}",
                                 "sha256": checksum_bytes(ecb_content), "first_date": min(ecb), "last_date": max(ecb),
                                 "accessed_at_utc": datetime.now(timezone.utc).isoformat()}
-    levels, details = historical_levels(pair, bis, ecb, gbp)
+    levels, details = historical_levels(pair, bis, ecb, gbp, month_end)
     rows = make_rows(levels)
     csv_path = root / "data" / "processed" / f"{stem}.csv"
     write_csv(root / "data" / "interim" / f"{stem}.csv", rows)

@@ -49,3 +49,10 @@ The Fed nominal curve, Yahoo `^TYX` yield series, and Yahoo VUSTX chart are need
 - Use: preferred source for a complete 1970+ TLT-like daily dataset.
 - Finding: CRSP/WRDS Treasury data is the appropriate class of source for daily Treasury issue-level prices/returns, maturities, and coupon-aware total returns back before 1970.
 - Caveat: This is likely a licensed source and must be accessed through a subscription such as WRDS before implementation.
+
+## Federal Reserve H.15 20-year constant-maturity yield
+
+- URL: https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip (series `RIFLGFCY20_N.B`, "Market yield on U.S. Treasury securities at 20-year constant maturity, quoted on investment basis").
+- Accessed: 2026-12-16; extracted daily series cached as `sources/raw/long_term_us_treasury_h15_20y_cmt.csv`, hash in build metadata.
+- Use: LTT long-rate input for 1970-01-02 to 1977-02-14.
+- Rights: Federal Reserve Board statistical release; public data.

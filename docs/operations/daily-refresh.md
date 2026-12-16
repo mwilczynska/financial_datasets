@@ -42,13 +42,13 @@ that issue after recovery. It cannot alert on a scheduled run that never starts.
 
 The incremental updater uses [cpi_sources.py](../../src/cpi_sources.py):
 
-1. Request BLS `CUSR0000SA0` through the public API. Its six-retry policy can
+1. Request BLS `CUUR0000SA0` through the public API. Its six-retry policy can
    spend about 4.5 minutes in backoff on repeated HTTP 503 responses; request
    timeouts and honored `Retry-After` headers can extend that wait.
 2. After a transient BLS connection/time-out error, exhausted retries, or HTTP
-   429/500/502/503/504, fetch FRED `CPIAUCSL` through its standard complete-series
+   429/500/502/503/504, fetch FRED `CPIAUCNS` through its standard complete-series
    CSV export. Requests identify this application and filter dates locally.
-3. After a transient CSV failure, fetch FRED's public CPIAUCSL data table and
+3. After a transient CSV failure, fetch FRED's public CPIAUCNS data table and
    verify its BLS attribution, series, units, frequency, and seasonal adjustment.
 
 Each FRED route has one retry. CSV connection/read timeouts are 10/20 seconds;
@@ -75,9 +75,9 @@ The actual delivery for an incremental run is the single record under
 
 | Record key | Raw evidence under `sources/raw/incremental/` |
 |---|---|
-| `BLS_CUSR0000SA0` | `cpi_bls_recent.json` |
-| `FRED_CPIAUCSL` | `cpi_fred_recent.csv` |
-| `FRED_CPIAUCSL_TABLE` | `cpi_fred_recent.html` |
+| `BLS_CUUR0000SA0` | `cpi_bls_recent.json` |
+| `FRED_CPIAUCNS` | `cpi_fred_recent.csv` |
+| `FRED_CPIAUCNS_TABLE` | `cpi_fred_recent.html` |
 
 The record includes the URL, series ID, SHA-256, retrieval timestamp, requested
 end date, first/last monthly dates, and fallback reason where relevant. The gate
@@ -140,6 +140,6 @@ revisions; README dates and build metadata were synchronized. Failure issue
 [#5](https://github.com/mwilczynska/financial_datasets/issues/5) was then closed.
 
 The [published CPI metadata](https://github.com/mwilczynska/financial_datasets/blob/82478475b82ca9877677f28ef4683048ff3d3930/sources/manifests/cpi_inflation_build.json)
-records `FRED_CPIAUCSL`, its retrieval time and raw-response hash, and the latest
+records `FRED_CPIAUCNS`, its retrieval time and raw-response hash, and the latest
 monthly observation of September 2026. These are dated recovery observations;
 use current generated metadata for later runs.

@@ -15,14 +15,17 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import requests
 
 try:
+    from .treasury_model import step_returns, zero_curve_discount
     from .historical_sources import load_historical_source, read_json, source_record, validate_dated_rows, validate_yahoo_chart, write_json
 except ImportError:  # direct script execution
+    from treasury_model import step_returns, zero_curve_discount
     from historical_sources import load_historical_source, read_json, source_record, validate_dated_rows, validate_yahoo_chart, write_json
 
 
 ASSET_ID = "short_term_us_treasury"
 ASSET_NAME = "Short-Term U.S. Treasury / SHY-like Total Return"
-START_DATE = date(1970, 1, 1)
+# Base observation: the last trading day of 1969, so the 1970-01-02 return is captured.
+START_DATE = date(1969, 12, 31)
 FED_NOMINAL_YIELD_CURVE_URL = "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv"
 # 2-year maturity approximates the midpoint of the SHY 1-3 year target maturity band.
 SYNTHETIC_MATURITY_YEARS = 2.0
@@ -125,7 +128,7 @@ def chart_rows(payload: dict) -> list[dict[str, float | int | str]]:
             continue
         rows.append(
             {
-                "Date": datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat(),
+                "Date": (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat(),
                 "Close": float(close),
                 "Adj Close": float(adjusted),
                 "Volume": quote.get("volume", [None])[index],
@@ -178,20 +181,6 @@ def fitted_zero_rate(curve: dict[str, float | str], maturity: float) -> float:
     return value / 100.0
 
 
-def price_coupon_bond_from_zero_curve(curve: dict[str, float | str], coupon_rate: float, maturity_years: float) -> float:
-    coupon = coupon_rate / 2.0 * 100.0
-    periods = max(1, int(math.ceil(maturity_years * 2)))
-    price = 0.0
-    for period in range(1, periods + 1):
-        cashflow_time = min(period / 2.0, maturity_years)
-        cashflow = coupon
-        if period == periods:
-            cashflow += 100.0
-        zero_rate = interpolated_zero_rate(curve, cashflow_time)
-        price += cashflow * math.exp(-zero_rate * cashflow_time)
-    return price
-
-
 def build_fed_synthetic_rows(
     fed_rows: list[dict[str, float | str]], stop_before: str
 ) -> dict[str, dict[str, float | str]]:
@@ -205,15 +194,15 @@ def build_fed_synthetic_rows(
         if previous_curve is None:
             rows[day] = {"Date": day, "Close": close_level, "Adj Close": adjusted_level}
         else:
-            coupon_rate = interpolated_zero_rate(previous_curve, SYNTHETIC_MATURITY_YEARS)
-            previous_price = price_coupon_bond_from_zero_curve(
-                previous_curve, coupon_rate, SYNTHETIC_MATURITY_YEARS
+            elapsed_days = (date.fromisoformat(day) - date.fromisoformat(str(previous_curve["Date"]))).days
+            price_return, total_return = step_returns(
+                zero_curve_discount(lambda maturity, c=previous_curve: interpolated_zero_rate(c, maturity)),
+                zero_curve_discount(lambda maturity, c=curve: interpolated_zero_rate(c, maturity)),
+                SYNTHETIC_MATURITY_YEARS,
+                elapsed_days,
             )
-            current_maturity = SYNTHETIC_MATURITY_YEARS - 1.0 / 365.25
-            current_price = price_coupon_bond_from_zero_curve(curve, coupon_rate, current_maturity)
-            coupon_carry = coupon_rate * 100.0 / 365.25
-            close_level *= current_price / previous_price
-            adjusted_level *= (current_price + coupon_carry) / previous_price
+            close_level *= 1.0 + price_return
+            adjusted_level *= 1.0 + total_return
             rows[day] = {
                 "Date": day,
                 "Close": close_level,
@@ -367,13 +356,8 @@ def write_build_metadata(path: Path, rows: list[dict[str, str]], csv_path: Path,
     path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
 
 
-def main() -> None:
-    args = parse_args()
-    root = Path(args.root)
-    end_date = date.fromisoformat(args.end_date)
-    raw_dir = root / "sources" / "raw"
-    raw_dir.mkdir(parents=True, exist_ok=True)
-
+def load_fed_curve(raw_dir: Path, refresh: bool = False) -> tuple[str, str, Path]:
+    """Return the validated Fed nominal curve CSV, its cache mode and cache path."""
     fed_path = raw_dir / f"{ASSET_ID}_fed_nominal_yield_curve.csv"
     fed_csv, fed_mode = load_historical_source(
         fed_path,
@@ -381,11 +365,33 @@ def main() -> None:
         lambda path, value: path.write_text(value, encoding="utf-8"),
         lambda value: validate_dated_rows(
             parse_fed_yield_curve_csv(value, date(1991, 10, 28)),
-            "1970-01-02", "1991-10-28", 5000, value_columns=(),
+            "1969-12-31", "1991-10-28", 5000, value_columns=(),
         ),
         fetch_fed_nominal_yield_curve,
-        refresh=args.refresh_historical_sources,
+        refresh=refresh,
     )
+    return fed_csv, fed_mode, fed_path
+
+
+MODEL_FLAGS = (FED_SYNTHETIC_FLAG,)
+MODEL_LABELS = {FED_SYNTHETIC_FLAG: ("Federal Reserve nominal yield curve model", FED_SYNTHETIC_NOTES)}
+
+
+def rebuild_model_levels(raw_dir: Path, stop_before: str, refresh: bool = False) -> tuple[dict, dict]:
+    """Model levels before `stop_before` from cached inputs, with the sources used."""
+    fed_csv, fed_mode, fed_path = load_fed_curve(raw_dir, refresh)
+    levels = build_fed_synthetic_rows(parse_fed_yield_curve_csv(fed_csv, date.fromisoformat(stop_before)), stop_before)
+    return levels, {"fed_nominal_yield_curve": source_record(fed_path, fed_mode)}
+
+
+def main() -> None:
+    args = parse_args()
+    root = Path(args.root)
+    end_date = date.fromisoformat(args.end_date)
+    raw_dir = root / "sources" / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    fed_csv, fed_mode, fed_path = load_fed_curve(raw_dir, args.refresh_historical_sources)
     vfisx_path = raw_dir / f"{ASSET_ID}_yahoo_vfisx_chart.json"
     vfisx_payload, vfisx_mode = load_historical_source(
         vfisx_path, read_json, write_json,

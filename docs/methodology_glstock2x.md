@@ -14,7 +14,7 @@ Reference fund: **Leverage Shares 2x Long World Stock Daily ETF**.
 - Objective/index: 2x VT (Vanguard Total World Stock ETF), through total return swaps.
 - Expense ratio used: **0.75%** (net; gross not separately disclosed).
 - Fund inception: 2026-03-10.
-- `Close` and `Adj Close` are equal: the single series is the total-return NAV level, 100 on 1970-01-02.
+- `Close` and `Adj Close` are equal: the single series is the total-return NAV level, 100 on 1969-12-31.
 - `Price Return` equals `Total Return`. `Open`, `High`, `Low` and `Volume` are blank.
 
 ## Output files
@@ -32,7 +32,7 @@ Reference fund: **Leverage Shares 2x Long World Stock Daily ETF**.
 
 ## Coverage
 
-- First observation: `1970-01-02` (base level 100).
+- First observation: `1969-12-31` (base level 100); the first return is 1970-01-02.
 - Last observation: the latest `GLSTOCK` date. The README table and build metadata give current dates and row counts.
 - Initial build snapshot (2026-10-31, data through 2026-10-27): 14,486 rows; 14,326 synthetic, 160 observed WLDU.
 
@@ -59,7 +59,7 @@ level_t = level_(t-1) * (1 + lev_ret_t)      # starts at 100
 
 | Flag | Segment |
 |---|---|
-| `model_2x_daily_reset_synthetic_from_glstock_total_return_minus_financing_and_wldu_fee` | 1970-01-02 through WLDU's first trading day (2026-03-10) |
+| `model_2x_daily_reset_synthetic_from_glstock_total_return_minus_financing_and_wldu_fee` | 1969-12-31 through WLDU's first trading day (2026-03-10) |
 | `observed_wldu_etf_adjusted_total_return` | WLDU trading days after its first trading day |
 
 ### Calibration

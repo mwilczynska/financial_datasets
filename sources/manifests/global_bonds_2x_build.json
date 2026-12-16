@@ -9,13 +9,13 @@
   "observed_etf": null,
   "reference_fund": "none (modeled with ProShares UST parameters)",
   "build_timestamp_utc": "2026-10-31T17:56:51.193600+00:00",
-  "row_count": 14359,
-  "first_date": "1970-01-02",
+  "row_count": 14360,
+  "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "synthetic_rows": 14326,
   "observed_etf_rows": 0,
   "csv_path": "data/processed/global_bonds_2x.csv",
-  "csv_sha256": "a17bc0e4ae12d247b021c57d87a7a6ca48b446c2c0205c3dd25c6d92aecdafa5",
+  "csv_sha256": "5f51dcf4c10f3bf0c68be2651a6f8ae97b5019d9e006ffd8bde578eba219ff0e",
   "parquet_written": true,
   "quality_flags": [
     "model_2x_daily_reset_synthetic_from_glbond_total_return_minus_financing_and_proshares_treasury_style_fee"
@@ -38,5 +38,41 @@
         "last_date": "2026-12-14"
       }
     }
-  }
+  },
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T02:32:06.016455+00:00",
+      "reason": "Treasury par-bond model: roll every cash flow by calendar days and count coupon income once (STT overstated, LTT understated, ITT slightly overstated)",
+      "segment_flag": "model_2x_daily_reset_synthetic_from_glbond_total_return_minus_financing_and_proshares_treasury_style_fee",
+      "rows_replaced": 5559,
+      "method": "return + 2 x change in global_bonds daily total return"
+    },
+    {
+      "timestamp_utc": "2026-12-16T02:37:24.149644+00:00",
+      "reason": "Japan's JST exchange rate replaced by the official 360-yen parity through 1970; re-anchors 1970 and 1971",
+      "segment_flag": "model_2x_daily_reset_synthetic_from_glbond_total_return_minus_financing_and_proshares_treasury_style_fee",
+      "rows_replaced": 506,
+      "method": "return + 2 x change in global_bonds daily total return"
+    },
+    {
+      "timestamp_utc": "2026-12-16T02:54:38.135912+00:00",
+      "reason": "ITT 1970-01 to 1971-07 months anchored to a McCulloch-Kwon 8.5-year par model; 1971-08-02 to 1971-08-13 flagged as extrapolated beyond published Fed maturities",
+      "segment_flag": "model_2x_daily_reset_synthetic_from_glbond_total_return_minus_financing_and_proshares_treasury_style_fee",
+      "rows_replaced": 506,
+      "method": "return + 2 x change in global_bonds daily total return"
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:17:13.855379+00:00",
+      "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
+      "returns_changed": 254,
+      "method": "2x daily-reset model on the base 1970-01-02 return; ^IRX 7.920000076293945"
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:55:51.125243+00:00",
+      "reason": "Added national yield legs (Sweden and Norway from Swinkels, Italy and Spain from IMF, Japan's 9-year MoF yield from 1974) and Canada to the JST anchor basket via its OECD 10-year yields",
+      "segment_flag": "model_2x_daily_reset_synthetic_from_glbond_total_return_minus_financing_and_proshares_treasury_style_fee",
+      "rows_replaced": 9536,
+      "method": "return + 2 x change in global_bonds daily total return"
+    }
+  ]
 }

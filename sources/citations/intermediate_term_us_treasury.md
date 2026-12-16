@@ -43,3 +43,11 @@ The Fed nominal curve and Yahoo VFITX charts are needed only through the fixed 1
 - Use: preferred source for a complete 1970+ IEF-like daily dataset.
 - Finding: CRSP/WRDS Treasury data is the appropriate class of source for daily Treasury issue-level prices/returns, maturities, and coupon-aware total returns back before 1970.
 - Caveat: this is a licensed source and must be accessed through a subscription such as WRDS before implementation.
+
+## McCulloch-Kwon U.S. term structure data
+
+- URL: https://www.asc.ohio-state.edu/mcculloch.2/ts/mcckwon/mccull.htm (file `zeroyld1`, 1946-12 to 1985-08).
+- Accessed: 2026-12-16; cached as `sources/raw/intermediate_term_us_treasury_mcculloch_kwon_zeroyld1.txt`, hash in build metadata.
+- Use: month-end zero curves anchoring the 8.5-year model for 1970-01 to 1971-07, before the Fed curve publishes 8-10 year yields.
+- Citation: J. Huston McCulloch and Heon-Chul Kwon, "U.S. Term Structure Data, 1947-1991", Ohio State University working paper 93-6 (1993). The page permits reproduction with this citation.
+- Caveat: rates are continuously compounded, tax-adjusted cubic-spline fits to month-end Treasury bond quotes.

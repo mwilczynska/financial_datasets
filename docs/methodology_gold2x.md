@@ -13,7 +13,7 @@ back to 1970, before UGL's 2008-12-03 inception.
 
 - `Close` and `Adj Close` are **equal**: a synthetic daily-reset leveraged fund has no separate
   price index, so the single series is the (total-return) NAV level normalized to 100 on
-  1970-01-02.
+  1969-12-31, GOLDPM's base observation.
 - `Price Return` equals `Total Return`.
 - `Open`, `High`, `Low`, and `Volume` are blank.
 
@@ -34,7 +34,8 @@ This is a derived model, not observed UGL history before 2008, and must be flagg
 
 ## Coverage
 
-- First observation: `1970-01-02` (base level 100).
+- First observation: `1969-12-31` (base level 100); the first return is 1970-01-02, the 2x model
+  on GOLDPM's −0.341% move from its 1969-12-31 base with the 1970-01-02 ^IRX rate.
 - Last observation: most recent UGL trading day from Yahoo.
 - The preserved synthetic segment has 9,789 rows, through UGL inception
   (2008-12-03). Current coverage and observed row counts are recorded in
@@ -83,7 +84,7 @@ level_t         = level_{t-1} * (1 + lev_ret_t)      # starts at 100
 ```
 
 - `spread = 0.0093` (calibrated to the UGL overlap); `expense_ratio = 0.0095`.
-- Synthetic segment runs 1970-01-02 through and including UGL's first trading day; from the next
+- Synthetic segment runs from the 1969-12-31 base through and including UGL's first trading day; from the next
   trading day the dataset uses observed UGL adjusted-close returns, computed against the most
   recent UGL close. Levels compound continuously.
 - A `-0.9999` non-positivity floor exists but never triggers (worst day ≈ -27%, the Jan 1980 gold
@@ -112,7 +113,7 @@ flag if UGL lacks an observation on the base calendar.
 
 | Flag | Segment |
 |---|---|
-| `model_2x_daily_reset_synthetic_from_goldpm_spot_price_return_minus_financing_and_fee` | 1970-01-02 → UGL inception day |
+| `model_2x_daily_reset_synthetic_from_goldpm_spot_price_return_minus_financing_and_fee` | 1969-12-31 base → UGL inception day |
 | `observed_ugl_etf_adjusted_total_return` | UGL trading days after inception |
 | `observed_ugl_us_holiday_flat` | LBMA-open / US-closed holidays after inception (NAV flat) |
 
@@ -154,7 +155,7 @@ The ordinary update starts from the committed processed CSV, fetches a 14-calend
 `tests/validation/test_gold_2x_contract.py`:
 
 - Scaffold paths, processed outputs, Yahoo schema.
-- Coverage starts 1970-01-02; dates unique and sorted.
+- Coverage starts 1969-12-31; dates unique and sorted.
 - Positive levels throughout; `Close == Adj Close`; `Price Return == Total Return`.
 - `Total Return` recomputes from `Adj Close`.
 - Segment flags present and sized; only synthetic before inception; **no synthetic fills in the

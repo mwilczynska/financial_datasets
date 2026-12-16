@@ -100,3 +100,10 @@ monthly. Bank of Canada daily 10y starts only in 2001; RBA Australia blocks auto
 Licensed Bloomberg Global Aggregate unhedged daily total-return history, FTSE World
 Government Bond Index total returns, or genuinely daily per-country sovereign-yield history
 (not freely available back to the 1970s) would let the rate leg be daily rather than monthly.
+
+## Supplementary national yields and Canada's anchor (December 2026)
+
+- Swinkels, L. "Data: International Government Bond Returns Since 1947" and the DataverseNL record "Historical Data: International monthly government bond returns" (doi 10.34894/YWT2IX), CC BY 4.0. Used: month-end 10-year yields for Sweden and Norway before OECD coverage. Accessed 2026-12-16.
+- IMF, Monetary and Financial Statistics (MFS_IR), indicator S13BOND_RT_PT_A_PT, Italy and Spain. Accessed 2026-12-16. Reused with attribution.
+- Japan Ministry of Finance `jgbcm_all.csv`: the 9-year node now covers 1974-09 to 1986-07, before the 10-year node.
+- Canada's annual bond return in the anchor is computed by this project from OECD 10-year yields because JST R6 has none.

@@ -13,7 +13,7 @@ S&P500 (`UPRO`) — extended back to 1970, long before UPRO's 2009-06-25 incepti
 
 - `Close` and `Adj Close` are **equal**: a synthetic daily-reset leveraged fund has no separate
   price index, so the single series is the total-return NAV level, normalized to 100 on
-  1970-01-02.
+  1969-12-31.
 - `Price Return` equals `Total Return` for the same reason.
 - `Open`, `High`, `Low`, and `Volume` are blank (no reliable OHLCV for a model NAV).
 
@@ -34,7 +34,7 @@ This is a derived model, not observed UPRO history before 2009, and must be flag
 
 ## Coverage
 
-- First observation: `1970-01-02` (base level 100).
+- First observation: `1969-12-31` (base level 100); the first return is 1970-01-02.
 - Last observation: most recent UPRO trading day from Yahoo.
 - Initial build snapshot (2026-06-15): 14,234 rows, 1970-01-02 to 2026-06-15. Synthetic rows 9,966; observed UPRO
   rows 4,268. UPRO inception 2009-06-25.
@@ -47,16 +47,16 @@ and build metadata for current dates and total row counts.
 - **Underlying** (`active`): `USLCAP` (`data/processed/us_large_cap_sp500.csv`) `Total Return`
   column — S&P 500 daily total return (French/CRSP large-cap before `^SP500TR`, then `^SP500TR`).
 - **Financing benchmark** (`active`): Yahoo `^IRX` 13-week T-bill discount yield (percent),
-  daily from 1970-01-02.
+  daily from 1969-12-31.
 - **Observed ETF / calibration target** (`active_from_2009`): Yahoo `UPRO` adjusted close.
-- **Parameter reference**: ProShares UPRO prospectus (3x daily S&P 500 objective; 0.91% ER).
+- **Parameter reference**: ProShares UPRO prospectus (3x daily S&P 500 objective). The model uses the 0.91% expense ratio in effect when it was calibrated; ProShares listed 0.88% (gross and net) on 2026-12-15, and the model has not been re-calibrated.
 
 ## Build method
 
 For each underlying trading date `t` (from `USLCAP`):
 
 1. **Underlying total return** `u_t` = the `USLCAP` `Total Return` for `t`.
-2. **Synthetic daily-reset return** (1970-01-02 through and including UPRO's first trading day):
+2. **Synthetic daily-reset return** (1969-12-31 through and including UPRO's first trading day):
 
    ```
    financing_daily = (IRX_t/100 + spread) * days_t / 360
@@ -66,7 +66,7 @@ For each underlying trading date `t` (from `USLCAP`):
 
    - `L = 3` (leverage multiple).
    - `spread = 0.0065` borrowing spread over `^IRX`, **calibrated** to the UPRO overlap.
-   - `expense_ratio = 0.0091` (UPRO 0.91%).
+   - `expense_ratio = 0.0091` (UPRO's 0.91% at calibration; 0.88% on 2026-12-15).
    - `IRX_t` is the `^IRX` close for `t` (forward-filled for missing dates).
    - `days_t` is the calendar-day gap to the previous trading row, so weekend/holiday financing
      and expense carry are captured (financing actual/360, expense actual/365).
@@ -81,7 +81,7 @@ For each underlying trading date `t` (from `USLCAP`):
 
 | Flag | Segment |
 |---|---|
-| `model_3x_daily_reset_synthetic_from_uslcap_total_return_minus_financing_and_fee` | 1970-01-02 → UPRO inception day |
+| `model_3x_daily_reset_synthetic_from_uslcap_total_return_minus_financing_and_fee` | 1969-12-31 → UPRO inception day |
 | `observed_upro_etf_adjusted_total_return` | day after UPRO inception → present |
 
 ### Calibration
@@ -107,7 +107,7 @@ The ordinary update starts from the committed processed CSV, fetches a 14-calend
 `tests/validation/test_us_large_cap_3x_contract.py`:
 
 - Scaffold paths, processed outputs, Yahoo schema.
-- Coverage starts 1970-01-02; dates unique and sorted.
+- Coverage starts 1969-12-31; dates unique and sorted.
 - Positive levels throughout; `Close == Adj Close`; `Price Return == Total Return`.
 - `Total Return` recomputes from `Adj Close`.
 - Segment flags present, sized, and exactly one synthetic→observed transition.

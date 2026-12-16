@@ -1,5 +1,6 @@
 """Build CMDTY from daily GSCI ER/TR, BCOM plus collateral, and DBC ETF returns.
 
+1969-12-31: GSCI base level (100), so the 1970-01-02 return (zero) is published.
 1970-01-02 .. 1991-01-02: pinned daily GSCI ER/TR, on preserved CMDTY dates.
 1991-01-03 .. 2006-02-06: BCOM excess return plus the existing IRX model.
 2006-02-07 .. present: DBC ETF close and adjusted-close returns.
@@ -34,7 +35,10 @@ else:
 
 ASSET_ID = "broad_commodities"
 ASSET_NAME = "Broad Commodities / DBC-like Total Return"
-START_DATE = date(1970, 1, 1)
+START_DATE = date(1969, 12, 31)
+# Goldman Sachs' monthly GSCI history sets spot, ER and TR to 100 at December 1969, the level of the
+# first daily value on 1970-01-02, so the base row adds a zero 1970-01-02 return.
+BASE_DATE = "1969-12-31"
 BROAD_MODEL_START = date(1970, 1, 2)
 BCOM_SYMBOL, DBC_SYMBOL, IRX_SYMBOL = "^BCOM", "DBC", "^IRX"
 GSCI_END = gsci_daily.SPLICE_DATE
@@ -58,6 +62,12 @@ SOURCE = (
     "Yahoo ^BCOM excess return plus ^IRX collateral through 2006-02-06; Yahoo DBC ETF thereafter"
 )
 GSCI_SOURCE = "S&P GSCI daily ER/TR via Trading_Commo public workbook (author-claimed Bloomberg extract)"
+BASE_SOURCE = "S&P GSCI base level (Goldman Sachs monthly GSCI workbook, December 1969 = 100)"
+BASE_NOTES = (
+    "Index base observation, so the 1970-01-02 return is published. Goldman Sachs' monthly GSCI history "
+    "(Duke course copy, GSCI_0406.xls) sets spot, ER and TR to 100 at 1969-12-31, the same level as the "
+    "first daily value on 1970-01-02, so that return is zero. Close = ER level, Adj Close = TR level."
+)
 GSCI_NOTES = (
     "S&P GSCI daily EXCESS RETURN (Close: spot + roll) and TOTAL RETURN (Adj Close: ER + collateral), "
     "normalized separately to 100 at 1970-01-02. Provider back-calculated history before the "
@@ -68,7 +78,8 @@ GSCI_NOTES = (
 )
 BCOM_NOTES = (
     "Bloomberg Commodity Excess Return Index via Yahoo ^BCOM (spot + roll yield; no collateral). "
-    "Adj Close adds daily ^IRX T-bill collateral accrual (IRX%/100/365 per observation). "
+    "Adj Close adds ^IRX T-bill collateral accrued over the calendar days since the previous observation "
+    "(IRX%/100 x days/365). "
     "Index methodology change from daily GSCI ER/TR at the 1991 boundary: different "
     "commodity weights and a different index family."
 )
@@ -129,7 +140,7 @@ def chart_rows(payload: dict) -> list[dict]:
         if close is None:
             continue
         adj = adjusted[index] if index < len(adjusted) else close
-        rows.append({"Date": datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat(),
+        rows.append({"Date": (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat(),
                      "Close": float(close), "Adj Close": float(close if adj is None else adj)})
     return rows
 
@@ -205,8 +216,8 @@ def gsci_rows(source_rows: list[dict], calendar: list[str]) -> list[dict[str, st
     base_er, base_tr = (Decimal(str(source[calendar[0]][key])) for key in ("GSCI_ER", "GSCI_TR"))
     if not base_er.is_finite() or not base_tr.is_finite() or min(base_er, base_tr) <= 0:
         raise ValueError("GSCI base levels must be finite and positive")
-    rows = []
-    previous = None
+    rows = [make_row(BASE_DATE, Decimal(100), Decimal(100), None, None, GSCI_FLAG, BASE_SOURCE, BASE_NOTES)]
+    previous = Decimal(100), Decimal(100)
     for day in calendar:
         er, tr = (Decimal(str(source[day][key])) for key in ("GSCI_ER", "GSCI_TR"))
         if not er.is_finite() or not tr.is_finite() or min(er, tr) <= 0:
@@ -220,8 +231,8 @@ def gsci_rows(source_rows: list[dict], calendar: list[str]) -> list[dict[str, st
 
 
 def validate_rows(rows: list[dict[str, str]]) -> None:
-    if not rows or rows[0]["Date"] != gsci_daily.FIRST_DATE:
-        raise ValueError("CMDTY must begin on 1970-01-02")
+    if not rows or rows[0]["Date"] != BASE_DATE or len(rows) < 2 or rows[1]["Date"] != gsci_daily.FIRST_DATE:
+        raise ValueError("CMDTY must begin with the 1969-12-31 GSCI base, then 1970-01-02")
     dates = [row["Date"] for row in rows]
     if dates != sorted(set(dates)):
         raise ValueError("CMDTY dates must be ordered and unique")
@@ -265,8 +276,10 @@ def build_normalized_rows(gsci_raw: list[dict], bcom_raw: list[dict], dbc_raw: l
     for day in bcom_dates:
         ratio = bcom[day] / bcom[prior_day]
         rate = irx[irx_dates[bisect.bisect_right(irx_dates, day) - 1]]
-        # Preserve the existing per-observation collateral convention in this segment.
-        price, total = ratio - 1, ratio * (1 + rate / 100 / 365) - 1
+        # Collateral accrues over the calendar days since the previous observation, so weekends
+        # and holidays earn interest (one day per observation before December 2026).
+        elapsed = (date.fromisoformat(day) - date.fromisoformat(prior_day)).days
+        price, total = ratio - 1, ratio * (1 + rate / 100 * elapsed / 365) - 1
         close, adjusted = close * (1 + price), adjusted * (1 + total)
         rows.append(make_row(day, close, adjusted, price, total, BCOM_FLAG,
                              "Yahoo Finance chart API (^BCOM excess return, ^IRX T-bill collateral)", BCOM_NOTES))
@@ -289,7 +302,7 @@ def replace_gsci_prefix(baseline: list[dict[str, str]], source: list[dict], cale
     validate_rows(baseline)
     prefix = [row for row in baseline if row["Date"] <= GSCI_END]
     tail = [row for row in baseline if row["Date"] > GSCI_END]
-    if [row["Date"] for row in prefix] != calendar:
+    if [row["Date"] for row in prefix] != [BASE_DATE, *calendar]:
         raise ValueError("CMDTY historical dates differ from the preserved GSCI calendar")
     if any(row["Quality Flag"] not in LEGACY_GSCI_FLAGS | {GSCI_FLAG} for row in prefix):
         raise ValueError("Unexpected source in the existing GSCI prefix")

@@ -21,7 +21,7 @@ inception.
 
 - `Close` and `Adj Close` are **equal**: a synthetic daily-reset leveraged fund has no separate
   price index, so the single series is the total-return NAV level, normalized to 100 on
-  1970-01-02.
+  1969-12-31.
 - `Price Return` equals `Total Return`.
 - `Open`, `High`, `Low`, and `Volume` are blank.
 
@@ -42,7 +42,7 @@ This is a derived model, not observed TYD history before 2009, and must be flagg
 
 ## Coverage
 
-- First observation: `1970-01-02` (base level 100).
+- First observation: `1969-12-31` (base level 100); the first return is 1970-01-02.
 - Last observation: most recent TYD trading day from Yahoo.
 - Initial build snapshot (2026-06-15): 14,158 rows, 1970-01-02 to 2026-06-15. Synthetic rows 9,841; observed TYD
   rows 4,317. TYD inception 2009-04-16.
@@ -56,7 +56,7 @@ and build metadata for current dates and total row counts.
   `Total Return` column — IEF-like intermediate-Treasury total return (Fed yield-curve 8.5-year
   par model before VFITX, then VFITX, then IEF).
 - **Financing benchmark** (`active`): Yahoo `^IRX` 13-week T-bill discount yield (percent),
-  daily from 1970-01-02.
+  daily from 1969-12-31.
 - **Observed ETF / calibration target** (`active_from_2009`): Yahoo `TYD` adjusted close.
 - **Parameter reference**: Direxion TYD prospectus (3x daily ICE 7-10 Year objective; ~1.09% ER).
 - **Rejected**: ProShares UST — a 2x fund, wrong leverage for this 3x dataset.
@@ -75,7 +75,7 @@ level_t         = level_{t-1} * (1 + lev_ret_t)      # starts at 100
 - `L = 3`; `spread = 0.0019` (calibrated to the TYD overlap); `expense_ratio = 0.0109`.
 - `IRX_t` forward-filled; `days_t` is the calendar-day gap (financing actual/360, expense
   actual/365).
-- Synthetic segment runs 1970-01-02 through and including TYD's first trading day; from the next
+- Synthetic segment runs 1969-12-31 through and including TYD's first trading day; from the next
   trading day the dataset uses observed TYD adjusted-close daily returns. Levels compound
   continuously across the boundary.
 - A `-0.9999` non-positivity floor is present but never triggers (intermediate Treasuries are
@@ -85,7 +85,7 @@ level_t         = level_{t-1} * (1 + lev_ret_t)      # starts at 100
 
 | Flag | Segment |
 |---|---|
-| `model_3x_daily_reset_synthetic_from_itt_total_return_minus_financing_and_fee` | 1970-01-02 → TYD inception day |
+| `model_3x_daily_reset_synthetic_from_itt_total_return_minus_financing_and_fee` | 1969-12-31 → TYD inception day |
 | `observed_tyd_etf_adjusted_total_return` | day after TYD inception → present |
 
 ### Calibration and the TYD data-quality issue
@@ -114,7 +114,7 @@ The ordinary update starts from the committed processed CSV, fetches a 14-calend
 `tests/validation/test_intermediate_treasury_3x_contract.py`:
 
 - Scaffold paths, processed outputs, Yahoo schema.
-- Coverage starts 1970-01-02; dates unique and sorted.
+- Coverage starts 1969-12-31; dates unique and sorted.
 - Positive levels throughout; `Close == Adj Close`; `Price Return == Total Return`.
 - `Total Return` recomputes from `Adj Close`.
 - Segment flags present, sized, exactly one synthetic→observed transition.

@@ -25,14 +25,14 @@ def fixture_history():
             ("1970-01-08", "121", "144"), ("1991-01-02", "300", "900"),
         ]
     ]
-    levels = [(100, 100), (101, 102), (102, 104), (102, 104), (125, 180),
+    levels = [(100, 100), (100, 100), (101, 102), (102, 104), (102, 104), (125, 180),
               (137.5, 198.54), (165, 250), (181.5, 260), (180, 259)]
-    dates = calendar + ["1991-01-03", "2006-02-06", "2006-02-07", "2006-02-08"]
+    dates = [builder.BASE_DATE, *calendar, "1991-01-03", "2006-02-06", "2006-02-07", "2006-02-08"]
     rows = []
     previous = None
     for index, (day, values) in enumerate(zip(dates, levels)):
         close, tr = (Decimal(str(value)) for value in values)
-        flag = "model_gsci_total_return_anchor_smoothed_daily" if index < 5 else builder.BCOM_FLAG if index < 7 else builder.DBC_FLAG
+        flag = "model_gsci_total_return_anchor_smoothed_daily" if index < 6 else builder.BCOM_FLAG if index < 8 else builder.DBC_FLAG
         rows.append({"Date": day, "Open": "", "High": "", "Low": "", "Close": str(close),
                      "Adj Close": str(tr), "Volume": "",
                      "Price Return": "" if previous is None else f"{close / previous[0] - 1:.10f}",
@@ -46,7 +46,10 @@ def test_levels_selected_before_returns_and_flat_rows_kept():
     _, daily, calendar = fixture_history()
     rows = builder.gsci_rows(daily, calendar)
     selected = {row["Date"]: row for row in rows}
-    assert [row["Date"] for row in rows] == calendar
+    assert [row["Date"] for row in rows] == [builder.BASE_DATE, *calendar]
+    # The 1969-12-31 GSCI base equals the 1970-01-02 level, so that return is zero.
+    assert rows[0]["Price Return"] == rows[0]["Total Return"] == ""
+    assert rows[1]["Price Return"] == rows[1]["Total Return"] == "0"
     # The unselected January 6 spike must not become January 7's denominator.
     assert Decimal(selected["1970-01-07"]["Price Return"]) == Decimal("0.1")
     assert Decimal(selected["1970-01-07"]["Total Return"]) == Decimal("0.2")
@@ -63,7 +66,7 @@ def test_migration_separately_scales_er_tr_and_preserves_every_tail_return():
     assert Decimal(checks["level_scale_factors"]["Close"]) == Decimal("2.4")
     assert Decimal(checks["level_scale_factors"]["Adj Close"]) == Decimal("5")
     assert checks["later_return_columns_unchanged"]
-    for index in range(5, len(old)):
+    for index in range(6, len(old)):
         for column in ("Close", "Adj Close"):
             prior_ratio = Decimal(old[index][column]) / Decimal(old[index - 1][column])
             new_ratio = Decimal(new[index][column]) / Decimal(new[index - 1][column])
@@ -71,8 +74,8 @@ def test_migration_separately_scales_er_tr_and_preserves_every_tail_return():
         for column in ("Price Return", "Total Return"):
             assert new[index][column] == old[index][column]
     assert set(checks["splice_checks"]) == {"1991-01-03", "2006-02-07"}
-    assert new[5]["Close"] == "330"
-    assert new[5]["Adj Close"] == "992.7"
+    assert new[6]["Close"] == "330"
+    assert new[6]["Adj Close"] == "992.7"
     again, _ = builder.replace_gsci_prefix(new, daily, calendar)
     assert again == new
 
@@ -121,7 +124,7 @@ def test_tiny_rounded_negative_tr_minus_er_is_not_rejected():
     daily[1]["GSCI_TR"] = Decimal("110")
     rows = builder.gsci_rows(daily, calendar)
     builder.validate_rows(rows)
-    assert Decimal(rows[1]["Total Return"]) < Decimal(rows[1]["Price Return"])
+    assert Decimal(rows[2]["Total Return"]) < Decimal(rows[2]["Price Return"])
 
 
 def test_changed_source_snapshot_is_rejected(tmp_path: Path):
@@ -256,7 +259,7 @@ def test_incremental_dbc_update_preserves_imported_gsci_and_provenance(tmp_path:
     assert new_metadata["raw_sources"]["GSCI_ER_TR"] == metadata["raw_sources"]["GSCI_ER_TR"]
     if "gsci_migration" in metadata:
         assert new_metadata["gsci_migration"] == metadata["gsci_migration"]
-    assert new_metadata["segment_row_counts"][builder.GSCI_FLAG] == 5255
+    assert new_metadata["segment_row_counts"][builder.GSCI_FLAG] == 5256  # base row plus 5,255 daily rows
     assert new_metadata["segment_row_counts"][builder.DBC_FLAG] == metadata["segment_row_counts"][builder.DBC_FLAG] + 1
     assert new_metadata["csv_sha256"] == builder.checksum(csv_path)
     assert new_metadata["parquet_sha256"] == builder.checksum(csv_path.with_suffix(".parquet"))

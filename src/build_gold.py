@@ -32,7 +32,12 @@ ETF_FIRST_DATE = "2004-11-18"
 GLD_EXPENSE_RATIO = 0.0040
 EXPENSE_DAY_COUNT = 365.0
 
-START_DATE = date(1970, 1, 1)
+START_DATE = date(1969, 12, 31)
+# The LBMA feed used for the model is no longer downloadable (HTTP 403 since 2026-09-30), so the
+# 1969-12-31 base close comes from a secondary transcription of LBMA history; the Bundesbank's
+# Frankfurt fixing converted to USD independently implies 35.18 for that day.
+BASE_DATE = "1969-12-31"
+BASE_CLOSE = 35.20
 MAX_START_LAG_DAYS = 7
 YAHOO_COLUMNS = ["Date", "Open", "High", "Low", "Close", "Adj Close", "Volume"]
 PROJECT_COLUMNS = ["Price Return", "Total Return", "Source", "Quality Flag", "Source Notes"]
@@ -44,6 +49,14 @@ MODEL_NOTES = (
     "Close = LBMA Gold Price PM USD/oz (pure spot). Adj Close = spot total return minus "
     f"GLD expense drag ({GLD_EXPENSE_RATIO:.4f}/yr, actual/365); models GLD before its 2004 inception. "
     "LBMA (London) trading calendar."
+)
+BASE_SOURCE = "LBMA Gold Price PM, last 1969 fixing (secondary transcription: goldpriceoz.com)"
+BASE_FLAG = "secondary_lbma_pm_transcription_base_close"
+BASE_NOTES = (
+    "Base observation only, so the 1970-01-02 return is published. Close = 35.20 USD/oz, the last 1969 "
+    "London PM fixing in goldpriceoz.com's transcription of LBMA history (listed there for 30-Dec-69). "
+    "The Bundesbank Frankfurt fixing converted at BIS DEM/USD implies 35.18 for 31-Dec-69. "
+    "Adj Close = Close; no return on this row."
 )
 ETF_SOURCE = "Yahoo Finance chart API (GLD close and adjusted close)"
 ETF_FLAG = "observed_gld_etf_price_and_adjusted_total_return"
@@ -143,6 +156,8 @@ def build_rows(payload: list[dict], gld_adj: dict[str, float], end_date: date,
             continue
         lbma.append((row_date, row_date.isoformat(), float(values[0])))
     lbma.sort(key=lambda x: x[0])
+    if lbma and lbma[0][1] > BASE_DATE:
+        lbma.insert(0, (date.fromisoformat(BASE_DATE), BASE_DATE, BASE_CLOSE))
 
     gld_inception = ETF_FIRST_DATE
 
@@ -157,6 +172,11 @@ def build_rows(payload: list[dict], gld_adj: dict[str, float], end_date: date,
             break
         if previous_close is None:
             adj_level = close
+            if iso == BASE_DATE and close == BASE_CLOSE:
+                rows.append(_emit(iso, close, adj_level, "", "", BASE_FLAG, BASE_SOURCE, BASE_NOTES))
+                previous_close = close
+                previous_day = row_date
+                continue
             price_return = ""
             total_return = ""
         else:
@@ -185,7 +205,8 @@ def stitch_rows(model_rows: list[dict[str, str]], gld_close: dict[str, float],
             or model_dates[-1] != "2004-11-17"
             or not START_DATE <= date.fromisoformat(model_dates[0]) <= START_DATE + timedelta(days=MAX_START_LAG_DAYS)):
         raise RuntimeError("Pre-GLD model must cover 1970 through 2004-11-17 with sorted unique dates")
-    if any(r["Quality Flag"] != MODEL_FLAG for r in model_rows):
+    if (model_rows[0]["Quality Flag"] not in (MODEL_FLAG, BASE_FLAG)
+            or any(r["Quality Flag"] != MODEL_FLAG for r in model_rows[1:])):
         raise RuntimeError("Unexpected pre-GLD model segment")
     for row in model_rows:
         if any(not math.isfinite(float(row[k])) or float(row[k]) <= 0 for k in ("Close", "Adj Close")):
@@ -266,6 +287,8 @@ def write_build_metadata(path: Path, rows: list[dict[str, str]], csv_path: Path,
         "first_date": rows[0]["Date"] if rows else None,
         "last_date": rows[-1]["Date"] if rows else None,
         "model_rows": model_rows,
+        "base_observation": next(({"date": r["Date"], "close": r["Close"], "flag": BASE_FLAG, "source": BASE_SOURCE}
+                                  for r in rows[:1] if r["Quality Flag"] == BASE_FLAG), None),
         "observed_gld_rows": etf_rows,
         "csv_path": csv_path.relative_to(path.parent.parent.parent).as_posix(),
         "csv_sha256": checksum(csv_path),

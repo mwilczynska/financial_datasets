@@ -9,14 +9,14 @@
   "financing_benchmark": "^IRX",
   "observed_etf": "UGL",
   "build_timestamp_utc": "2026-07-23T02:34:14.923561+00:00",
-  "row_count": 14323,
-  "first_date": "1970-01-02",
+  "row_count": 14324,
+  "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "synthetic_rows": 9789,
   "observed_etf_rows": 4433,
   "us_holiday_flat_rows": 0,
   "csv_path": "data/processed/gold_2x.csv",
-  "csv_sha256": "5737b8c6bc2e8da401abb80f9682d98be982e1f41fd33f7e50e4fb75212517b5",
+  "csv_sha256": "956b77ead29236a2b6ae048497a8eb5f8002cae6b58033c4acbc8b5646ebb73a",
   "parquet_written": true,
   "quality_flags": [
     "model_2x_daily_reset_synthetic_from_goldpm_spot_price_return_minus_financing_and_fee",
@@ -59,5 +59,12 @@
     "sha256": "cdac516b47f7adb4517ad8b4c5b895055c356a1be68571c6446e1babe9e7ac92",
     "notes": "Frozen NYSE-calendar spot returns, including old GLD-stepped UK holidays; synthetic GOLD2X input only."
   },
-  "calibration_note": "Existing statistics describe the prior spot-based study; not recalibrated against GLD."
+  "calibration_note": "Existing statistics describe the prior spot-based study; not recalibrated against GLD.",
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T05:47:05.428471+00:00",
+      "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
+      "method": "2x daily-reset model on the GOLDPM 1970-01-02 return; ^IRX 7.920000076293945"
+    }
+  ]
 }

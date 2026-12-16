@@ -32,7 +32,8 @@ KEN_FRENCH_SIZE_PORTFOLIOS_URL = (
 KEN_FRENCH_ZIP_NAME = "Portfolios_Formed_on_ME_daily_CSV.zip"
 KEN_FRENCH_CSV_NAME = "Portfolios_Formed_on_ME_daily.csv"
 KEN_FRENCH_TOTAL_RETURN_COLUMN = "Hi 30"
-START_DATE = date(1970, 1, 1)
+# Base observation: the last trading day of 1969, so the 1970-01-02 return is captured.
+START_DATE = date(1969, 12, 31)
 MAX_START_LAG_DAYS = 7
 YAHOO_COLUMNS = ["Date", "Open", "High", "Low", "Close", "Adj Close", "Volume"]
 PROJECT_COLUMNS = ["Price Return", "Total Return", "Source", "Quality Flag", "Source Notes"]
@@ -124,7 +125,7 @@ def chart_rows(payload: dict) -> list[dict[str, str]]:
         if close is None:
             continue
 
-        day = datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat()
+        day = (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat()
         price_return = "" if previous_close is None else round_float(float(close) / previous_close - 1)
         previous_close = float(close)
 
@@ -163,7 +164,7 @@ def close_by_date(payload: dict) -> dict[str, float]:
         close = quote.get("close", [None])[index]
         if close is None:
             continue
-        day = datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat()
+        day = (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat()
         values[day] = float(close)
     return values
 

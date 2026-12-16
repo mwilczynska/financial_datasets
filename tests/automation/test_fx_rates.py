@@ -153,13 +153,13 @@ def test_recent_revision_inside_overlap_is_applied(tmp_path: Path) -> None:
 
 def test_historical_levels_model_1970_aud_and_check_the_splice() -> None:
     pair = fx.PAIRS["fx_aud_usd"]
-    weekdays = [date(1970, 1, 1) + timedelta(days=i) for i in range(11000)]
+    weekdays = [date(1969, 12, 29) + timedelta(days=i) for i in range(11000)]
     weekdays = [day for day in weekdays if day.weekday() < 5]
     gbp = {day.isoformat(): Decimal("0.42") for day in weekdays if day >= fx.START_DATE}
     aud = {day: value * Decimal("2.15") for day, value in gbp.items() if day >= "1971-01-04"}
     ecb = {day: 1 / value for day, value in aud.items() if day >= "1999-01-04"}
     levels, details = fx.historical_levels(pair, aud, ecb, gbp)
-    assert levels[0][0] == "1970-01-02" and levels[0][3] == fx.PEG_FLAG
+    assert levels[0][0] == "1969-12-31" and levels[0][3] == fx.PEG_FLAG
     assert details["sterling_peg"]["aud_per_gbp_ratio"] == "2.15"
     assert {level[3] for level in levels} == {fx.PEG_FLAG, pair.bis_flag, pair.ecb_flag}
     assert all(abs(level[1] - 1 / (Decimal("0.42") * Decimal("2.15"))) < Decimal("1e-20") for level in levels)
@@ -168,3 +168,16 @@ def test_historical_levels_model_1970_aud_and_check_the_splice() -> None:
         fx.historical_levels(pair, aud, wrong, gbp)
     with pytest.raises(RuntimeError, match="no peg model"):
         fx.historical_levels(pair, aud, ecb)
+
+
+def test_month_end_anchor_meets_observed_month_ends_and_keeps_daily_shape() -> None:
+    path = {"1969-12-31": Decimal("1.10"), "1970-01-02": Decimal("1.11"), "1970-01-05": Decimal("1.10"),
+            "1970-01-30": Decimal("1.12")}
+    month_end = {"1969-12": Decimal(1) / Decimal("1.118"), "1970-01": Decimal(1) / Decimal("1.118")}
+    anchored = fx.anchor_to_month_ends(path, month_end)
+    assert anchored["1969-12-31"] == Decimal(1) / (Decimal(1) / Decimal("1.118"))
+    assert anchored["1970-01-30"] == Decimal(1) / (Decimal(1) / Decimal("1.118"))
+    path_move = path["1970-01-05"] / path["1970-01-02"]
+    anchored_move = anchored["1970-01-05"] / anchored["1970-01-02"]
+    step = (anchored["1970-01-02"] / path["1970-01-02"]) / (anchored["1969-12-31"] / path["1969-12-31"])
+    assert abs(anchored_move / path_move - step) < Decimal("1e-12")

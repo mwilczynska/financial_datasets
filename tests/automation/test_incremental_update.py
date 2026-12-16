@@ -74,11 +74,11 @@ def test_cpi_release_revises_only_recent_carry(tmp_path: Path) -> None:
     manifests = tmp_path / "sources" / "manifests"
     processed.mkdir(parents=True)
     manifests.mkdir(parents=True)
-    old_monthly = [(date(2026, 5, 1), 320.0), (date(2026, 6, 1), 321.0)]
+    old_monthly = [(date(2026, 5, 31), 320.0), (date(2026, 6, 30), 321.0)]  # month-end placement
     existing = []
     previous = None
     for offset in range(75):
-        day = date(2026, 5, 1) + timedelta(days=offset)
+        day = date(2026, 5, 31) + timedelta(days=offset)
         level, flag, notes = cpi.daily_cpi_level(day, old_monthly)
         value = cpi.round_float(level)
         daily_return = "" if previous is None else cpi.round_float(level / previous - 1)
@@ -87,7 +87,7 @@ def test_cpi_release_revises_only_recent_carry(tmp_path: Path) -> None:
                          "Source": cpi.SOURCE, "Quality Flag": flag, "Source Notes": notes})
         previous = level
     update.write_rows(processed / "cpi_inflation.csv", existing)
-    (manifests / "cpi_inflation_build.json").write_text(json.dumps({"latest_monthly_observation": "2026-06-01"}), encoding="utf-8")
+    (manifests / "cpi_inflation_build.json").write_text(json.dumps({"latest_monthly_observation": "2026-06-30"}), encoding="utf-8")
     payload = {"status": "REQUEST_SUCCEEDED", "Results": {"series": [{"seriesID": cpi.BLS_SERIES, "data": [
         {"year": "2026", "period": "M07", "value": "322.2"},
         {"year": "2026", "period": "M06", "value": "321.0"},
@@ -101,13 +101,14 @@ def test_cpi_release_revises_only_recent_carry(tmp_path: Path) -> None:
     class Session:
         def post(self, *args, **kwargs) -> Response: return Response()
 
-    rows, _, monthly_date, anchor = update.build_cpi_recent(tmp_path, existing, date(2026, 7, 16), Session())
-    assert monthly_date == "2026-07-01"
-    assert anchor == "2026-06-01"
+    rows, _, monthly_date, anchor = update.build_cpi_recent(tmp_path, existing, date(2026, 8, 16), Session())
+    assert monthly_date == "2026-07-31"
+    assert anchor == "2026-06-30"
     assert rows[0] == existing[0]
-    assert rows[-1]["Date"] == "2026-07-16"
-    assert next(row for row in rows if row["Date"] == "2026-07-01")["Close"] == "322.2"
-    assert next(row for row in rows if row["Date"] == "2026-06-15")["Quality Flag"] == cpi.INTERPOLATED_FLAG
+    assert rows[-1]["Date"] == "2026-08-16"
+    assert next(row for row in rows if row["Date"] == "2026-07-31")["Close"] == "322.2"
+    assert next(row for row in rows if row["Date"] == "2026-07-15")["Quality Flag"] == cpi.INTERPOLATED_FLAG
+    assert next(row for row in rows if row["Date"] == "2026-08-01")["Quality Flag"] == cpi.CARRY_FLAG
 
 
 def test_cpi_session_outlasts_short_bls_outage() -> None:

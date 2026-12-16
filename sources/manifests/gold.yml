@@ -2,7 +2,7 @@ asset_id: gold
 asset_name: Gold (GLD price and total return, modeled history to 1970)
 backtest_alias: GOLDPM
 tracks_etf: GLD
-minimum_start_date: 1970-01-01
+minimum_start_date: 1969-12-31
 target_frequency: daily
 output_contract: yahoo_compatible_ohlcv_plus_returns
 status: production_built
@@ -24,6 +24,19 @@ sources:
     path: data/processed/gold.csv
     original_url: https://prices.lbma.org.uk/json/gold_pm.json
     coverage: 1970-01-02 through 2004-11-17
+  - name: goldpriceoz.com London gold fixing transcription (1969)
+    role: base_close_1969_12_31
+    status: secondary_transcription
+    url: https://www.goldpriceoz.com/historical-london-gold-fixing/1969.html
+    notes: >
+      Base close 35.20 USD/oz, the last 1969 London PM fixing listed (30-Dec-69). Its 1970 PM
+      prices equal GOLDPM's LBMA closes on 221 of 253 days; most others differ by one cent.
+      Site terms not reviewed; one factual value is used.
+  - name: Deutsche Bundesbank Frankfurt gold fixing (BBEX3.D.XAU.DEM.EA.AC.C01)
+    role: base_close_cross_check
+    status: validation
+    url: https://api.statistiken.bundesbank.de/rest/data/BBEX3/D.XAU.DEM.EA.AC.C01
+    notes: DM per kg; converted at BIS DEM/USD it implies 35.18 for 1969-12-31.
   - name: Yahoo Finance chart API GLD
     role: observed_price_and_adjusted_return_source
     status: active_from_2004_11_18
@@ -34,7 +47,7 @@ sources:
     status: reference
     url: https://www.ssga.com/us/en/individual/etfs/spdr-gold-shares-gld
 validation:
-  coverage_anchor_date: 1970-01-01
+  coverage_anchor_date: 1969-12-31
   required_checks:
     - yahoo_schema
     - minimum_coverage

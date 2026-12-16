@@ -9,13 +9,13 @@
   "observed_etf": "SSO",
   "reference_fund": "ProShares Ultra S&P500",
   "build_timestamp_utc": "2026-10-31T17:56:40.811000+00:00",
-  "row_count": 14360,
-  "first_date": "1970-01-02",
+  "row_count": 14361,
+  "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "synthetic_rows": 9208,
   "observed_etf_rows": 5119,
   "csv_path": "data/processed/us_large_cap_2x_sp500.csv",
-  "csv_sha256": "f3982fbd67f4d6f28dc28a2a50f2b476f2115ec7049c9766a82c19e19dcbc76d",
+  "csv_sha256": "4eb3f781577a2a85358e7c1a08bc98ee32faec5341c9e5ac5cde473c4dce1404",
   "parquet_written": true,
   "quality_flags": [
     "model_2x_daily_reset_synthetic_from_uslcap_total_return_minus_financing_and_sso_fee",
@@ -45,5 +45,13 @@
         "last_date": "2026-12-14"
       }
     }
-  }
+  },
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T03:17:12.749997+00:00",
+      "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
+      "returns_changed": 1,
+      "method": "2x daily-reset model on the base 1970-01-02 return; ^IRX 7.920000076293945"
+    }
+  ]
 }

@@ -18,13 +18,13 @@ Method:
   * Financing uses the Yahoo ^IRX 13-week T-bill discount yield plus a borrowing spread,
     accrued actual/360 over the calendar days between trading rows.
   * The expense ratio is accrued actual/365.
-  * The synthetic segment runs from 1970-01-02 through and including UGL's first trading day;
+  * The synthetic segment runs from the 1969-12-31 base through and including UGL's first trading day;
     from the next trading day onward the dataset uses observed UGL adjusted-close daily total
     returns (Yahoo). Levels compound continuously across the boundary.
 
 ``Close`` and ``Adj Close`` are equal: a synthetic daily-reset leveraged fund has no separate
 price index, so the single series is the (total-return) NAV level normalized to 100 on
-1970-01-02. ``Price Return`` equals ``Total Return``.
+1969-12-31, GOLDPM's base observation. ``Price Return`` equals ``Total Return``.
 
 Note on the benchmark: UGL targets 2x the daily performance of the Bloomberg Gold Subindex
 (a futures-based gold benchmark). This model uses LBMA PM spot gold as the underlying; the
@@ -59,7 +59,7 @@ ETF_SYMBOL = "UGL"
 ETF_FETCH_START = date(2008, 1, 1)
 IRX_SYMBOL = "^IRX"
 
-START_DATE = date(1970, 1, 1)
+START_DATE = date(1969, 12, 31)
 MAX_START_LAG_DAYS = 7
 
 # Model parameters (see methodology_gold2x.md). The borrowing spread is calibrated against the
@@ -148,7 +148,7 @@ def close_series(payload: dict, field: str = "close") -> dict[str, float]:
             value = quote.get(field, [None])[index]
         if value is None:
             continue
-        day = datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat()
+        day = (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat()
         values[day] = float(value)
     return values
 

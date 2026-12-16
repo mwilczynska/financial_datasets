@@ -6,8 +6,12 @@ Long-horizon daily asset-class datasets for Python portfolio backtesting.
 
 This repository publishes generated CSV and Parquet outputs for a set of
 long-history asset-class proxies. The public data lives under data/processed/
-Most datasets begin on 1970-01-02, the first trading observation after the
-1970-01-01 target. CPI begins on 1970-01-01 because it is calendar-daily.
+Every dataset begins with a base observation on 1969-12-31, the last trading
+day of 1969, so its first return is 1970-01-02. CMDTY's base is the GSCI's
+December 1969 index base, and GOLDPM's is the last 1969 London PM fixing from a
+secondary transcription, cross-checked against the Frankfurt fixing. CPI is calendar-daily and begins on 1969-12-31 with
+December 1969's index; each month's not seasonally adjusted CPI-U sits on the
+last day of that month.
 The table below reports the first observation in each published processed CSV.
 
 Maintainer: mwilczynska
@@ -16,7 +20,7 @@ Public repository: https://github.com/mwilczynska/financial_datasets
 ![Long-horizon growth of selected asset-class total-return proxies](docs/assets/asset-class-growth.png)
 
 The 1920 × 1080 chart compares six unlevered total-return proxies over their
-common published history, 1970-01-02–2026-09-28. Levels are rebased to 100 and
+common published history, 1969-12-31–2026-12-14. Levels are rebased to 100 and
 shown on a logarithmic scale; modeled and source-spliced periods remain subject
 to each dataset's methodology. The commodity curve includes the daily GSCI
 replacement described below.
@@ -65,29 +69,29 @@ dataset in different formats.
 
 | Alias | Dataset | Start date | End date | CSV | Parquet | Methodology |
 |---|---|---|---|---|---|---|
-| USLCAP | U.S. large-cap equity / S&P 500-like series | 1970-01-02 | 2026-12-14 | [CSV](data/processed/us_large_cap_sp500.csv) | [Parquet](data/processed/us_large_cap_sp500.parquet) | [USLCAP](docs/methodology_uslcap.md) |
-| USLCAP3X | 3x daily-reset U.S. large-cap series | 1970-01-02 | 2026-12-14 | [CSV](data/processed/us_large_cap_3x_sp500.csv) | [Parquet](data/processed/us_large_cap_3x_sp500.parquet) | [USLCAP3X](docs/methodology_uslcap3x.md) |
-| STT | Short-term U.S. Treasury, SHY-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/short_term_us_treasury.csv) | [Parquet](data/processed/short_term_us_treasury.parquet) | [STT](docs/methodology_stt.md) |
-| ITT | Intermediate-term U.S. Treasury, IEF-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/intermediate_term_us_treasury.csv) | [Parquet](data/processed/intermediate_term_us_treasury.parquet) | [ITT](docs/methodology_itt.md) |
-| ITT3X | 3x daily-reset intermediate-term Treasury, TYD-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/intermediate_term_us_treasury_3x.csv) | [Parquet](data/processed/intermediate_term_us_treasury_3x.parquet) | [ITT3X](docs/methodology_itt3x.md) |
-| LTT | Long-term U.S. Treasury, TLT-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/long_term_us_treasury.csv) | [Parquet](data/processed/long_term_us_treasury.parquet) | [LTT](docs/methodology_ltt.md) |
-| LTT3X | 3x daily-reset long-term Treasury, TMF-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/long_term_us_treasury_3x.csv) | [Parquet](data/processed/long_term_us_treasury_3x.parquet) | [LTT3X](docs/methodology_ltt3x.md) |
-| GOLDPM | Gold — GLD price and total return with modeled history | 1970-01-02 | 2026-12-14 | [CSV](data/processed/gold.csv) | [Parquet](data/processed/gold.parquet) | [GOLDPM](docs/methodology_goldpm.md) |
-| GOLD2X | 2x daily-reset gold, UGL-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/gold_2x.csv) | [Parquet](data/processed/gold_2x.parquet) | [GOLD2X](docs/methodology_gold2x.md) |
-| CMDTY | Broad commodities, DBC-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/broad_commodities.csv) | [Parquet](data/processed/broad_commodities.parquet) | [CMDTY](docs/methodology_cmdty.md) |
-| CPI | U.S. CPI-U daily model-derived deflator | 1970-01-01 | 2026-12-14 | [CSV](data/processed/cpi_inflation.csv) | [Parquet](data/processed/cpi_inflation.parquet) | [CPI](docs/methodology_cpi.md) |
-| GLSTOCK | Global all-world stocks proxy | 1970-01-02 | 2026-12-14 | [CSV](data/processed/global_stocks.csv) | [Parquet](data/processed/global_stocks.parquet) | [GLSTOCK](docs/methodology_glstock.md) |
-| GLBOND | Unhedged global bonds proxy | 1970-01-02 | 2026-12-14 | [CSV](data/processed/global_bonds.csv) | [Parquet](data/processed/global_bonds.parquet) | [GLBOND](docs/methodology_glbond.md) |
-| GLSTBOND | Unhedged global short-term government bonds proxy | 1970-01-02 | 2026-12-14 | [CSV](data/processed/global_short_term_bonds.csv) | [Parquet](data/processed/global_short_term_bonds.parquet) | [GLSTBOND](docs/methodology_glstbond.md) |
-| USLCAP2X | 2x daily-reset U.S. large-cap series, SSO-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/us_large_cap_2x_sp500.csv) | [Parquet](data/processed/us_large_cap_2x_sp500.parquet) | [USLCAP2X](docs/methodology_uslcap2x.md) |
-| GLSTOCK2X | 2x daily-reset global all-world stocks, WLDU-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/global_stocks_2x.csv) | [Parquet](data/processed/global_stocks_2x.parquet) | [GLSTOCK2X](docs/methodology_glstock2x.md) |
-| GLBOND2X | 2x daily-reset unhedged global bonds, modeled with UST-style fees (no 2x fund exists) | 1970-01-02 | 2026-12-14 | [CSV](data/processed/global_bonds_2x.csv) | [Parquet](data/processed/global_bonds_2x.parquet) | [GLBOND2X](docs/methodology_glbond2x.md) |
-| STT2X | 2x daily-reset short-term Treasury, modeled with UST-style fees (no 2x fund exists) | 1970-01-02 | 2026-12-14 | [CSV](data/processed/short_term_us_treasury_2x.csv) | [Parquet](data/processed/short_term_us_treasury_2x.parquet) | [STT2X](docs/methodology_stt2x.md) |
-| ITT2X | 2x daily-reset intermediate-term Treasury, UST-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/intermediate_term_us_treasury_2x.csv) | [Parquet](data/processed/intermediate_term_us_treasury_2x.parquet) | [ITT2X](docs/methodology_itt2x.md) |
-| LTT2X | 2x daily-reset long-term Treasury, UBT-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/long_term_us_treasury_2x.csv) | [Parquet](data/processed/long_term_us_treasury_2x.parquet) | [LTT2X](docs/methodology_ltt2x.md) |
-| AUDUSD | Australian dollar spot rate, USD per AUD | 1970-01-02 | 2026-12-14 | [CSV](data/processed/fx_aud_usd.csv) | [Parquet](data/processed/fx_aud_usd.parquet) | [AUDUSD](docs/methodology_fx.md) |
-| EURUSD | Euro spot rate, USD per EUR | 1970-01-02 | 2026-12-14 | [CSV](data/processed/fx_eur_usd.csv) | [Parquet](data/processed/fx_eur_usd.parquet) | [EURUSD](docs/methodology_fx.md) |
-| GBPUSD | Pound sterling spot rate, USD per GBP | 1970-01-02 | 2026-12-14 | [CSV](data/processed/fx_gbp_usd.csv) | [Parquet](data/processed/fx_gbp_usd.parquet) | [GBPUSD](docs/methodology_fx.md) |
+| USLCAP | U.S. large-cap equity / S&P 500-like series | 1969-12-31 | 2026-12-14 | [CSV](data/processed/us_large_cap_sp500.csv) | [Parquet](data/processed/us_large_cap_sp500.parquet) | [USLCAP](docs/methodology_uslcap.md) |
+| USLCAP3X | 3x daily-reset U.S. large-cap series | 1969-12-31 | 2026-12-14 | [CSV](data/processed/us_large_cap_3x_sp500.csv) | [Parquet](data/processed/us_large_cap_3x_sp500.parquet) | [USLCAP3X](docs/methodology_uslcap3x.md) |
+| STT | Short-term U.S. Treasury, SHY-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/short_term_us_treasury.csv) | [Parquet](data/processed/short_term_us_treasury.parquet) | [STT](docs/methodology_stt.md) |
+| ITT | Intermediate-term U.S. Treasury, IEF-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/intermediate_term_us_treasury.csv) | [Parquet](data/processed/intermediate_term_us_treasury.parquet) | [ITT](docs/methodology_itt.md) |
+| ITT3X | 3x daily-reset intermediate-term Treasury, TYD-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/intermediate_term_us_treasury_3x.csv) | [Parquet](data/processed/intermediate_term_us_treasury_3x.parquet) | [ITT3X](docs/methodology_itt3x.md) |
+| LTT | Long-term U.S. Treasury, TLT-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/long_term_us_treasury.csv) | [Parquet](data/processed/long_term_us_treasury.parquet) | [LTT](docs/methodology_ltt.md) |
+| LTT3X | 3x daily-reset long-term Treasury, TMF-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/long_term_us_treasury_3x.csv) | [Parquet](data/processed/long_term_us_treasury_3x.parquet) | [LTT3X](docs/methodology_ltt3x.md) |
+| GOLDPM | Gold — GLD price and total return with modeled history | 1969-12-31 | 2026-12-14 | [CSV](data/processed/gold.csv) | [Parquet](data/processed/gold.parquet) | [GOLDPM](docs/methodology_goldpm.md) |
+| GOLD2X | 2x daily-reset gold, UGL-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/gold_2x.csv) | [Parquet](data/processed/gold_2x.parquet) | [GOLD2X](docs/methodology_gold2x.md) |
+| CMDTY | Broad commodities, DBC-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/broad_commodities.csv) | [Parquet](data/processed/broad_commodities.parquet) | [CMDTY](docs/methodology_cmdty.md) |
+| CPI | U.S. CPI-U daily model-derived deflator | 1969-12-31 | 2026-12-14 | [CSV](data/processed/cpi_inflation.csv) | [Parquet](data/processed/cpi_inflation.parquet) | [CPI](docs/methodology_cpi.md) |
+| GLSTOCK | Global all-world stocks proxy | 1969-12-31 | 2026-12-14 | [CSV](data/processed/global_stocks.csv) | [Parquet](data/processed/global_stocks.parquet) | [GLSTOCK](docs/methodology_glstock.md) |
+| GLBOND | Unhedged global bonds proxy | 1969-12-31 | 2026-12-14 | [CSV](data/processed/global_bonds.csv) | [Parquet](data/processed/global_bonds.parquet) | [GLBOND](docs/methodology_glbond.md) |
+| GLSTBOND | Unhedged global short-term government bonds proxy | 1969-12-31 | 2026-12-14 | [CSV](data/processed/global_short_term_bonds.csv) | [Parquet](data/processed/global_short_term_bonds.parquet) | [GLSTBOND](docs/methodology_glstbond.md) |
+| USLCAP2X | 2x daily-reset U.S. large-cap series, SSO-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/us_large_cap_2x_sp500.csv) | [Parquet](data/processed/us_large_cap_2x_sp500.parquet) | [USLCAP2X](docs/methodology_uslcap2x.md) |
+| GLSTOCK2X | 2x daily-reset global all-world stocks, WLDU-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/global_stocks_2x.csv) | [Parquet](data/processed/global_stocks_2x.parquet) | [GLSTOCK2X](docs/methodology_glstock2x.md) |
+| GLBOND2X | 2x daily-reset unhedged global bonds, modeled with UST-style fees (no 2x fund exists) | 1969-12-31 | 2026-12-14 | [CSV](data/processed/global_bonds_2x.csv) | [Parquet](data/processed/global_bonds_2x.parquet) | [GLBOND2X](docs/methodology_glbond2x.md) |
+| STT2X | 2x daily-reset short-term Treasury, modeled with UST-style fees (no 2x fund exists) | 1969-12-31 | 2026-12-14 | [CSV](data/processed/short_term_us_treasury_2x.csv) | [Parquet](data/processed/short_term_us_treasury_2x.parquet) | [STT2X](docs/methodology_stt2x.md) |
+| ITT2X | 2x daily-reset intermediate-term Treasury, UST-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/intermediate_term_us_treasury_2x.csv) | [Parquet](data/processed/intermediate_term_us_treasury_2x.parquet) | [ITT2X](docs/methodology_itt2x.md) |
+| LTT2X | 2x daily-reset long-term Treasury, UBT-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/long_term_us_treasury_2x.csv) | [Parquet](data/processed/long_term_us_treasury_2x.parquet) | [LTT2X](docs/methodology_ltt2x.md) |
+| AUDUSD | Australian dollar spot rate, USD per AUD | 1969-12-31 | 2026-12-14 | [CSV](data/processed/fx_aud_usd.csv) | [Parquet](data/processed/fx_aud_usd.parquet) | [AUDUSD](docs/methodology_fx.md) |
+| EURUSD | Euro spot rate, USD per EUR | 1969-12-31 | 2026-12-14 | [CSV](data/processed/fx_eur_usd.csv) | [Parquet](data/processed/fx_eur_usd.parquet) | [EURUSD](docs/methodology_fx.md) |
+| GBPUSD | Pound sterling spot rate, USD per GBP | 1969-12-31 | 2026-12-14 | [CSV](data/processed/fx_gbp_usd.csv) | [Parquet](data/processed/fx_gbp_usd.parquet) | [GBPUSD](docs/methodology_fx.md) |
 
 The daily workflow regenerates these start and end dates from the processed
 CSVs after validation and commits the README alongside changed datasets.
@@ -117,8 +121,9 @@ Exchange rates (`AUDUSD`, `EURUSD`, `GBPUSD`) are daily spot rates in USD per
 one unit of foreign currency: BIS daily rates through 1998, then ECB reference
 rates. They carry no interest income and follow the source calendars, not the
 U.S. trading calendar. `EURUSD` before 1999 is the Deutsche Mark at the fixed
-euro conversion rate, and `AUDUSD` for 1970 is modeled from sterling because
-the Australian dollar was pegged to it. ECB rates are set around 14:15 CET,
+euro conversion rate. `AUDUSD` in 1970 uses observed BIS month-end rates, with
+the days in between modeled from sterling because the Australian dollar was
+pegged to it. ECB rates are set around 14:10 CET,
 hours before the U.S. close. See the [FX methodology](docs/methodology_fx.md).
 
 Leveraged 2x datasets follow current 2x funds: `USLCAP2X` (ProShares SSO),
@@ -194,7 +199,7 @@ responses under `sources/raw/incremental/` for the publication gate. Use
 required raw sources.
 
 During a transient BLS API outage, CPI can use FRED's delivery of the same
-seasonally adjusted BLS series, first through its standard CSV export and then
+not seasonally adjusted BLS series, first through its standard CSV export and then
 its public data table after a transient CSV failure. The fallback must match the
 committed monthly overlap and pass the same daily expansion and publication
 checks. Its provider, retrieval time, and raw-response hash are recorded in build

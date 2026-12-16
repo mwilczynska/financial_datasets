@@ -373,6 +373,8 @@ def modeled_fund_calendar(fund: str, rows: list[dict[str, str]], params: dict,
     seasonality = model["seasonality"]
     result = {}
     for month, dates in months.items():
+        if dates == [rows[0]["Date"]]:
+            continue  # a base observation alone (e.g. 1969-12-31) carries no return or income
         year, month_number = map(int, month.split("-"))
         annual, status = model_annual_contribution(fund, year, params, features, index_annual)
         weight = D(seasonality["month_weights"].get(str(month_number), "0"))

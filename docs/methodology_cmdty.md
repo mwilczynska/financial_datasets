@@ -13,11 +13,21 @@ data license.
 
 CMDTY approximates diversified commodity futures exposure with roll yield and
 collateral income. It joins three different exposures, rather than reproducing
-DBC before the ETF existed. Both growth columns start at 100 on 1970-01-02.
+DBC before the ETF existed. Both growth columns start at 100 on the 1969-12-31
+base row and are still 100 on 1970-01-02.
+
+**1969-12-31 base.** Goldman Sachs' monthly GSCI workbook (the Duke course copy,
+`GSCI_0406.xls`) sets spot, ER and TR to 100 at 1969-12-31, the same level as the
+first daily value on 1970-01-02; the daily history has no separate December
+observation. The base row is therefore 100 for both columns and the 1970-01-02
+return is zero, so a monthly sample of CMDTY reproduces the workbook's January 1970
+returns (ER +1.15%, TR +1.78%). It keeps the GSCI quality flag with its own Source
+and Source Notes. No published level changed (`scripts/add_1969_base_rows_gold_cmdty.py`,
+December 2026).
 
 | Phase | Dates | Close / Price Return | Adj Close / Total Return | Quality flag |
 |---|---|---|---|---|
-| GSCI | 1970-01-02–1991-01-02 | GSCI excess return: spot + roll | GSCI total return: ER + collateral | `backcalculated_gsci_daily_excess_and_total_return` |
+| GSCI | 1969-12-31 base, 1970-01-02–1991-01-02 | GSCI excess return: spot + roll | GSCI total return: ER + collateral | `backcalculated_gsci_daily_excess_and_total_return` |
 | BCOM | 1991-01-03–2006-02-06 | Yahoo `^BCOM` excess return | BCOM ER plus the existing `^IRX` collateral model | `model_bcom_excess_return_plus_tbill_collateral` |
 | DBC | 2006-02-07 onward | DBC ETF close growth | DBC ETF adjusted-close growth | `observed_yahoo_dbc_dblci_total_return_etf` |
 
@@ -107,11 +117,14 @@ baseline Git blob, source and output hashes, independent scale factors, preserve
 return counts, maximum ratio differences and both splice checks.
 Later source feeds were not re-fetched or freshly verified during migration.
 
-BCOM retains its existing collateral factor,
-`1 + IRX_percent / 100 / 365` **per observation**, using forward-filled rates.
-It does not accrue extra days across weekends in this model. This change leaves
-that historical approximation intact. DBC's adjusted close supplies ETF total
-return without an additional project collateral calculation.
+BCOM's collateral factor is `1 + IRX_percent / 100 × calendar days / 365`, using
+forward-filled rates, so weekends and holidays accrue interest. Before December
+2026 it was `1 + IRX_percent / 100 / 365` per observation, which left about 30% of
+calendar time unpaid; `scripts/fix_cmdty_collateral_days.py` recovered each
+row's rate from its published total and excess returns and re-accrued it, raising
+the 1991-2006 total return from 6.35% to 7.64% a year (excess return 3.60%,
+unchanged). DBC's adjusted close supplies ETF total return without an additional
+project collateral calculation.
 
 ## Build and update
 

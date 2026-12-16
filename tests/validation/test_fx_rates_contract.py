@@ -80,7 +80,7 @@ def test_fx_segments_follow_the_documented_source_chain(stem):
         else:
             assert row["Quality Flag"] == pair.bis_flag
     modeled = [row for row in rows if row["Quality Flag"].startswith("model_")]
-    assert len(modeled) == (251 if stem == "fx_aud_usd" else 0)
+    assert len(modeled) == (252 if stem == "fx_aud_usd" else 0)
 
 
 def test_fx_quote_direction_matches_dated_events(stem):
@@ -92,17 +92,27 @@ def test_fx_quote_direction_matches_dated_events(stem):
 def test_fx_splices_are_continuous(stem):
     returns = {row["Date"]: float(row["Total Return"]) for row in read_rows(stem) if row["Total Return"]}
     assert abs(returns["1999-01-04"]) < 0.015
-    assert abs(returns["1971-01-04"]) < 0.002
+    # AUD's 1970-12-31 level is the observed BIS month-end rate; the move to the first daily BIS
+    # quote (-0.21%) is observed on both sides.
+    assert abs(returns["1971-01-04"]) < (0.003 if stem == "fx_aud_usd" else 0.002)
 
 
-def test_fx_modeled_1970_aud_tracks_sterling(stem):
+def test_fx_modeled_1970_aud_tracks_sterling_between_observed_month_ends(stem):
     if stem != "fx_aud_usd":
         return
-    aud = {row["Date"]: row["Total Return"] for row in read_rows("fx_aud_usd") if row["Date"] < "1971-01-01"}
+    rows = [row for row in read_rows("fx_aud_usd") if row["Date"] < "1971-01-01"]
+    aud = {row["Date"]: row["Total Return"] for row in rows}
     gbp = {row["Date"]: row["Total Return"] for row in read_rows("fx_gbp_usd") if row["Date"] < "1971-01-01"}
     assert aud.keys() == gbp.keys()
-    assert all(abs(float(aud[day] or 0) - float(gbp[day] or 0)) < 1e-9 for day in aud)
-    levels = [float(row["Close"]) for row in read_rows("fx_aud_usd") if row["Date"] < "1971-01-01"]
+    # Daily moves follow sterling up to a small constant monthly adjustment toward the BIS month end.
+    assert all(abs(float(aud[day] or 0) - float(gbp[day] or 0)) < 0.0005 for day in aud)
+    month_ends = {}
+    for row in rows:
+        month_ends[row["Date"][:7]] = float(row["Close"])
+    # BIS end-of-period AUD rates for 1969-12 to 1970-12 (USD per AUD, three decimals).
+    observed = [1.118, 1.118, 1.121, 1.121, 1.121, 1.119, 1.116, 1.113, 1.110, 1.112, 1.113, 1.113, 1.115]
+    assert [round(value, 3) for _, value in sorted(month_ends.items())] == observed
+    levels = [float(row["Close"]) for row in rows]
     assert 1.10 < min(levels) and max(levels) < 1.13  # official parity was USD 1.12
 
 

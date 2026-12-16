@@ -42,7 +42,9 @@ ASSET_ID = "global_short_term_bonds"
 ASSET_NAME = "Unhedged Global Short-Term (1-3yr) Government Bonds Total-Return Proxy"
 ALIAS = "GLSTBOND"
 
-START_DATE = date(1970, 1, 1)
+# Base observation: the last trading day of 1969, so the 1970-01-02 return is captured.
+START_DATE = date(1969, 12, 31)
+FIRST_WEIGHT_YEAR = 1970
 # Observed era begins on the first common ISHG/BWZ trading day (BWZ inception 2009-01-30).
 ETF_BLEND_START = date(2009, 1, 30)
 JST_URL = "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx?t=1720600177"
@@ -87,6 +89,14 @@ BOND_MATURITY_YEARS = 2.0  # Constant-maturity 2-year par bond (mid-point of the
 # rates: 3-month interbank (~0.25y) and the 10-year long-term government bond (~10y).
 SHORT_RATE_MATURITY_YEARS = 0.25
 LONG_RATE_MATURITY_YEARS = 10.0
+# Weight of the 10-year rate in the 2-year estimate. A straight line in maturity gives
+# (2 - 0.25) / (10 - 0.25) = 0.179, but yield curves are concave. Fitted without intercept on
+# monthly observed 2-year yields (U.S. Fed curve, U.K. BoE, Japan MoF) against the same OECD
+# 3-month and 10-year inputs, 1970 to 2008: U.S. 0.50, U.K. 0.64, Japan 0.07 (2002-2008 only),
+# pooled 0.518, cutting the pooled RMSE from 82 to 57 bp
+# (scripts/calibrate_glstbond_two_year_weight.py). The fit uses the build's own inter-bank
+# 3-month rates, so the weight also absorbs their premium over government bills.
+TWO_YEAR_WEIGHT = 0.52
 
 # Genuine daily bond-return sources for the three largest weights (others stay monthly):
 #   USA -> in-repo daily 2yr Treasury total return (Fed yield-curve model -> SHY).
@@ -254,7 +264,7 @@ def fetch_oecd_series(raw_dir: Path, mei_code: str, label: str, refresh_static_s
 
 
 def _interpolate_two_year(short_rate: float | None, long_rate: float | None) -> float | None:
-    """Linear-in-maturity 2yr yield from a 3-month and a 10-year rate.
+    """2yr yield from a 3-month and a 10-year rate: short + TWO_YEAR_WEIGHT * (long - short).
 
     Falls back to whichever single rate is available (the 2yr point is closer to the short
     rate, so a short-only fallback is conservative; a long-only fallback slightly overstates
@@ -266,10 +276,7 @@ def _interpolate_two_year(short_rate: float | None, long_rate: float | None) -> 
         return long_rate
     if long_rate is None:
         return short_rate
-    weight = (BOND_MATURITY_YEARS - SHORT_RATE_MATURITY_YEARS) / (
-        LONG_RATE_MATURITY_YEARS - SHORT_RATE_MATURITY_YEARS
-    )
-    return short_rate + weight * (long_rate - short_rate)
+    return short_rate + TWO_YEAR_WEIGHT * (long_rate - short_rate)
 
 
 def build_two_year_yields(
@@ -494,7 +501,7 @@ def close_series(payload: dict, field: str = "adjclose") -> dict[str, float]:
             value = quote.get(field, [None])[index]
         if value is None:
             continue
-        values[datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat()] = float(value)
+        values[(datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat()] = float(value)
     return values
 
 
@@ -587,7 +594,7 @@ def jst_basket(records: list[dict[str, str]]) -> tuple[dict[int, Decimal], dict[
 
     annual: dict[int, Decimal] = {}
     weights: dict[int, dict[str, Decimal]] = {}
-    for year in range(START_DATE.year, ETF_BLEND_START.year + 1):
+    for year in range(FIRST_WEIGHT_YEAR, ETF_BLEND_START.year + 1):
         contributions: list[tuple[str, Decimal, Decimal]] = []  # iso, prev_real_gdp, usd_return
         for (iso, record_year), current in by_country_year.items():
             if record_year != year:
@@ -1029,6 +1036,39 @@ def write_build_metadata(path: Path, rows: list[dict[str, str]], csv_path: Path,
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+
+
+def rebuild_early_path(
+    root: Path,
+    blend_start: str,
+    *,
+    stt_returns: dict[str, Decimal] | None = None,
+    grid_start: str | None = None,
+) -> dict[str, Decimal]:
+    """Recompute the direct daily model returns from cached static inputs.
+
+    Used by re-chain and migration scripts to measure how an input or method change moves
+    the published path; the Yahoo SHY/ISHG/BWZ blend is not touched. `stt_returns` defaults
+    to the processed STT dataset; `grid_start` overrides the first grid day (START_DATE).
+    """
+    raw_dir = root / "sources" / "raw"
+    jst_records = parse_jst_rows(cached_binary(raw_dir, f"{ASSET_ID}_jst_macrohistory_r6.xlsx", JST_URL, False, "JST Macrohistory workbook"))
+    oecd_short = fetch_oecd_series(raw_dir, "IR3TIB01", "short_3m", False)
+    oecd_long = fetch_oecd_series(raw_dir, "IRLTLT01", "long_10y", False)
+    yields = build_two_year_yields(oecd_short, oecd_long, jst_records)
+    _, weights_by_year = jst_basket(jst_records)
+    base_dates = load_base_dates(root / "data" / "processed" / "us_large_cap_sp500.csv", date.today())
+    grid = [day for day in base_dates if (grid_start or START_DATE.isoformat()) <= day < blend_start]
+    grid_set = set(grid)
+    if stt_returns is None:
+        stt_returns = load_stt_daily_total_returns(root / "data" / "processed" / STT_CSV_NAME)
+    sources = {
+        "USA": stt_returns,
+        "JPN": daily_bond_returns_from_yields(fetch_mof_jgb_2y(raw_dir, False), base_dates),
+        "GBR": daily_bond_returns_from_yields(fetch_boe_gilt_2y(raw_dir, False), base_dates),
+    }
+    override = {iso: {day: value for day, value in series.items() if day in grid_set} for iso, series in sources.items()}
+    return build_early_daily_returns(grid, weights_by_year, fetch_bis_fx(raw_dir, False), yields, override)
 
 
 def main() -> None:

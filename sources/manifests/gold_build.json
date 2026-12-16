@@ -17,7 +17,7 @@
     "historical_model": {
       "path": "data/processed/gold.csv",
       "mode": "preserved_published_model",
-      "model_rows_sha256": "f6e7d8741e38a20c6dbdef0520a54f8df2b07da5043e5e467d87a6a83264bc99"
+      "model_rows_sha256": "4139c23e526ab6c3db93c8e9e81ebaec813d97a9c2d64b35e60ed2eaf9ad0860"
     },
     "GLD": {
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD",
@@ -30,17 +30,18 @@
   },
   "etf_source": "https://query1.finance.yahoo.com/v8/finance/chart/GLD",
   "build_timestamp_utc": "2026-09-30T19:56:28.120632+00:00",
-  "row_count": 14323,
-  "first_date": "1970-01-02",
+  "row_count": 14324,
+  "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "model_rows": 8771,
-  "observed_gld_rows": 5499,
+  "observed_gld_rows": 5552,
   "csv_path": "data/processed/gold.csv",
-  "csv_sha256": "b8daec67b6c2b9113408371d2289dd106bb24c7c631107af4bfd59fa07da4612",
+  "csv_sha256": "48955be4f67aafa7fc257bc907cd266eaddd991cad49376d5b4464a82572995c",
   "parquet_written": true,
   "quality_flags": [
     "model_gld_tracking_lbma_pm_spot_minus_gld_expense",
-    "observed_gld_etf_price_and_adjusted_total_return"
+    "observed_gld_etf_price_and_adjusted_total_return",
+    "secondary_lbma_pm_transcription_base_close"
   ],
   "notes": "Close = continuously scaled GLD market close; Adj Close = continuously scaled GLD adjusted close. GLD fees are already included. These are index levels, not USD/oz spot quotes. NYSE (GLD) calendar from 2004-11-18; first GLD observation anchors both indices to the prior modeled levels with zero splice return.",
   "last_incremental_update_utc": "2026-12-15T11:29:24.797923+00:00",
@@ -56,5 +57,32 @@
         "last_date": "2026-12-14"
       }
     }
+  },
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T05:47:05.067344+00:00",
+      "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
+      "base_close": 35.2,
+      "base_source": "LBMA Gold Price PM, last 1969 fixing (secondary transcription: goldpriceoz.com)",
+      "frankfurt_cross_check": {
+        "frankfurt_dm_per_kg": [
+          4207.0,
+          4192.0
+        ],
+        "bis_dem_usd_chained": [
+          1.886616,
+          1.885184
+        ],
+        "frankfurt_usd_return": -0.002809,
+        "implied_london_base_close": 35.1788
+      },
+      "adj_close_scale": "0.9999780821917809"
+    }
+  ],
+  "base_observation": {
+    "date": "1969-12-31",
+    "close": "35.2",
+    "flag": "secondary_lbma_pm_transcription_base_close",
+    "source": "LBMA Gold Price PM, last 1969 fixing (secondary transcription: goldpriceoz.com)"
   }
 }
