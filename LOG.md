@@ -1,5 +1,18 @@
 # Project Log
 
+## 2026-12-16 — CPI deflator: unrevised series, month-end placement
+
+- The daily CPI used seasonally adjusted CPI-U (`CUSR0000SA0`) placed on the
+  first day of each month, so a month-end value was the next month's CPI (a
+  one-month look-ahead when deflating month-end prices), and the February
+  revision of five years of seasonal factors would have failed the updater's
+  recent-revision rule. It now uses not seasonally adjusted CPI-U
+  (`CUUR0000SA0`, FRED fallback `CPIAUCNS`), which is not revised, places each
+  month on its last day, and begins with December 1969 on 1969-12-31.
+- Rebuilt from BLS: 20,803 calendar days to 2026-12-14; November 2026 (336.04)
+  sits on 2026-11-30 and is carried forward. October 2025, unpublished, is
+  interpolated between September and November month ends.
+
 ## 2026-12-16 — 1969-12-31 base observations
 
 - Market datasets began on 1970-01-02 without a return, so January 1970 missed

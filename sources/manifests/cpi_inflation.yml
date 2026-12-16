@@ -6,19 +6,19 @@ target_frequency: calendar_daily
 output_contract: yahoo_compatible_ohlcv_plus_returns
 status: complete_model_derived_from_monthly_cpi
 sources:
-  - name: BLS CPI-U All Urban Consumers, U.S. city average, all items, seasonally adjusted
+  - name: BLS CPI-U All Urban Consumers, U.S. city average, all items, not seasonally adjusted
     role: primary_monthly_cpi_source
     status: active
-    series_id: CUSR0000SA0
+    series_id: CUUR0000SA0
     url: https://api.bls.gov/publicAPI/v2/timeseries/data/
     notes: Monthly CPI-U index, 1982-84=100. Daily rows are derived from these monthly observations.
-  - name: FRED CPIAUCSL
+  - name: FRED CPIAUCNS
     role: validation_reference_and_transient_outage_fallback
     status: active_fallback
-    url: https://fred.stlouisfed.org/series/CPIAUCSL
+    url: https://fred.stlouisfed.org/series/CPIAUCNS
     download_url: https://fred.stlouisfed.org/graph/fredgraph.csv
-    fallback_table_url: https://fred.stlouisfed.org/data/CPIAUCSL
-    notes: FRED republishes BLS seasonally adjusted CPI-U. Used only after BLS transport errors or transient HTTP failures. Requires the committed latest monthly anchor, at least three matching monthly observations, identical observed-month coverage in the committed overlap, consecutive new observations, and a latest observation within 90 days of the target. Preserve already documented unpublished months; reject any overlap disagreement.
+    fallback_table_url: https://fred.stlouisfed.org/data/CPIAUCNS
+    notes: FRED republishes BLS not seasonally adjusted CPI-U. Used only after BLS transport errors or transient HTTP failures. Requires the committed latest monthly anchor, at least three matching monthly observations, identical observed-month coverage in the committed overlap, consecutive new observations, and a latest observation within 90 days of the target. Preserve already documented unpublished months; reject any overlap disagreement.
 method:
   close: CPI-U level, 1982-84=100
   adj_close: equal to Close

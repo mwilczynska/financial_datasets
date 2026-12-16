@@ -618,12 +618,12 @@ origin of the monthly observations; FRED is an approved alternative delivery
 route during transient BLS API failures. Daily expansion and quality flags are
 unchanged by the delivery route.
 
-### BLS CPI-U / CUSR0000SA0
+### BLS CPI-U / CUUR0000SA0
 
 - Status: `active`
 - Endpoint: https://api.bls.gov/publicAPI/v2/timeseries/data/
 - Role: primary monthly CPI-U source.
-- Current finding: monthly seasonally adjusted CPI-U, all urban consumers, U.S. city average, all
+- Current finding: monthly not seasonally adjusted CPI-U, all urban consumers, U.S. city average, all
   items, index 1982-84=100. Current daily coverage and the latest monthly observation
   are recorded in the README and `sources/manifests/cpi_inflation_build.json`.
 - Caveats: BLS does not publish observed daily CPI. The processed daily dataset uses constant log
@@ -633,14 +633,14 @@ unchanged by the delivery route.
   non-transient HTTP error still fails. The explicit full historical builder
   continues to use BLS directly.
 
-### FRED CPIAUCSL
+### FRED CPIAUCNS
 
 - Status: `approved`
-- URL: https://fred.stlouisfed.org/series/CPIAUCSL
-- Deliveries: standard CSV export at `https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL`,
-  then `https://fred.stlouisfed.org/data/CPIAUCSL` after a transient CSV failure.
+- URL: https://fred.stlouisfed.org/series/CPIAUCNS
+- Deliveries: standard CSV export at `https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS`,
+  then `https://fred.stlouisfed.org/data/CPIAUCNS` after a transient CSV failure.
 - Role: validation/reference and transient-outage delivery fallback for BLS
-  `CUSR0000SA0`. This is the same upstream BLS index, not an independently calculated CPI.
+  `CUUR0000SA0`. This is the same upstream BLS index, not an independently calculated CPI.
 - Verified recovery: on 2026-10-24 both FRED formats matched all 20 committed
   observed months from January 2025 through September 2026, with the same
   unpublished October 2025 period. The standard export with an identifying

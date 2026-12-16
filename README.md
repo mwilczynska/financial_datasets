@@ -9,7 +9,9 @@ long-history asset-class proxies. The public data lives under data/processed/
 Most datasets begin with a base observation on 1969-12-31, the last trading
 day of 1969, so their first return is 1970-01-02. CMDTY, GOLDPM and GOLD2X
 begin on 1970-01-02 because their sources start then or are no longer freely
-available for 1969, and CPI begins on 1970-01-01 because it is calendar-daily.
+available for 1969. CPI is calendar-daily and begins on 1969-12-31 with
+December 1969's index; each month's not seasonally adjusted CPI-U sits on the
+last day of that month.
 The table below reports the first observation in each published processed CSV.
 
 Maintainer: mwilczynska
@@ -77,7 +79,7 @@ dataset in different formats.
 | GOLDPM | Gold — GLD price and total return with modeled history | 1970-01-02 | 2026-12-14 | [CSV](data/processed/gold.csv) | [Parquet](data/processed/gold.parquet) | [GOLDPM](docs/methodology_goldpm.md) |
 | GOLD2X | 2x daily-reset gold, UGL-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/gold_2x.csv) | [Parquet](data/processed/gold_2x.parquet) | [GOLD2X](docs/methodology_gold2x.md) |
 | CMDTY | Broad commodities, DBC-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/broad_commodities.csv) | [Parquet](data/processed/broad_commodities.parquet) | [CMDTY](docs/methodology_cmdty.md) |
-| CPI | U.S. CPI-U daily model-derived deflator | 1970-01-01 | 2026-12-14 | [CSV](data/processed/cpi_inflation.csv) | [Parquet](data/processed/cpi_inflation.parquet) | [CPI](docs/methodology_cpi.md) |
+| CPI | U.S. CPI-U daily model-derived deflator | 1969-12-31 | 2026-12-14 | [CSV](data/processed/cpi_inflation.csv) | [Parquet](data/processed/cpi_inflation.parquet) | [CPI](docs/methodology_cpi.md) |
 | GLSTOCK | Global all-world stocks proxy | 1969-12-31 | 2026-12-14 | [CSV](data/processed/global_stocks.csv) | [Parquet](data/processed/global_stocks.parquet) | [GLSTOCK](docs/methodology_glstock.md) |
 | GLBOND | Unhedged global bonds proxy | 1969-12-31 | 2026-12-14 | [CSV](data/processed/global_bonds.csv) | [Parquet](data/processed/global_bonds.parquet) | [GLBOND](docs/methodology_glbond.md) |
 | GLSTBOND | Unhedged global short-term government bonds proxy | 1969-12-31 | 2026-12-14 | [CSV](data/processed/global_short_term_bonds.csv) | [Parquet](data/processed/global_short_term_bonds.parquet) | [GLSTBOND](docs/methodology_glstbond.md) |
@@ -196,7 +198,7 @@ responses under `sources/raw/incremental/` for the publication gate. Use
 required raw sources.
 
 During a transient BLS API outage, CPI can use FRED's delivery of the same
-seasonally adjusted BLS series, first through its standard CSV export and then
+not seasonally adjusted BLS series, first through its standard CSV export and then
 its public data table after a transient CSV failure. The fallback must match the
 committed monthly overlap and pass the same daily expansion and publication
 checks. Its provider, retrieval time, and raw-response hash are recorded in build

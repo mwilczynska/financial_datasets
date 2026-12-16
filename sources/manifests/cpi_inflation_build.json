@@ -2,38 +2,38 @@
   "asset_id": "cpi_inflation",
   "asset_name": "U.S. CPI-U Inflation Index",
   "alias": "CPI",
-  "source": "BLS CUSR0000SA0 (monthly CPI-U, seasonally adjusted)",
+  "source": "BLS CUUR0000SA0 (monthly CPI-U, not seasonally adjusted)",
   "source_url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
-  "source_series": "CUSR0000SA0",
-  "build_timestamp_utc": "2026-07-23T02:33:49.566159+00:00",
-  "row_count": 20802,
-  "first_date": "1970-01-01",
+  "source_series": "CUUR0000SA0",
+  "build_timestamp_utc": "2026-12-16T03:30:02.755914+00:00",
+  "row_count": 20803,
+  "first_date": "1969-12-31",
   "last_date": "2026-12-14",
-  "latest_monthly_observation": "2026-11-01",
+  "latest_monthly_observation": "2026-11-30",
   "csv_path": "data/processed/cpi_inflation.csv",
-  "csv_sha256": "5f8febe461627908edb66f310d8949ea278e1585fa0ca33992e9bea82dbd7a3b",
+  "csv_sha256": "b0afde727728067902e7d9c19f730a1f0866bb967662952af5f247bc5a03c3fb",
   "parquet_written": true,
   "quality_flags": [
     "carried_forward_latest_monthly_cpi_u_level",
     "model_daily_log_interpolated_monthly_cpi_u",
     "observed_bls_monthly_cpi_u_level"
   ],
-  "notes": "Calendar-daily CPI deflator derived from monthly BLS CUSR0000SA0 observations.",
-  "last_incremental_update_utc": "2026-12-15T11:29:26.670132+00:00",
+  "notes": "Calendar-daily CPI deflator from monthly BLS CUUR0000SA0 (not seasonally adjusted), each month placed on its last day.",
   "incremental_update": {
-    "overlap_anchor": "2026-12-13",
+    "overlap_anchor": "2026-12-14",
     "requested_end_date": "2026-12-14",
     "recent_sources": {
-      "BLS_CUSR0000SA0": {
+      "BLS_CUUR0000SA0": {
         "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
         "path": "sources/raw/incremental/cpi_bls_recent.json",
-        "series_id": "CUSR0000SA0",
-        "sha256": "88d8207b09754c7d44a44c29078e0afed7905ad36de042a3d3c92c528ef97638",
-        "accessed_at_utc": "2026-12-15T11:29:26.229727+00:00",
+        "series_id": "CUUR0000SA0",
+        "sha256": "f75e249b667c2a27638de35e2e214b56d5d870a6032c380618d86887f27bc0e2",
+        "accessed_at_utc": "2026-12-16T03:32:55.162925+00:00",
         "requested_end_date": "2026-12-14",
-        "first_date": "2025-01-01",
-        "last_date": "2026-11-01"
+        "first_date": "2025-01-31",
+        "last_date": "2026-11-30"
       }
     }
-  }
+  },
+  "last_source_check_utc": "2026-12-16T03:32:55.169985+00:00"
 }

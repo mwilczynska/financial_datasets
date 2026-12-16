@@ -14,7 +14,7 @@ The public repository excludes downloaded files under `sources/raw/`. A fresh ch
 | LTT | Fed nominal curve, `^TYX`, and VUSTX through fixed handoffs | Yahoo TLT |
 | GOLDPM | Published pre-GLD model; explicit LBMA refresh optional | Yahoo GLD close and adjusted close only |
 | CMDTY | Pinned daily GSCI ER/TR workbook, preserved calendar, validated `^BCOM`/`^IRX` charts | Yahoo DBC |
-| CPI | None; monthly BLS observations determine the latest deflator | BLS `CUSR0000SA0`; FRED `CPIAUCSL` CSV, then public data table, after transient delivery failures |
+| CPI | None; monthly BLS observations determine the latest deflator | BLS `CUUR0000SA0`; FRED `CPIAUCNS` CSV, then public data table, after transient delivery failures |
 | GLSTOCK | Fixed MSCI annual anchors and Fama/French developed-market ZIP through VT inception | Yahoo VT and refreshed USLCAP dependency |
 | GLBOND | Existing JST/BIS/OECD/MoF/BoE historical caches | Yahoo BND/BWX and refreshed ITT dependency |
 | GLSTBOND | Existing JST/BIS/OECD/MoF/BoE historical caches | Yahoo SHY/ISHG/BWZ and refreshed STT dependency |
@@ -35,8 +35,8 @@ The public repository excludes downloaded files under `sources/raw/`. A fresh ch
 ## CPI delivery fallback
 
 The ordinary CPI updater tries the BLS API first. Connection/time-out errors,
-exhausted retries, or HTTP 429/500/502/503/504 permit a fresh FRED `CPIAUCSL`
-download of the same seasonally adjusted BLS series. It uses the standard
+exhausted retries, or HTTP 429/500/502/503/504 permit a fresh FRED `CPIAUCNS`
+download of the same not seasonally adjusted BLS series. It uses the standard
 complete-series CSV export with an identifying application User-Agent, then
 filters the recent window locally. A transient CSV failure permits the public
 FRED data table; that table must identify the correct series, BLS source,

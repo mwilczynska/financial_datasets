@@ -69,7 +69,7 @@ def test_cpi_yahoo_compatible_schema():
 def test_cpi_calendar_daily_coverage_and_unique_sorted_dates():
     rows = read_csv(DATASET)
     dates = [date.fromisoformat(row["Date"]) for row in rows]
-    assert dates[0] == date(1970, 1, 1)
+    assert dates[0] == date(1969, 12, 31)
     assert dates == sorted(dates)
     assert len(dates) == len(set(dates))
     assert dates[-1] >= date(2026, 6, 1)
@@ -97,16 +97,17 @@ def test_cpi_returns_recompute_from_levels():
         previous = level
 
 
-def test_cpi_month_start_rows_match_raw_bls():
+def test_cpi_month_end_rows_match_raw_bls():
     rows = read_csv(DATASET)
     by_date = {row["Date"]: row for row in rows}
     monthly = parse_bls_monthly(load_raw_bls())
     checked = 0
     for day, value in monthly:
-        if day < date(1970, 1, 1) or day.isoformat() not in by_date:
+        if day < date(1969, 12, 31) or day.isoformat() not in by_date:
             continue
         row = by_date[day.isoformat()]
         assert row["Quality Flag"] == MONTHLY_FLAG
+        assert (day + timedelta(days=1)).day == 1  # each month is placed on its last day
         assert dval(row["Close"]) == Decimal(str(value))
         checked += 1
     assert checked > 600
