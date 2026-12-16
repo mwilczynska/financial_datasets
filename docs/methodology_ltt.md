@@ -26,13 +26,13 @@ Status: complete model-derived public-source dataset; CRSP/WRDS constituent-leve
 | Update script | `src/update_long_term_us_treasury.py` |
 | Test file | `tests/validation/test_long_term_us_treasury_contract.py` |
 
-Coverage starts on `1970-01-02`. The pre-VUSTX segment is model-derived, not observed fund or index history.
+Coverage starts on `1969-12-31`, a base observation; the first return is 1970-01-02. The pre-VUSTX segment is model-derived, not observed fund or index history.
 
 ## Source Chain
 
 | Segment | Dates | Source | Quality flag |
 |---|---|---|---|
-| Fed model | 1970-01-02 – 1986-05-19 | Federal Reserve nominal yield curve, 25-year synthetic par Treasury | `model_fed_yield_curve_25y_par_treasury_total_return` |
+| Fed model | 1969-12-31 – 1986-05-19 | Federal Reserve nominal yield curve, 25-year synthetic par Treasury | `model_fed_yield_curve_25y_par_treasury_total_return` |
 | VUSTX proxy | 1986-05-20 – 2002-07-30 | Yahoo Finance chart API, VUSTX adjusted close | `observed_yahoo_vustx_long_treasury_total_return_proxy` |
 | TLT observed | 2002-07-31 – present | Yahoo Finance chart API, TLT adjusted close | `observed_yahoo_tlt_20_plus_treasury_total_return` |
 
@@ -42,7 +42,7 @@ Within the Fed model segment, the **yield input** follows a stability hierarchy 
 
 - **Federal Reserve Nominal Yield Curve CSV** (`https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv`): daily fitted nominal zero-curve parameters from 1961 to present; `SVENY25`/`SVENY30` pre-computed smoothed zero rates used where available (from Nov 1985 to VUSTX start).
 - **Yahoo Finance chart API ^TYX**: CBOE 30-year Treasury yield index; available from 1977-02-15; used as the primary observed long-rate input for the 1977–1985 sub-period.
-- **Federal Reserve H.15 20-year Treasury constant-maturity yield** (`RIFLGFCY20_N.B` in the H.15 package `https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip`; daily from 1962-01-02): the long-rate input for 1970-01-02 to 1977-02-14. Only the extracted series is cached (`sources/raw/long_term_us_treasury_h15_20y_cmt.csv`).
+- **Federal Reserve H.15 20-year Treasury constant-maturity yield** (`RIFLGFCY20_N.B` in the H.15 package `https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip`; daily from 1962-01-02): the long-rate input for 1969-12-31 to 1977-02-14. Only the extracted series is cached (`sources/raw/long_term_us_treasury_h15_20y_cmt.csv`).
 - **Fed curve `SVENY10`, then the Svensson-fitted 10-year rate**: fallback only, for a day with no long yield within five days. Before December 2026 these 10-year yields were the input for all of 1970–1977, below the 20–30 year yields a TLT-like bond earns; the Svensson parameters are ill-conditioned when extrapolated to 25 years in this period, which is why the pre-computed SVENY25 is NaN before Nov 1985.
 - **Yahoo Finance chart API VUSTX**: Vanguard Long-Term Treasury Fund Investor Shares adjusted-close returns from approximately 1986-05-19 until TLT history is available.
 - **Yahoo Finance chart API TLT**: iShares 20+ Year Treasury Bond ETF adjusted-close returns from approximately 2002-07-31 onward.
@@ -62,11 +62,11 @@ Within the Fed model segment, the **yield input** follows a stability hierarchy 
 ## Build Method
 
 1. Download the Federal Reserve nominal yield curve CSV, Yahoo `^TYX` (30-year yield) and the Federal Reserve H.15 package (20-year constant-maturity yield); store under `sources/raw/`.
-2. For each step between consecutive Fed curve dates from `1970-01-02` until VUSTX adjusted fund returns begin:
+2. For each step between consecutive Fed curve dates from `1969-12-31` until VUSTX adjusted fund returns begin:
    a. Select the long-rate input with the hierarchy below, taking for each step the highest-priority series quoted on both days, so a change of series never books the level gap between two series as a price move (before December 2026 the switches on 1977-02-15 and 1985-11-25 produced one-day moves of -4.9% and -5.9%):
       - `SVENY25` or `SVENY30` from the Fed curve (available Nov 1985 to VUSTX start; continuously compounded zero yields).
       - Yahoo `^TYX` 30-year observed par yield (available 1977-02-15 to Nov 1985).
-      - H.15 20-year constant-maturity par yield (1970-01-02 to 1977-02-14).
+      - H.15 20-year constant-maturity par yield (1969-12-31 to 1977-02-14).
       - `SVENY10`, then the Svensson-fitted 10-year yield, only where no longer yield exists.
       Par yields (`^TYX`, H.15) are semi-annual bond-equivalent and are converted to continuous compounding, `2 ln(1 + y/2)`; using them as continuous yields overstated coupon income by 20–36 basis points a year at 1979–1985 yield levels.
    b. On the earlier date, issue a 25-year semi-annual Treasury whose coupon prices it at par at the selected flat yield (continuously compounded).
@@ -100,12 +100,12 @@ The ordinary update starts from the committed processed CSV, fetches a 14-calend
 `tests/validation/test_long_term_us_treasury_contract.py` covers:
 
 - Yahoo-compatible schema and required column order.
-- First observation date of `1970-01-02`.
+- First observation date of `1969-12-31`.
 - Unique sorted dates.
 - Positive `Close` and `Adj Close` levels throughout.
 - `Price Return` arithmetic from `Close`.
 - `Total Return` arithmetic from `Adj Close`.
-- Fed model segment is present, starts on `1970-01-02`, ends before `1986-05-20`, and has cumulative `Adj Close` growth above 150.
+- Fed model segment is present, starts on `1969-12-31`, ends before `1986-05-20`, and has cumulative `Adj Close` growth above 150.
 - `tests/automation/test_treasury_model.py` checks the shared par-bond model on unchanged curves.
 - Exact daily `Total Return` match against raw Yahoo VUSTX adjusted-close returns for the VUSTX segment (>3,000 rows checked).
 - Exact daily `Total Return` match against raw Yahoo TLT adjusted-close returns for the TLT segment (>5,000 rows checked).

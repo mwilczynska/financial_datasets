@@ -39,7 +39,7 @@ sources:
     url: https://www.proshares.com/our-etfs/leveraged-and-inverse/sso
 validation:
   coverage_anchor_date: 1970-01-01
-  current_first_observation: 1970-01-02
+  current_first_observation: 1969-12-31
   live_overlap_target: SSO
 automated_publication:
   mode: incremental_from_committed_processed_csv

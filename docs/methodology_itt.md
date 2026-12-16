@@ -26,13 +26,13 @@ Status: complete model-derived public-source dataset; CRSP/WRDS constituent-leve
 | Update script | `src/update_intermediate_term_us_treasury.py` |
 | Test file | `tests/validation/test_intermediate_term_us_treasury_contract.py` |
 
-Coverage starts on `1970-01-02`. The pre-VFITX segment is model-derived, not observed fund or index history.
+Coverage starts on `1969-12-31`, a base observation; the first return is 1970-01-02. The pre-VFITX segment is model-derived, not observed fund or index history.
 
 ## Source Chain
 
 | Segment | Dates | Source | Quality flag |
 |---|---|---|---|
-| Fed model, month-ends anchored to McCulloch–Kwon | 1970-01-02 – 1971-07-30 | Fed curve daily path; each month compounds to an 8.5-year par bond on McCulloch–Kwon month-end zero curves | `model_fed_yield_curve_8pt5y_par_month_end_anchored_to_mcculloch_kwon` |
+| Fed model, month-ends anchored to McCulloch–Kwon | 1969-12-31 – 1971-07-30 | Fed curve daily path; each month compounds to an 8.5-year par bond on McCulloch–Kwon month-end zero curves | `model_fed_yield_curve_8pt5y_par_month_end_anchored_to_mcculloch_kwon` |
 | Fed model, extrapolated | 1971-08-02 – 1971-08-13 | Fed curve extrapolated beyond its longest published maturity (7 years) | `model_fed_yield_curve_8pt5y_par_extrapolated_beyond_published_maturities` |
 | Fed model | 1971-08-16 – 1991-10-28 | Federal Reserve nominal yield curve, 8.5-year synthetic par Treasury | `model_fed_yield_curve_8pt5y_par_treasury_total_return` |
 | VFITX proxy | 1991-10-29 – 2002-07-30 | Yahoo Finance chart API, VFITX adjusted close | `observed_yahoo_vfitx_intermediate_treasury_total_return_proxy` |
@@ -60,12 +60,12 @@ The 8.5-year synthetic maturity approximates the midpoint of the IEF 7-10 year t
 ## Build Method
 
 1. Download the Federal Reserve nominal yield curve CSV; store under `sources/raw/`.
-2. For each step between consecutive Fed curve dates from `1970-01-02` until VFITX adjusted fund returns begin:
+2. For each step between consecutive Fed curve dates from `1969-12-31` until VFITX adjusted fund returns begin:
    a. On the earlier date, issue a 8.5-year semi-annual Treasury whose coupon prices it at par on that day's fitted zero curve (zero rates interpolated between the published `SVENY` maturities, Svensson parameters where a maturity is not published).
    b. Roll every cash flow forward by the calendar days to the next curve date and reprice it on that curve (`src/treasury_model.py`); a weekend or holiday accrues its full calendar time.
    c. `Total Return` = change in dirty price, so coupon income is counted once; `Price Return` = change in clean price (dirty price less the coupon accrued over the elapsed days).
    d. Compound cumulative `Close` and `Adj Close` levels starting at 100.
-   e. Before 1971-08-16 the Fed curve publishes no 8–10-year yields, so the 8.5-year cash flows are priced on the Svensson curve extrapolated beyond 7 years. For each month from 1970-01 to 1971-07, price the same par-bond step on McCulloch–Kwon month-end zero curves (linear in maturity) and apply constant log overlays (price and total return separately) so the month's Fed-curve daily returns compound to it; January 1970 excludes the 1969-12-31 to 1970-01-02 move. The ten rows from 1971-08-02 to 1971-08-13 stay extrapolated and are flagged.
+   e. Before 1971-08-16 the Fed curve publishes no 8–10-year yields, so the 8.5-year cash flows are priced on the Svensson curve extrapolated beyond 7 years. For each month from 1970-01 to 1971-07, price the same par-bond step on McCulloch–Kwon month-end zero curves (linear in maturity) and apply constant log overlays (price and total return separately) so the month's Fed-curve daily returns compound to it; the 1969-12-31 base row makes January 1970 a full month. The ten rows from 1971-08-02 to 1971-08-13 stay extrapolated and are flagged.
 3. Splice VFITX adjusted-close returns from the first available VFITX return date through the day before IEF daily returns are usable.
 4. Splice IEF adjusted-close returns from the first available IEF return date onward.
 5. Normalize the full series: `Close` starts at 100 and compounds source price returns; `Adj Close` starts at 100 and compounds source total returns.
@@ -82,12 +82,12 @@ The ordinary update starts from the committed processed CSV, fetches a 14-calend
 `tests/validation/test_intermediate_term_us_treasury_contract.py` covers:
 
 - Yahoo-compatible schema and required column order.
-- First observation date of `1970-01-02`.
+- First observation date of `1969-12-31`.
 - Unique sorted dates.
 - Positive `Close` and `Adj Close` levels throughout.
 - `Price Return` arithmetic from `Close`.
 - `Total Return` arithmetic from `Adj Close`.
-- Fed model segment is present, starts on `1970-01-02`, ends before `1991-11-01`, and has cumulative `Adj Close` growth above 150.
+- Fed model segment is present, starts on `1969-12-31`, ends before `1991-11-01`, and has cumulative `Adj Close` growth above 150.
 - `tests/automation/test_treasury_model.py` checks the shared par-bond model on unchanged curves.
 - Exact daily `Total Return` match against raw Yahoo VFITX adjusted-close returns for the VFITX segment (>2,000 rows checked).
 - Exact daily `Total Return` match against raw Yahoo IEF adjusted-close returns for the IEF segment (>5,000 rows checked).

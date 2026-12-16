@@ -148,7 +148,7 @@ def close_series(payload: dict, field: str = "close") -> dict[str, float]:
             value = quote.get(field, [None])[index]
         if value is None:
             continue
-        day = datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat()
+        day = (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat()
         values[day] = float(value)
     return values
 

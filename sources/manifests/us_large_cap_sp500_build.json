@@ -4,11 +4,11 @@
   "total_return_symbol": "^SP500TR",
   "source": "Yahoo Finance chart API (^GSPC price; ^SP500TR total return)",
   "build_timestamp_utc": "2026-07-23T02:32:59.388962+00:00",
-  "row_count": 14360,
-  "first_date": "1970-01-02",
+  "row_count": 14361,
+  "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/us_large_cap_sp500.csv",
-  "csv_sha256": "dbd31f6d8548ec88aa7215735ad99d088ca5429ea1ec1f3b04218d60661359c9",
+  "csv_sha256": "1276e268862279ba2efe0cb7a217c68c05d2abfa9fc017e2642956bd02766492",
   "parquet_written": true,
   "first_adjusted_date": "1970-01-02",
   "quality_flags": [
@@ -36,5 +36,17 @@
         "last_date": "2026-12-14"
       }
     }
-  }
+  },
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T03:16:20.750208+00:00",
+      "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
+      "first_return": "0.0098",
+      "inputs": {
+        "^GSPC": "Yahoo chart 1969-12-29..1970-01-06",
+        "kenneth_french_hi30": "Portfolios_Formed_on_ME_daily_CSV.zip",
+        "mode": "cached"
+      }
+    }
+  ]
 }

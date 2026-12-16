@@ -3,11 +3,11 @@
   "asset_name": "Unhedged Global Short-Term (1-3yr) Government Bonds Total-Return Proxy",
   "alias": "GLSTBOND",
   "build_timestamp_utc": "2026-07-23T02:34:03.407741+00:00",
-  "row_count": 14359,
-  "first_date": "1970-01-02",
+  "row_count": 14360,
+  "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/global_short_term_bonds.csv",
-  "csv_sha256": "63ed49963a9b2c1b14dce3b826473e185479e2d6ba79d67eaab52d69ffb28902",
+  "csv_sha256": "013ee113f54803db04def651d3c84cf65f4ebde1c3f16977fe4b275ff69c05df",
   "parquet_written": true,
   "quality_flags": [
     "model_direct_daily_fx_2y_yield_global_short_govt_bond_unhedged_net_of_fee",
@@ -115,6 +115,12 @@
           "sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d"
         }
       }
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:16:40.474337+00:00",
+      "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
+      "returns_changed": 1,
+      "method": "published return + (path on the 1969-12-31 grid - path on the old grid)"
     }
   ]
 }

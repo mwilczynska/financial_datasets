@@ -15,11 +15,11 @@ PARQUET_DATASET = Path("data/processed/us_large_cap_sp500.parquet")
 
 YAHOO_COLUMNS = ["Date", "Open", "High", "Low", "Close", "Adj Close", "Volume"]
 PROJECT_COLUMNS = ["Price Return", "Total Return", "Source", "Quality Flag", "Source Notes"]
-MIN_START_DATE = date(1970, 1, 1)
+MIN_START_DATE = date(1969, 12, 31)  # base observation; the first return is 1970-01-02
 MAX_START_LAG_DAYS = 7
 RETURN_TOLERANCE = Decimal("0.0000000001")
 SOURCE_TOLERANCE = Decimal("0.01")
-FIRST_ADJUSTED_DATE = date(1970, 1, 2)
+FIRST_ADJUSTED_DATE = date(1969, 12, 31)
 SP500TR_RETURN_START_DATE = date(1988, 1, 5)
 ANNUAL_SANITY_MAX_DIFF_PCT_POINTS = Decimal("5.0")
 ANNUAL_SANITY_MEAN_DIFF_PCT_POINTS = Decimal("2.0")

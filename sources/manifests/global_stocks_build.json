@@ -3,11 +3,11 @@
   "asset_name": "Global All-World Stocks Total-Return Proxy",
   "alias": "GLSTOCK",
   "build_timestamp_utc": "2026-07-23T02:33:54.008767+00:00",
-  "row_count": 14519,
-  "first_date": "1970-01-02",
+  "row_count": 14520,
+  "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/global_stocks.csv",
-  "csv_sha256": "518bab3555f6581f76ac4b651775760040297cd4b82eb98923512ed50cef279f",
+  "csv_sha256": "eae2eb2c12611ee9ebfa1410bd70f08057329acab1d960a8c2ac4de455ef9c22",
   "parquet_written": true,
   "quality_flags": [
     "model_msci_world_annual_anchored_us_daily_exus_monthly_path",
@@ -46,6 +46,28 @@
         "model_msci_world_annual_anchored_us_daily_exus_monthly_path",
         "model_us_daily_exus_monthly_path_gap_until_ff_developed_daily"
       ],
+      "inputs": {
+        "oecd_share_prices": {
+          "mode": "cached",
+          "path": "sources/raw/global_stocks_oecd_share_prices_1969_1990.csv",
+          "sha256": "43e06b501ee14f23c119cc4f70458e7108764ba3f4a1a210be531d21901e59e7"
+        },
+        "jst_macrohistory": {
+          "mode": "cached",
+          "path": "sources/raw/global_stocks_jst_macrohistory_r6.xlsx",
+          "sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d"
+        },
+        "bis_daily_fx": {
+          "mode": "cached",
+          "path": "sources/raw/global_bonds_bis_fx.json",
+          "sha256": "2c4d9b7ab0bf2f909d9bf0d43651b63850c8a077e85a7c422b6c4a04d167ab10"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:16:39.469961+00:00",
+      "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
+      "returns_changed": 254,
       "inputs": {
         "oecd_share_prices": {
           "mode": "cached",

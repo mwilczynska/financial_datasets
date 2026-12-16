@@ -29,7 +29,7 @@ CITATION = Path("sources/citations/intermediate_term_us_treasury_3x.md")
 
 YAHOO_COLUMNS = ["Date", "Open", "High", "Low", "Close", "Adj Close", "Volume"]
 PROJECT_COLUMNS = ["Price Return", "Total Return", "Source", "Quality Flag", "Source Notes"]
-MIN_START_DATE = date(1970, 1, 1)
+MIN_START_DATE = date(1969, 12, 31)  # base observation; the first return is 1970-01-02
 MAX_START_LAG_DAYS = 7
 RETURN_TOLERANCE = Decimal("0.0000000001")
 MODEL_TOLERANCE = Decimal("0.000000001")

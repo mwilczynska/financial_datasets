@@ -8,13 +8,13 @@
   "financing_benchmark": "^IRX",
   "observed_etf": "TYD",
   "build_timestamp_utc": "2026-07-23T02:34:12.150762+00:00",
-  "row_count": 14284,
-  "first_date": "1970-01-02",
+  "row_count": 14285,
+  "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "synthetic_rows": 9841,
   "observed_etf_rows": 4342,
   "csv_path": "data/processed/intermediate_term_us_treasury_3x.csv",
-  "csv_sha256": "423bb1a377b01575c31134f9f3157f1b4fc2541123a5fcf1381ca8b6a9ea0c3c",
+  "csv_sha256": "af4a2013ad6a5519788eb8f1b8e9d9a8bf3e366c409e5451a651a8c9eac08509",
   "parquet_written": true,
   "quality_flags": [
     "model_3x_daily_reset_synthetic_from_itt_total_return_minus_financing_and_fee",
@@ -59,6 +59,12 @@
       "segment_flag": "model_3x_daily_reset_synthetic_from_itt_total_return_minus_financing_and_fee",
       "rows_replaced": 394,
       "method": "return + 3 x change in intermediate_term_us_treasury daily total return"
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:17:16.342245+00:00",
+      "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
+      "returns_changed": 21,
+      "method": "3x daily-reset model on the base 1970-01-02 return; ^IRX 7.920000076293945"
     }
   ]
 }

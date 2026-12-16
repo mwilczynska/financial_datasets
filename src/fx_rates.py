@@ -40,7 +40,8 @@ YAHOO_COLUMNS = ["Date", "Open", "High", "Low", "Close", "Adj Close", "Volume"]
 OUTPUT_COLUMNS = YAHOO_COLUMNS + ["Price Return", "Total Return", "Source", "Quality Flag", "Source Notes"]
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-START_DATE = date(1970, 1, 2)
+# Base observation: the last trading day of 1969, so the 1970-01-02 return is captured.
+START_DATE = date(1969, 12, 31)
 ECB_START = date(1999, 1, 4)  # First euro reference rate.
 BIS_FETCH_START = date(1969, 12, 1)
 BIS_FETCH_END = date(1999, 12, 31)  # One overlap year with ECB for the splice check.

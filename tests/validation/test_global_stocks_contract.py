@@ -67,7 +67,7 @@ def test_global_stocks_minimum_coverage_and_unique_sorted_dates():
     rows = read_csv(DATASET)
     dates = [date.fromisoformat(row["Date"]) for row in rows]
     first_date = dates[0]
-    assert first_date >= date(1970, 1, 1)
+    assert first_date >= date(1969, 12, 31)
     assert first_date <= date(1970, 1, 1) + timedelta(days=7)
     assert dates == sorted(dates)
     assert len(dates) == len(set(dates))

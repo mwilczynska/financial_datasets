@@ -4,11 +4,11 @@
   "alias": "EURUSD",
   "quote_convention": "USD per 1 EUR",
   "build_timestamp_utc": "2026-11-14T01:58:07.087518+00:00",
-  "row_count": 14473,
-  "first_date": "1970-01-02",
+  "row_count": 14474,
+  "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/fx_eur_usd.csv",
-  "csv_sha256": "fd66d061d97a35a65774a8924687424e6e1af62e195e1ecb9a3388fa079b52f4",
+  "csv_sha256": "a527a09c3155d2bdb86745e9a2b03fbdfb57e88d50c597c84ed409ea934a7846",
   "parquet_written": true,
   "quality_flags": [
     "observed_ecb_reference_rate_eur_usd",
@@ -58,5 +58,20 @@
         "accessed_at_utc": "2026-12-15T11:29:30.783315+00:00"
       }
     }
-  }
+  },
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T03:16:22.378656+00:00",
+      "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
+      "inputs": {
+        "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.DE.EUR.A",
+        "series": "D.DE.EUR.A",
+        "path": "sources/raw/fx_rates_bis_xru_de_eur.csv",
+        "sha256": "0d9ae7f15dbba58e0291a1fb04b67796aeca8d05b5dca7335a4c4cac2fb0fc51",
+        "first_date": "1969-12-01",
+        "last_date": "1999-12-30",
+        "observations": 7596
+      }
+    }
+  ]
 }

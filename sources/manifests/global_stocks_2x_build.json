@@ -9,13 +9,13 @@
   "observed_etf": "WLDU",
   "reference_fund": "Leverage Shares 2x Long World Stock Daily ETF",
   "build_timestamp_utc": "2026-10-31T17:56:46.399744+00:00",
-  "row_count": 14519,
-  "first_date": "1970-01-02",
+  "row_count": 14520,
+  "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "synthetic_rows": 14326,
   "observed_etf_rows": 160,
   "csv_path": "data/processed/global_stocks_2x.csv",
-  "csv_sha256": "414164a6e2cf82765a579775d32315bd8dc87a61a734639027a15d5d7341f90c",
+  "csv_sha256": "c3c5955f25c78ab6ff5ab8624f6fd5e014150a23ad40543f8f40a11c169a141c",
   "parquet_written": true,
   "quality_flags": [
     "model_2x_daily_reset_synthetic_from_glstock_total_return_minus_financing_and_wldu_fee",
@@ -53,6 +53,12 @@
       "segment_flag": "model_2x_daily_reset_synthetic_from_glstock_total_return_minus_financing_and_wldu_fee",
       "rows_replaced": 5179,
       "method": "return + 2 x change in global_stocks daily total return"
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:17:13.289981+00:00",
+      "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
+      "returns_changed": 254,
+      "method": "2x daily-reset model on the base 1970-01-02 return; ^IRX 7.920000076293945"
     }
   ]
 }

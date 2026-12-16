@@ -30,13 +30,13 @@ This dataset intentionally does not hedge currency exposure.
 | Update script | `src/update_global_bonds.py` |
 | Test file | `tests/validation/test_global_bonds_contract.py` |
 
-Coverage starts on `1970-01-02`.
+Coverage starts on `1969-12-31`, a base observation; the first return is 1970-01-02.
 
 ## Source Chain
 
 | Segment | Dates | Source | Quality flag |
 |---|---|---|---|
-| JST-anchored daily reconstruction | 1970-01-02 to 2007-10-10 | JST annual basket (anchor) + BIS daily FX + daily bond TR for US/JP/UK + OECD MEI monthly yields for the rest | `model_jst_anchored_daily_fx_monthly_yield_global_govt_bond_unhedged` |
+| JST-anchored daily reconstruction | 1969-12-31 to 2007-10-10 | JST annual basket (anchor) + BIS daily FX + daily bond TR for US/JP/UK + OECD MEI monthly yields for the rest | `model_jst_anchored_daily_fx_monthly_yield_global_govt_bond_unhedged` |
 | Observed daily unhedged proxy | 2007-10-12 onward | 45% BND + 55% BWX adjusted-close returns | `observed_bnd_bwx_unhedged_daily_rebalanced_proxy` |
 
 Daily bond-return sources for the three largest weights (≈62% of the basket from 1979):

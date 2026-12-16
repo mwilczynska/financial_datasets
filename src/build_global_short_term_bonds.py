@@ -42,7 +42,9 @@ ASSET_ID = "global_short_term_bonds"
 ASSET_NAME = "Unhedged Global Short-Term (1-3yr) Government Bonds Total-Return Proxy"
 ALIAS = "GLSTBOND"
 
-START_DATE = date(1970, 1, 1)
+# Base observation: the last trading day of 1969, so the 1970-01-02 return is captured.
+START_DATE = date(1969, 12, 31)
+FIRST_WEIGHT_YEAR = 1970
 # Observed era begins on the first common ISHG/BWZ trading day (BWZ inception 2009-01-30).
 ETF_BLEND_START = date(2009, 1, 30)
 JST_URL = "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx?t=1720600177"
@@ -494,7 +496,7 @@ def close_series(payload: dict, field: str = "adjclose") -> dict[str, float]:
             value = quote.get(field, [None])[index]
         if value is None:
             continue
-        values[datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat()] = float(value)
+        values[(datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat()] = float(value)
     return values
 
 
@@ -587,7 +589,7 @@ def jst_basket(records: list[dict[str, str]]) -> tuple[dict[int, Decimal], dict[
 
     annual: dict[int, Decimal] = {}
     weights: dict[int, dict[str, Decimal]] = {}
-    for year in range(START_DATE.year, ETF_BLEND_START.year + 1):
+    for year in range(FIRST_WEIGHT_YEAR, ETF_BLEND_START.year + 1):
         contributions: list[tuple[str, Decimal, Decimal]] = []  # iso, prev_real_gdp, usd_return
         for (iso, record_year), current in by_country_year.items():
             if record_year != year:
@@ -1029,6 +1031,39 @@ def write_build_metadata(path: Path, rows: list[dict[str, str]], csv_path: Path,
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+
+
+def rebuild_early_path(
+    root: Path,
+    blend_start: str,
+    *,
+    stt_returns: dict[str, Decimal] | None = None,
+    grid_start: str | None = None,
+) -> dict[str, Decimal]:
+    """Recompute the direct daily model returns from cached static inputs.
+
+    Used by re-chain and migration scripts to measure how an input or method change moves
+    the published path; the Yahoo SHY/ISHG/BWZ blend is not touched. `stt_returns` defaults
+    to the processed STT dataset; `grid_start` overrides the first grid day (START_DATE).
+    """
+    raw_dir = root / "sources" / "raw"
+    jst_records = parse_jst_rows(cached_binary(raw_dir, f"{ASSET_ID}_jst_macrohistory_r6.xlsx", JST_URL, False, "JST Macrohistory workbook"))
+    oecd_short = fetch_oecd_series(raw_dir, "IR3TIB01", "short_3m", False)
+    oecd_long = fetch_oecd_series(raw_dir, "IRLTLT01", "long_10y", False)
+    yields = build_two_year_yields(oecd_short, oecd_long, jst_records)
+    _, weights_by_year = jst_basket(jst_records)
+    base_dates = load_base_dates(root / "data" / "processed" / "us_large_cap_sp500.csv", date.today())
+    grid = [day for day in base_dates if (grid_start or START_DATE.isoformat()) <= day < blend_start]
+    grid_set = set(grid)
+    if stt_returns is None:
+        stt_returns = load_stt_daily_total_returns(root / "data" / "processed" / STT_CSV_NAME)
+    sources = {
+        "USA": stt_returns,
+        "JPN": daily_bond_returns_from_yields(fetch_mof_jgb_2y(raw_dir, False), base_dates),
+        "GBR": daily_bond_returns_from_yields(fetch_boe_gilt_2y(raw_dir, False), base_dates),
+    }
+    override = {iso: {day: value for day, value in series.items() if day in grid_set} for iso, series in sources.items()}
+    return build_early_daily_returns(grid, weights_by_year, fetch_bis_fx(raw_dir, False), yields, override)
 
 
 def main() -> None:

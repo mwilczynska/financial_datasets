@@ -24,7 +24,8 @@ except ImportError:  # direct script execution
 
 ASSET_ID = "intermediate_term_us_treasury"
 ASSET_NAME = "Intermediate-Term U.S. Treasury / IEF-like Total Return"
-START_DATE = date(1970, 1, 1)
+# Base observation: the last trading day of 1969, so the 1970-01-02 return is captured.
+START_DATE = date(1969, 12, 31)
 FED_NOMINAL_YIELD_CURVE_URL = "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv"
 # 8.5-year maturity approximates the midpoint of the IEF 7-10 year target maturity band.
 SYNTHETIC_MATURITY_YEARS = 8.5
@@ -154,7 +155,7 @@ def chart_rows(payload: dict) -> list[dict[str, float | int | str]]:
             continue
         rows.append(
             {
-                "Date": datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat(),
+                "Date": (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat(),
                 "Close": float(close),
                 "Adj Close": float(adjusted),
                 "Volume": quote.get("volume", [None])[index],
@@ -311,6 +312,10 @@ def anchor_to_mcculloch_kwon(
         if position == 0:
             target = tuple((1.0 + value) / (1.0 + base) - 1.0 for value, base in zip(target, gsw_base_return))
         stepped = [day for day in days if day in returns]
+        if not stepped:
+            for day in days:
+                flags[day] = MK_ANCHORED_FLAG
+            continue
         for column in (0, 1):
             path = sum(math.log1p(returns[day][column]) for day in stepped)
             overlay = (math.log1p(target[column]) - path) / len(stepped)
@@ -537,7 +542,7 @@ def load_fed_curve(raw_dir: Path, refresh: bool = False) -> tuple[str, str, Path
         lambda path, value: path.write_text(value, encoding="utf-8"),
         lambda value: validate_dated_rows(
             parse_fed_yield_curve_csv(value, date(1991, 10, 28)),
-            "1970-01-02", "1991-10-28", 5000, value_columns=(),
+            "1969-12-31", "1991-10-28", 5000, value_columns=(),
         ),
         fetch_fed_nominal_yield_curve,
         refresh=refresh,

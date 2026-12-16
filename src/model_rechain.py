@@ -109,7 +109,7 @@ def leveraged_replacements(
     flags = set(model_flags)
     replacements: Returns = {}
     for row in rows[1:]:
-        if row["Quality Flag"] not in flags:
+        if row["Quality Flag"] not in flags or not row["Total Return"].strip():
             continue
         day = row["Date"]
         change = new_base.get(day, Decimal("0")) - old_base.get(day, Decimal("0"))

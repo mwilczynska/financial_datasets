@@ -78,7 +78,7 @@ def test_global_bonds_yahoo_compatible_schema():
 def test_global_bonds_minimum_coverage_and_unique_sorted_dates():
     rows = read_csv(DATASET)
     dates = [date.fromisoformat(row["Date"]) for row in rows]
-    assert dates[0] >= date(1970, 1, 1)
+    assert dates[0] >= date(1969, 12, 31)
     assert dates[0] <= date(1970, 1, 1) + timedelta(days=7)
     assert dates == sorted(dates)
     assert len(dates) == len(set(dates))

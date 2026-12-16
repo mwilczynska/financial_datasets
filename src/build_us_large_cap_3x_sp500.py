@@ -49,7 +49,8 @@ BASE_ASSET_ID = "us_large_cap_sp500"
 UPRO_SYMBOL = "UPRO"
 IRX_SYMBOL = "^IRX"
 
-START_DATE = date(1970, 1, 1)
+# Base observation: the last trading day of 1969, so the 1970-01-02 return is captured.
+START_DATE = date(1969, 12, 31)
 MAX_START_LAG_DAYS = 7
 
 # Model parameters (see methodology_uslcap3x.md). Calibrated against the UPRO live
@@ -129,7 +130,7 @@ def close_series(payload: dict, field: str = "close") -> dict[str, float]:
             value = quote.get(field, [None])[index]
         if value is None:
             continue
-        day = datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat()
+        day = (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat()
         values[day] = float(value)
     return values
 

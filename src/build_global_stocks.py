@@ -29,7 +29,8 @@ ASSET_ID = "global_stocks"
 ASSET_NAME = "Global All-World Stocks Total-Return Proxy"
 ALIAS = "GLSTOCK"
 
-START_DATE = date(1970, 1, 1)
+# Base observation: the last trading day of 1969, so the 1970-01-02 return is captured.
+START_DATE = date(1969, 12, 31)
 KEN_FRENCH_DEVELOPED_DAILY_URL = (
     "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Developed_3_Factors_Daily_CSV.zip"
 )
@@ -156,7 +157,7 @@ def close_series(payload: dict, field: str = "adjclose") -> dict[str, float]:
             value = quote.get(field, [None])[index]
         if value is None:
             continue
-        day = datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat()
+        day = (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat()
         values[day] = float(value)
     return values
 

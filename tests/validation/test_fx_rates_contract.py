@@ -80,7 +80,7 @@ def test_fx_segments_follow_the_documented_source_chain(stem):
         else:
             assert row["Quality Flag"] == pair.bis_flag
     modeled = [row for row in rows if row["Quality Flag"].startswith("model_")]
-    assert len(modeled) == (251 if stem == "fx_aud_usd" else 0)
+    assert len(modeled) == (252 if stem == "fx_aud_usd" else 0)
 
 
 def test_fx_quote_direction_matches_dated_events(stem):

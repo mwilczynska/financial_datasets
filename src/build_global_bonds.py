@@ -32,7 +32,9 @@ ASSET_ID = "global_bonds"
 ASSET_NAME = "Unhedged Global Bonds Total-Return Proxy"
 ALIAS = "GLBOND"
 
-START_DATE = date(1970, 1, 1)
+# Base observation: the last trading day of 1969, so the 1970-01-02 return is captured.
+START_DATE = date(1969, 12, 31)
+FIRST_ANCHOR_YEAR = 1970
 ETF_BLEND_START = date(2007, 10, 11)
 JST_URL = "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx?t=1720600177"
 # JST R6 keeps Japan on Reinhart-Rogoff black-market rates through 1970 (376-386 yen per USD in
@@ -398,7 +400,7 @@ def close_series(payload: dict, field: str = "adjclose") -> dict[str, float]:
             value = quote.get(field, [None])[index]
         if value is None:
             continue
-        values[datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat()] = float(value)
+        values[(datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat()] = float(value)
     return values
 
 
@@ -498,7 +500,7 @@ def jst_basket(
 
     annual: dict[int, Decimal] = {}
     weights: dict[int, dict[str, Decimal]] = {}
-    for year in range(START_DATE.year, ETF_BLEND_START.year + 1):
+    for year in range(FIRST_ANCHOR_YEAR, ETF_BLEND_START.year + 1):
         contributions: list[tuple[str, Decimal, Decimal]] = []  # iso, prev_real_gdp, usd_return
         for (iso, record_year), current in by_country_year.items():
             if record_year != year:
@@ -892,18 +894,19 @@ def rebuild_early_path(
     *,
     itt_returns: dict[str, Decimal] | None = None,
     xrusd_overrides: dict[tuple[str, int], Decimal] | None = None,
+    grid_start: str | None = None,
 ) -> dict[str, Decimal]:
     """Recompute the JST-anchored daily model returns from cached static inputs.
 
     Used by the re-chain scripts to measure how one input change moves the published
     path; the Yahoo BND/BWX blend is not touched. `itt_returns` defaults to the
-    processed ITT dataset.
+    processed ITT dataset; `grid_start` overrides the first grid day (START_DATE).
     """
     raw_dir = root / "sources" / "raw"
     records = parse_jst_rows(cached_binary(raw_dir, f"{ASSET_ID}_jst_macrohistory_r6.xlsx", JST_URL, False, "JST Macrohistory workbook"))
     annual_returns, weights_by_year = jst_basket(records, xrusd_overrides)
     base_dates = load_base_dates(root / "data" / "processed" / "us_large_cap_sp500.csv", date.today())
-    grid = [day for day in base_dates if START_DATE.isoformat() <= day < blend_start]
+    grid = [day for day in base_dates if (grid_start or START_DATE.isoformat()) <= day < blend_start]
     grid_set = set(grid)
     if itt_returns is None:
         itt_returns = load_itt_daily_total_returns(root / "data" / "processed" / ITT_CSV_NAME)

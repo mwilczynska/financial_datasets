@@ -87,7 +87,7 @@ sources:
 validation:
   required_independent_sources: 1
   coverage_anchor_date: 1970-01-01
-  current_first_observation: 1970-01-02
+  current_first_observation: 1969-12-31
   live_overlap_target: TYD
   required_checks:
     - yahoo_schema

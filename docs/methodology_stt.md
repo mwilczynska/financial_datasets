@@ -26,13 +26,13 @@ Status: complete model-derived public-source dataset; CRSP/WRDS constituent-leve
 | Update script | `src/update_short_term_us_treasury.py` |
 | Test file | `tests/validation/test_short_term_us_treasury_contract.py` |
 
-Coverage starts on `1970-01-02`. The pre-VFISX segment is model-derived, not observed fund or index history.
+Coverage starts on `1969-12-31`, a base observation; the first return is 1970-01-02. The pre-VFISX segment is model-derived, not observed fund or index history.
 
 ## Source Chain
 
 | Segment | Dates | Source | Quality flag |
 |---|---|---|---|
-| Fed model | 1970-01-02 – 1991-10-28 | Federal Reserve nominal yield curve, 2-year synthetic par Treasury | `model_fed_yield_curve_2y_par_treasury_total_return` |
+| Fed model | 1969-12-31 – 1991-10-28 | Federal Reserve nominal yield curve, 2-year synthetic par Treasury | `model_fed_yield_curve_2y_par_treasury_total_return` |
 | VFISX proxy | 1991-10-29 – 2002-07-30 | Yahoo Finance chart API, VFISX adjusted close | `observed_yahoo_vfisx_short_treasury_total_return_proxy` |
 | SHY observed | 2002-07-31 – present | Yahoo Finance chart API, SHY adjusted close | `observed_yahoo_shy_1_3_treasury_total_return` |
 
@@ -57,7 +57,7 @@ The 2-year synthetic maturity approximates the midpoint of the SHY 1-3 year targ
 ## Build Method
 
 1. Download the Federal Reserve nominal yield curve CSV; store under `sources/raw/`.
-2. For each step between consecutive Fed curve dates from `1970-01-02` until VFISX adjusted fund returns begin:
+2. For each step between consecutive Fed curve dates from `1969-12-31` until VFISX adjusted fund returns begin:
    a. On the earlier date, issue a 2-year semi-annual Treasury whose coupon prices it at par on that day's fitted zero curve (zero rates interpolated between the published `SVENY` maturities, Svensson parameters where a maturity is not published).
    b. Roll every cash flow forward by the calendar days to the next curve date and reprice it on that curve (`src/treasury_model.py`); a weekend or holiday accrues its full calendar time.
    c. `Total Return` = change in dirty price, so coupon income is counted once; `Price Return` = change in clean price (dirty price less the coupon accrued over the elapsed days).
@@ -78,12 +78,12 @@ The ordinary update starts from the committed processed CSV, fetches a 14-calend
 `tests/validation/test_short_term_us_treasury_contract.py` covers:
 
 - Yahoo-compatible schema and required column order.
-- First observation date of `1970-01-02`.
+- First observation date of `1969-12-31`.
 - Unique sorted dates.
 - Positive `Close` and `Adj Close` levels throughout.
 - `Price Return` arithmetic from `Close`.
 - `Total Return` arithmetic from `Adj Close`.
-- Fed model segment is present, starts on `1970-01-02`, ends before `1991-11-01`, and has cumulative `Adj Close` growth above 150 (it reaches about 699).
+- Fed model segment is present, starts on `1969-12-31`, ends before `1991-11-01`, and has cumulative `Adj Close` growth above 150 (it reaches about 699).
 - `tests/automation/test_treasury_model.py` checks the shared model: on an unchanged flat curve a rolled bond earns exactly its yield over calendar time, weekends accrue three days, the bond starts at par, and price return excludes accrued coupon.
 - Exact daily `Total Return` match against raw Yahoo VFISX adjusted-close returns for the VFISX segment (>2,000 rows checked).
 - Exact daily `Total Return` match against raw Yahoo SHY adjusted-close returns for the SHY segment (>5,000 rows checked).

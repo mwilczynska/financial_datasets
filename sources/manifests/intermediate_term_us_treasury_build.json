@@ -3,11 +3,11 @@
   "asset_name": "Intermediate-Term U.S. Treasury / IEF-like Total Return",
   "source": "Federal Reserve nominal yield curve; Yahoo Finance chart API (VFITX and IEF adjusted close)",
   "build_timestamp_utc": "2026-07-23T02:33:18.408502+00:00",
-  "row_count": 14284,
-  "first_date": "1970-01-02",
+  "row_count": 14285,
+  "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/intermediate_term_us_treasury.csv",
-  "csv_sha256": "4347662d8cd495b81fd2e77c1c81d40ee22f7843511d7e7086cba9b875904d7f",
+  "csv_sha256": "3ab391a962d6f18d8f3e6f47795a01bd5fca5a0788389245b92145bfaa1dc3ee",
   "parquet_written": true,
   "quality_flags": [
     "model_fed_yield_curve_8pt5y_par_extrapolated_beyond_published_maturities",
@@ -54,6 +54,23 @@
         "model_fed_yield_curve_8pt5y_par_treasury_total_return"
       ],
       "rows_replaced": 5439,
+      "inputs": {
+        "fed_nominal_yield_curve": {
+          "mode": "cached",
+          "path": "sources/raw/intermediate_term_us_treasury_fed_nominal_yield_curve.csv",
+          "sha256": "027531562d98533a3dd3066dfc2e79ac6d78ae49d9c5bde0e178b893d4a2827f"
+        },
+        "mcculloch_kwon_zero_curves": {
+          "mode": "cached",
+          "path": "sources/raw/intermediate_term_us_treasury_mcculloch_kwon_zeroyld1.txt",
+          "sha256": "3f8a63f9c8132072221912a8dee1bbd2afe771bfe1e712ffc722b1acb822f0dc"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:16:21.412993+00:00",
+      "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
+      "returns_changed": 21,
       "inputs": {
         "fed_nominal_yield_curve": {
           "mode": "cached",

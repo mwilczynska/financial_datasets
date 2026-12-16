@@ -30,13 +30,13 @@ Currency exposure is intentionally unhedged.
 | Update script | `src/update_global_short_term_bonds.py` |
 | Test file | `tests/validation/test_global_short_term_bonds_contract.py` |
 
-Coverage starts on `1970-01-02`.
+Coverage starts on `1969-12-31`, a base observation; the first return is 1970-01-02.
 
 ## Source Chain
 
 | Segment | Dates | Source | Quality flag |
 |---|---|---|---|
-| Direct daily reconstruction | 1970-01-02 to 2009-01-29 | BIS daily FX + daily 2yr US/JP/UK + OECD MEI monthly 2yr-interpolated yields elsewhere; GDP-weighted; net of fee | `model_direct_daily_fx_2y_yield_global_short_govt_bond_unhedged_net_of_fee` |
+| Direct daily reconstruction | 1969-12-31 to 2009-01-29 | BIS daily FX + daily 2yr US/JP/UK + OECD MEI monthly 2yr-interpolated yields elsewhere; GDP-weighted; net of fee | `model_direct_daily_fx_2y_yield_global_short_govt_bond_unhedged_net_of_fee` |
 | Observed GDP-weighted blend | 2009-01-30 onward | `w_us`*SHY + `(1-w_us)`*mean(ISHG, BWZ), annually rebalanced | `observed_shy_ishg_bwz_gdp_weighted_short_govt_bond_unhedged_net_of_fee` |
 
 Daily 2yr bond-return sources for the three largest weights:

@@ -13,7 +13,7 @@ Treasury Bull 3X Shares (`TMF`) — extended back to 1970, long before TMF's 200
 
 - `Close` and `Adj Close` are **equal**: a synthetic daily-reset leveraged fund has no separate
   price index, so the single series is the total-return NAV level, normalized to 100 on
-  1970-01-02.
+  1969-12-31.
 - `Price Return` equals `Total Return`.
 - `Open`, `High`, `Low`, and `Volume` are blank (no reliable OHLCV for a model NAV).
 
@@ -34,7 +34,7 @@ This is a derived model, not observed TMF history before 2009, and must be flagg
 
 ## Coverage
 
-- First observation: `1970-01-02` (base level 100).
+- First observation: `1969-12-31` (base level 100); the first return is 1970-01-02.
 - Last observation: most recent TMF trading day from Yahoo.
 - Initial build snapshot (2026-06-15): 14,174 rows, 1970-01-02 to 2026-06-15. Synthetic rows 9,857; observed TMF
   rows 4,317. TMF inception 2009-04-16.
@@ -48,7 +48,7 @@ and build metadata for current dates and total row counts.
   column — TLT-like long-Treasury total return (Fed yield-curve 25-year par model before VUSTX,
   then VUSTX, then TLT).
 - **Financing benchmark** (`active`): Yahoo `^IRX` 13-week T-bill discount yield (percent),
-  daily from 1970-01-02.
+  daily from 1969-12-31.
 - **Observed ETF / calibration target** (`active_from_2009`): Yahoo `TMF` adjusted close.
 - **Parameter reference**: Direxion TMF prospectus (3x daily ICE 20+ Year objective; ~1.06% ER).
 
@@ -57,7 +57,7 @@ and build metadata for current dates and total row counts.
 For each underlying trading date `t` (from `LTT`):
 
 1. **Underlying total return** `u_t` = the `LTT` `Total Return` for `t`.
-2. **Synthetic daily-reset return** (1970-01-02 through and including TMF's first trading day):
+2. **Synthetic daily-reset return** (1969-12-31 through and including TMF's first trading day):
 
    ```
    financing_daily = (IRX_t/100 + spread) * days_t / 360
@@ -82,7 +82,7 @@ For each underlying trading date `t` (from `LTT`):
 
 | Flag | Segment |
 |---|---|
-| `model_3x_daily_reset_synthetic_from_ltt_total_return_minus_financing_and_fee` | 1970-01-02 → TMF inception day |
+| `model_3x_daily_reset_synthetic_from_ltt_total_return_minus_financing_and_fee` | 1969-12-31 → TMF inception day |
 | `observed_tmf_etf_adjusted_total_return` | day after TMF inception → present |
 
 ### Calibration
@@ -107,7 +107,7 @@ The ordinary update starts from the committed processed CSV, fetches a 14-calend
 `tests/validation/test_long_term_treasury_3x_contract.py`:
 
 - Scaffold paths, processed outputs, Yahoo schema.
-- Coverage starts 1970-01-02; dates unique and sorted.
+- Coverage starts 1969-12-31; dates unique and sorted.
 - Positive levels throughout; `Close == Adj Close`; `Price Return == Total Return`.
 - `Total Return` recomputes from `Adj Close`.
 - Segment flags present, sized, and exactly one synthetic→observed transition.

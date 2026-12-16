@@ -39,8 +39,9 @@ def blend_weights(spec: AssetSpec, year: int, available: tuple[str, ...], us_wei
         intl = tuple(fund for fund in ("ISHG", "BWZ") if fund in available)
         if "SHY" not in available or not intl:
             raise ValueError("GLSTBOND requires SHY and at least one international return leg")
-        last_year = max(key for key in us_weights if key <= year)
-        weight = us_weights[last_year]
+        known = [key for key in us_weights if key <= year]
+        # The 1969-12-31 base observation precedes the first weight year; it carries no return.
+        weight = us_weights[max(known) if known else min(us_weights)]
         return {"SHY": weight, **{fund: (1 - weight) / len(intl) for fund in intl}}
     return {spec.funds[0]: D(1)}
 

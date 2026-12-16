@@ -9,12 +9,12 @@
       "sha256": "387e3d69ce4eb0cf856c87ec6b5d546664c981be03cf66f4969a6f0935298e8b"
     },
     "data/processed/distributions/asset_cash_events.csv": {
-      "row_count": 21056,
-      "sha256": "3b7f349568f1c19d405f524ae28233fdcd45a39fda75857ca3eddf4edc94361c"
+      "row_count": 21057,
+      "sha256": "27cfca17e00ad33cc8d588130fd24c0017959a3e2782e677953d609331f54a3b"
     },
     "data/processed/distributions/asset_cash_events.parquet": {
-      "row_count": 21056,
-      "sha256": "f004f6a452cc1df92e4d920b7d08dec7ff05cc7bed9c5269e41fe2595c5bcc3c"
+      "row_count": 21057,
+      "sha256": "61784797c4b1ce4d44c3edeeb76cf58a6ff09d06874762ad7a0c77443c8e6d84"
     },
     "data/processed/distributions/broad_commodities.csv": {
       "row_count": 14282,
@@ -57,44 +57,44 @@
       "sha256": "1fd727a2b5acf0f103ae204bf2a5698642515e48370ec57b7b3b3fccc92e0c89"
     },
     "data/processed/distributions/global_bonds.csv": {
-      "row_count": 14359,
-      "sha256": "5360d5475e54a2b524f3b1b9422ac2a06653e4941036cee6a57d97d61d0d5701"
+      "row_count": 14360,
+      "sha256": "0113ad6b8be32ec2cb91ba0b6f2fa8078213432f27f8dc855eaa008b948b2bc9"
     },
     "data/processed/distributions/global_bonds.parquet": {
-      "row_count": 14359,
-      "sha256": "2cb70fc42990676802c21a9a19143f03b9a5a5e3eb2fdd9640f6e2a0fa35048a"
+      "row_count": 14360,
+      "sha256": "6901a70ef4ded356caf7560c3b2531a88a16a2dcb7ed568fb72415d8768d5d6a"
     },
     "data/processed/distributions/global_bonds_2x.csv": {
-      "row_count": 14359,
-      "sha256": "285dfa278db68957b35d732c50a7a72fdc5589d4546aa422e86a17b4b412f912"
+      "row_count": 14360,
+      "sha256": "ff1caee67ed863c546c0ec6e1161f070c799981cb4658bb4f45de1169ba67638"
     },
     "data/processed/distributions/global_bonds_2x.parquet": {
-      "row_count": 14359,
-      "sha256": "535ed54c92ee9109e37bd7d0946753ef49d666f55e6be29412b32318a9fadaef"
+      "row_count": 14360,
+      "sha256": "0daf64db324db813eb56ad12dd608db52092f22767f777f273604bd0dd146056"
     },
     "data/processed/distributions/global_short_term_bonds.csv": {
-      "row_count": 14359,
-      "sha256": "1ec68647e024b84f21b4a6fb0b5a8e01eaf26b38df31ca8b47bd4eef36b4310c"
+      "row_count": 14360,
+      "sha256": "917b1367365fec921e6885328301b09dee8d751e5cb2760df6578a2a90072c3a"
     },
     "data/processed/distributions/global_short_term_bonds.parquet": {
-      "row_count": 14359,
-      "sha256": "f71785185aebb9f0254117a5a629e85077643510849cc410c0e7c962538cf6c2"
+      "row_count": 14360,
+      "sha256": "308fbd45d4a0c24c133db83f8443b191741cf4505f0ebd39d018784881fef8a9"
     },
     "data/processed/distributions/global_stocks.csv": {
-      "row_count": 14519,
-      "sha256": "c48d9f3f477e8396f1cd8670b72bb8376870189076561d06131ffeb1d677f5d9"
+      "row_count": 14520,
+      "sha256": "c8233f01e94501430c34f636895352960d31a080d7fe8bda614743111391e40a"
     },
     "data/processed/distributions/global_stocks.parquet": {
-      "row_count": 14519,
-      "sha256": "db3c42fedfe11af24e1de67b5cf1b3f9fd4fc6e0188f9d7b42eb57644f34bcb4"
+      "row_count": 14520,
+      "sha256": "ff826a66582c98178d0541c1d891e8d236fe3a859aa8a35ad43ee070c889d484"
     },
     "data/processed/distributions/global_stocks_2x.csv": {
-      "row_count": 14519,
-      "sha256": "42cff314e9c96749715e73b8fd63a4c29b92eb2b719764b24036667225de8ebc"
+      "row_count": 14520,
+      "sha256": "c08b38f2d3dd28e3248bffd4d53762e66d1bbc89d0c1b21c5b92c09ab928ebf3"
     },
     "data/processed/distributions/global_stocks_2x.parquet": {
-      "row_count": 14519,
-      "sha256": "0fa5c0f17f6ca0ef8384599a8526909eb458aebea90b351d83d2bc7b6a146abb"
+      "row_count": 14520,
+      "sha256": "0593d212c60b5ac30326efda56091140bfc1b57d5cfa1332acc296ff21ed5d5b"
     },
     "data/processed/distributions/gold.csv": {
       "row_count": 14323,
@@ -113,95 +113,95 @@
       "sha256": "04fb3ba26ea92a5802395291fcde05f7b3c511ae7d5e6124290bd8cb740574ed"
     },
     "data/processed/distributions/intermediate_term_us_treasury.csv": {
-      "row_count": 14284,
-      "sha256": "6238bc9e6264345c103134024ecbed26e87d7f9b9a711971eef2682f6be6a6cc"
+      "row_count": 14285,
+      "sha256": "892d969136ecc283835f38dda2965444424899fe07818abdf49f38b229c80347"
     },
     "data/processed/distributions/intermediate_term_us_treasury.parquet": {
-      "row_count": 14284,
-      "sha256": "fd7740e09ab591b6b39a4831de50ec1df21fa2e0b833601d0b2e4af4a3fe215e"
+      "row_count": 14285,
+      "sha256": "0d16a11c27f29eada2a7ed7dc7a3510a85ab39e3d6bcaf7de04d4777ba9171d0"
     },
     "data/processed/distributions/intermediate_term_us_treasury_2x.csv": {
-      "row_count": 14284,
-      "sha256": "431e55f27fa966cb675ba2ae31d8deca8f1906ef03143b73f2bfbd630f6e1fc6"
+      "row_count": 14285,
+      "sha256": "c5c0d2fb6ce3be0a9de0941ed267d97bfe3aa0ed5c2d7f01f970c547de92c18f"
     },
     "data/processed/distributions/intermediate_term_us_treasury_2x.parquet": {
-      "row_count": 14284,
-      "sha256": "f96c0ff2f3be18146cfcaecbee83606936070f3f10677a921f9d12aaad99e08e"
+      "row_count": 14285,
+      "sha256": "fe68577c4ae2ebe1dede5e571a5e7c816b4f22e7a6a64a9f3b83ad2a10b2ede8"
     },
     "data/processed/distributions/intermediate_term_us_treasury_3x.csv": {
-      "row_count": 14284,
-      "sha256": "7ff44f792e5c5852f36cb7f89b4e3c1fb072c5ac3af7cc17d67d6ec2a895f4b8"
+      "row_count": 14285,
+      "sha256": "e4ebb9f7c9fcca98d398a52f0eee0e76f9c46f7601b897e2a5d91d6ad24502f3"
     },
     "data/processed/distributions/intermediate_term_us_treasury_3x.parquet": {
-      "row_count": 14284,
-      "sha256": "6f0be6b59918d7c9b4d926f44e124b9d638c287ce9adc72f30ed1413c06d7e51"
+      "row_count": 14285,
+      "sha256": "c1b1632f1bc5be907ccea946e2418f8b10543b8d075fe81b0b130391b64b830e"
     },
     "data/processed/distributions/long_term_us_treasury.csv": {
-      "row_count": 14300,
-      "sha256": "634b34723f7947eb8019667d36087daaf19e1ca1f65f1adf9697bd16b147792b"
+      "row_count": 14301,
+      "sha256": "bc43df5a38f8e9181bc996223c61299aaecb5cbf9e4eeac73290daef53b2f5e4"
     },
     "data/processed/distributions/long_term_us_treasury.parquet": {
-      "row_count": 14300,
-      "sha256": "a175b21a50db5528b3f884c0ef023c55365de3f9137a5713c05798e2d144e015"
+      "row_count": 14301,
+      "sha256": "ee5881f60c2cbee814d6e4dd7f6d278880274d9ed1d7fd169e4a325252ee97cc"
     },
     "data/processed/distributions/long_term_us_treasury_2x.csv": {
-      "row_count": 14300,
-      "sha256": "3a15a700d93f7e45d42c95269f30d2e8e596d1bb0e20bf757253ab9d253dcfed"
+      "row_count": 14301,
+      "sha256": "c20bddd365f118bd535d6791fa5c50c5b024790cf75645159aefc5fe79c02c00"
     },
     "data/processed/distributions/long_term_us_treasury_2x.parquet": {
-      "row_count": 14300,
-      "sha256": "e753e6db61bad5c0ac910d2ccfd26f138fa2ce8a476d3aaaece92d13b328ddbc"
+      "row_count": 14301,
+      "sha256": "21d6ee85592d38b098400372c4fb936e28e2556505204214f4af259c8ffdca8a"
     },
     "data/processed/distributions/long_term_us_treasury_3x.csv": {
-      "row_count": 14300,
-      "sha256": "b95be75c285a44dd94f7128cda1e402c2768f6e92db8191e55f7435ec3e94a2d"
+      "row_count": 14301,
+      "sha256": "c19601c01ce4851df43a017bc2c27eed69ccb0fed8b417699edddc1ea2fe710f"
     },
     "data/processed/distributions/long_term_us_treasury_3x.parquet": {
-      "row_count": 14300,
-      "sha256": "07d896e11c6b9706552e57de71cf5e2ecb044e46c2d3ea6f55bd9a5f8dcdf487"
+      "row_count": 14301,
+      "sha256": "1be21faadd875f02246224e243fa94e7041ab0e42ef8817377d0841ba48cfce5"
     },
     "data/processed/distributions/model_parameters.json": {
       "sha256": "5d6a25ec78822863d0bf5f3c8439f50698aeedaa5f8c03c778dcc5a857558d37"
     },
     "data/processed/distributions/short_term_us_treasury.csv": {
-      "row_count": 14284,
-      "sha256": "dd03f7bd4dd7f37a8ba6b2d0719d0620484a9af3ad7a043eaa66c4adb32d12cb"
+      "row_count": 14285,
+      "sha256": "937ea96323a7f3a06c1642b4ed414224e2c7befcc106eedff0582df1fa9e27d4"
     },
     "data/processed/distributions/short_term_us_treasury.parquet": {
-      "row_count": 14284,
-      "sha256": "f83dfb65512549b85b2f5f2613a884ded09576b8d2dc0d61b9df8297ee68e908"
+      "row_count": 14285,
+      "sha256": "e49fc1ade7015fd2e13277e47084d3a9dcc566b4cb929bf20546c10676e18002"
     },
     "data/processed/distributions/short_term_us_treasury_2x.csv": {
-      "row_count": 14284,
-      "sha256": "20ce55dc4a924f2db5aa3692ae4060c56237e739fd502b52326c7ecb932f8c7f"
+      "row_count": 14285,
+      "sha256": "fa6695718f9bc2ed5b511d71c87f044576b317970a268405d1d95d36e65943bf"
     },
     "data/processed/distributions/short_term_us_treasury_2x.parquet": {
-      "row_count": 14284,
-      "sha256": "e2f737a8a38da57f92baa6ea2f4407e405fc9a2f23fb943e934f079773d9ffd7"
+      "row_count": 14285,
+      "sha256": "28ff082b4127e226fc600cfb40e0c89a6d1b8ea576c5e417fa91860c4acb0e0c"
     },
     "data/processed/distributions/us_large_cap_2x_sp500.csv": {
-      "row_count": 14360,
-      "sha256": "2274fdb0195976fe381c3410b2abdde597ab5843402073c4d908312370a8e387"
+      "row_count": 14361,
+      "sha256": "35878fe528dc394ab89f913c6976f5ca10e08f1f5e97ccdc67daeba02e47c26a"
     },
     "data/processed/distributions/us_large_cap_2x_sp500.parquet": {
-      "row_count": 14360,
-      "sha256": "e670b232b99f90b990a6fef24bb16c1c2e81b8aebadffa0138d90de660851038"
+      "row_count": 14361,
+      "sha256": "699ea077faf98fa16f4ec6ce05c4e4adeca18c470b6a56f411778b3a94eebf9f"
     },
     "data/processed/distributions/us_large_cap_3x_sp500.csv": {
-      "row_count": 14360,
-      "sha256": "391cedb2405fd4a08d33159a392a1552d6534029e89a2652705c075b92630617"
+      "row_count": 14361,
+      "sha256": "fa6598da37b5300b43aea35811255c84513533297d34acf4d786eb9e372d3320"
     },
     "data/processed/distributions/us_large_cap_3x_sp500.parquet": {
-      "row_count": 14360,
-      "sha256": "aa45d1622ff584c091082b8294d63904860869a738a1731b10a8144b1ce9fea8"
+      "row_count": 14361,
+      "sha256": "5e155abceb0f553e39f8dee2a3f1937be57194a743877416a62ef387964ed7e2"
     },
     "data/processed/distributions/us_large_cap_sp500.csv": {
-      "row_count": 14360,
-      "sha256": "545e2d90b79923c4a2cd047fb0496b7d80eca8a89f42e2350590fac60887b30a"
+      "row_count": 14361,
+      "sha256": "f221cd25e03bb010b556c5ab3da7bdf20e5648f16302fb86c107595ea181ddf2"
     },
     "data/processed/distributions/us_large_cap_sp500.parquet": {
-      "row_count": 14360,
-      "sha256": "06c71f3e5869c731494cd11ddd7b3808905c00ace9c6af51eba3cc713f4ebdef"
+      "row_count": 14361,
+      "sha256": "7ec2911599cb1580730231357be11fbeea8e39acd6ac7d1a7569ac282fda8367"
     }
   },
   "audit": {
@@ -228,18 +228,18 @@
       },
       "GLBOND": {
         "basis_counts": {
-          "modeled": 9536,
+          "modeled": 9537,
           "observed": 4823
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
           "modeled_current_fund_income_state": 20,
           "modeled_current_fund_income_state;modeled_no_scheduled_payout": 8,
           "modeled_current_fund_income_state_extrapolated": 380,
           "modeled_current_fund_income_state_extrapolated;modeled_no_scheduled_payout": 98,
-          "modeled_no_scheduled_payout": 9030,
+          "modeled_no_scheduled_payout": 9031,
           "observed_issuer": 101,
           "observed_issuer;observed_issuer_vendor_conflict": 3,
           "observed_issuer;observed_no_vendor_cash_event": 32,
@@ -250,33 +250,33 @@
           "observed_no_vendor_cash_event": 4578,
           "observed_no_vendor_cash_event;observed_vendor_rounded": 53
         },
-        "row_count": 14359,
+        "row_count": 14360,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "GLBOND2X": {
         "basis_counts": {
-          "modeled": 14359
+          "modeled": 14360
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
           "modeled_current_fund_income_state": 91,
           "modeled_current_fund_income_state_extrapolated": 136,
-          "modeled_no_scheduled_payout": 14132
+          "modeled_no_scheduled_payout": 14133
         },
-        "row_count": 14359,
+        "row_count": 14360,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "GLSTBOND": {
         "basis_counts": {
-          "modeled": 9864,
+          "modeled": 9865,
           "observed": 4495
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
           "modeled_current_fund_income_state;modeled_no_scheduled_payout": 7,
@@ -285,51 +285,51 @@
           "modeled_current_fund_income_state_extrapolated;modeled_no_scheduled_payout": 48,
           "modeled_current_fund_income_state_extrapolated;modeled_no_scheduled_payout;modeled_treasury_income_calendar": 82,
           "modeled_current_fund_income_state_extrapolated;modeled_treasury_income_calendar": 326,
-          "modeled_no_scheduled_payout": 9341,
+          "modeled_no_scheduled_payout": 9342,
           "observed_issuer": 13,
           "observed_issuer;observed_issuer_vendor_conflict": 1,
           "observed_issuer;observed_no_vendor_cash_event": 214,
           "observed_issuer;observed_no_vendor_cash_event;observed_vendor_rounded": 1,
           "observed_no_vendor_cash_event": 4266
         },
-        "row_count": 14359,
+        "row_count": 14360,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "GLSTOCK": {
         "basis_counts": {
-          "modeled": 9874,
+          "modeled": 9875,
           "observed": 4645
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_no_scheduled_payout": 9720,
+          "modeled_no_scheduled_payout": 9721,
           "modeled_vt_scaled_index_income": 154,
           "observed_issuer": 40,
           "observed_no_vendor_cash_event": 4584,
           "observed_vendor_rounded": 21
         },
-        "row_count": 14519,
+        "row_count": 14520,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "GLSTOCK2X": {
         "basis_counts": {
-          "modeled": 14326,
+          "modeled": 14327,
           "observed": 193
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
           "modeled_current_fund_income_state": 96,
           "modeled_current_fund_income_state_extrapolated": 128,
-          "modeled_no_scheduled_payout": 14102,
+          "modeled_no_scheduled_payout": 14103,
           "observed_no_vendor_cash_event": 193
         },
-        "row_count": 14519,
+        "row_count": 14520,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
@@ -367,215 +367,215 @@
       },
       "ITT": {
         "basis_counts": {
-          "modeled": 8151,
+          "modeled": 8152,
           "observed": 6133
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_no_scheduled_payout": 7761,
+          "modeled_no_scheduled_payout": 7762,
           "modeled_treasury_income_calendar": 390,
           "observed_issuer": 287,
           "observed_issuer_vendor_conflict": 5,
           "observed_no_vendor_cash_event": 5840,
           "observed_vendor_rounded": 1
         },
-        "row_count": 14284,
+        "row_count": 14285,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "ITT2X": {
         "basis_counts": {
-          "modeled": 10042,
+          "modeled": 10043,
           "observed": 4242
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
           "modeled_current_fund_income_state": 24,
           "modeled_current_fund_income_state_extrapolated": 136,
-          "modeled_no_scheduled_payout": 9882,
+          "modeled_no_scheduled_payout": 9883,
           "observed_issuer": 48,
           "observed_no_vendor_cash_event": 4191,
           "observed_vendor_rounded": 3
         },
-        "row_count": 14284,
+        "row_count": 14285,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "ITT3X": {
         "basis_counts": {
-          "modeled": 9841,
+          "modeled": 9842,
           "observed": 4443
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
           "modeled_current_fund_income_state": 21,
           "modeled_current_fund_income_state_extrapolated": 136,
-          "modeled_no_scheduled_payout": 9684,
+          "modeled_no_scheduled_payout": 9685,
           "observed_no_vendor_cash_event": 4403,
           "observed_primary_transcribed": 5,
           "observed_vendor_rounded": 35
         },
-        "row_count": 14284,
+        "row_count": 14285,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "LTT": {
         "basis_counts": {
-          "modeled": 8167,
+          "modeled": 8168,
           "observed": 6133
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_no_scheduled_payout": 7777,
+          "modeled_no_scheduled_payout": 7778,
           "modeled_treasury_income_calendar": 390,
           "observed_issuer": 292,
           "observed_no_vendor_cash_event": 5841
         },
-        "row_count": 14300,
+        "row_count": 14301,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "LTT2X": {
         "basis_counts": {
-          "modeled": 10050,
+          "modeled": 10051,
           "observed": 4250
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
           "modeled_current_fund_income_state": 24,
           "modeled_current_fund_income_state_extrapolated": 136,
-          "modeled_no_scheduled_payout": 9890,
+          "modeled_no_scheduled_payout": 9891,
           "observed_issuer": 36,
           "observed_issuer_vendor_conflict": 6,
           "observed_no_vendor_cash_event": 4201,
           "observed_vendor_rounded": 7
         },
-        "row_count": 14300,
+        "row_count": 14301,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "LTT3X": {
         "basis_counts": {
-          "modeled": 9857,
+          "modeled": 9858,
           "observed": 4443
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
           "modeled_current_fund_income_state": 21,
           "modeled_current_fund_income_state_extrapolated": 136,
-          "modeled_no_scheduled_payout": 9700,
+          "modeled_no_scheduled_payout": 9701,
           "observed_no_vendor_cash_event": 4393,
           "observed_primary_transcribed": 4,
           "observed_vendor_rounded": 46
         },
-        "row_count": 14300,
+        "row_count": 14301,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "STT": {
         "basis_counts": {
-          "modeled": 8151,
+          "modeled": 8152,
           "observed": 6133
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_no_scheduled_payout": 7761,
+          "modeled_no_scheduled_payout": 7762,
           "modeled_treasury_income_calendar": 390,
           "observed_issuer": 291,
           "observed_issuer_vendor_conflict": 1,
           "observed_no_vendor_cash_event": 5840,
           "observed_vendor_rounded": 1
         },
-        "row_count": 14284,
+        "row_count": 14285,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "STT2X": {
         "basis_counts": {
-          "modeled": 14284
+          "modeled": 14285
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
           "modeled_current_fund_income_state": 91,
           "modeled_current_fund_income_state_extrapolated": 136,
-          "modeled_no_scheduled_payout": 14057
+          "modeled_no_scheduled_payout": 14058
         },
-        "row_count": 14284,
+        "row_count": 14285,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "USLCAP": {
         "basis_counts": {
           "inferred": 9065,
-          "modeled": 5295
+          "modeled": 5296
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
           "inferred_index_rounding_reconciled": 5782,
           "inferred_index_rounding_zero": 617,
           "inferred_matching_index_dividend": 2666,
           "modeled_index_anomaly_month": 726,
-          "modeled_index_benchmark_mismatch": 4569
+          "modeled_index_benchmark_mismatch": 4570
         },
-        "row_count": 14360,
+        "row_count": 14361,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "USLCAP2X": {
         "basis_counts": {
-          "modeled": 9208,
+          "modeled": 9209,
           "observed": 5152
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
           "modeled_current_fund_income_state": 17,
           "modeled_current_fund_income_state_extrapolated": 128,
-          "modeled_no_scheduled_payout": 9063,
+          "modeled_no_scheduled_payout": 9064,
           "observed_issuer": 46,
           "observed_no_vendor_cash_event": 5081,
           "observed_vendor_rounded": 25
         },
-        "row_count": 14360,
+        "row_count": 14361,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "USLCAP3X": {
         "basis_counts": {
-          "modeled": 9966,
+          "modeled": 9967,
           "observed": 4394
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
           "modeled_current_fund_income_state": 22,
           "modeled_current_fund_income_state_extrapolated": 136,
-          "modeled_no_scheduled_payout": 9808,
+          "modeled_no_scheduled_payout": 9809,
           "observed_issuer": 39,
           "observed_no_vendor_cash_event": 4347,
           "observed_vendor_rounded": 8
         },
-        "row_count": 14360,
+        "row_count": 14361,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       }
@@ -2675,24 +2675,24 @@
   },
   "input_return_sha256": {
     "broad_commodities": "8ec155959ea2464c668b0fc7555dc327144e33eaada7360b74ec85058eb4b47b",
-    "global_bonds": "1660adcbc090a783145d19bf3fb31b763847d31d48271d7f20f602ea35e59cf1",
-    "global_bonds_2x": "35aedd106f9d2325e2a19b66c32d3dc4e705131e478b2de73676dbb671710e02",
-    "global_short_term_bonds": "63ed49963a9b2c1b14dce3b826473e185479e2d6ba79d67eaab52d69ffb28902",
-    "global_stocks": "518bab3555f6581f76ac4b651775760040297cd4b82eb98923512ed50cef279f",
-    "global_stocks_2x": "414164a6e2cf82765a579775d32315bd8dc87a61a734639027a15d5d7341f90c",
+    "global_bonds": "227f81dbd8ce1fef97bd9bbc5e192086d124d1355b58bdb7e61b9500fc608060",
+    "global_bonds_2x": "67e05bb2797403c1b7161184df94e4042cc142f122e905a081eedacc76653cb0",
+    "global_short_term_bonds": "013ee113f54803db04def651d3c84cf65f4ebde1c3f16977fe4b275ff69c05df",
+    "global_stocks": "eae2eb2c12611ee9ebfa1410bd70f08057329acab1d960a8c2ac4de455ef9c22",
+    "global_stocks_2x": "c3c5955f25c78ab6ff5ab8624f6fd5e014150a23ad40543f8f40a11c169a141c",
     "gold": "b8daec67b6c2b9113408371d2289dd106bb24c7c631107af4bfd59fa07da4612",
     "gold_2x": "5737b8c6bc2e8da401abb80f9682d98be982e1f41fd33f7e50e4fb75212517b5",
-    "intermediate_term_us_treasury": "4347662d8cd495b81fd2e77c1c81d40ee22f7843511d7e7086cba9b875904d7f",
-    "intermediate_term_us_treasury_2x": "78a2e73205156bf0f2b359c37f381b26c54a160df4ed95a68c2b6f326232759e",
-    "intermediate_term_us_treasury_3x": "423bb1a377b01575c31134f9f3157f1b4fc2541123a5fcf1381ca8b6a9ea0c3c",
-    "long_term_us_treasury": "636f7eed3b4bfcbb7c3997bdf6abaed58974fad77fd17a8445037e5b7c00646d",
-    "long_term_us_treasury_2x": "7a824f489d80bfdceb49dca923113609aeca72cf07a096cfe475c4b4adeee433",
-    "long_term_us_treasury_3x": "bc9bcd0ccf9ab7cdde1ccf192567dd89b59f9c2b07de18539c14b0f79c9c30e4",
-    "short_term_us_treasury": "a7ff659da113b9f76fd5904ae5942303d3b802829676f6e47dad819c7f7bcab5",
-    "short_term_us_treasury_2x": "907765b8868180a11dbfe9ccc876c8115093576045d24b12287ca508e6d9d409",
-    "us_large_cap_2x_sp500": "f3982fbd67f4d6f28dc28a2a50f2b476f2115ec7049c9766a82c19e19dcbc76d",
-    "us_large_cap_3x_sp500": "c0296be985dd6b92a41adfaf86a3e81c288b1c0023f535d0dba302945d2aac80",
-    "us_large_cap_sp500": "dbd31f6d8548ec88aa7215735ad99d088ca5429ea1ec1f3b04218d60661359c9"
+    "intermediate_term_us_treasury": "3ab391a962d6f18d8f3e6f47795a01bd5fca5a0788389245b92145bfaa1dc3ee",
+    "intermediate_term_us_treasury_2x": "19ef462bac042b8ef812b6099b4ed0e6e07b92b8322a9487bfc8ce6714c8a5b5",
+    "intermediate_term_us_treasury_3x": "af4a2013ad6a5519788eb8f1b8e9d9a8bf3e366c409e5451a651a8c9eac08509",
+    "long_term_us_treasury": "320490a225591083ff74f045130ee3d58608d6be2fd8ce471f0873bf406d5b01",
+    "long_term_us_treasury_2x": "cf9157bc9f2a28dc9c6c048bb79568242b2de57fad5a6fafd8325a1414f5bdc1",
+    "long_term_us_treasury_3x": "1f745d883fced05cb4513598da90ca03b714fc7550b8e264fac8835dfb86d44a",
+    "short_term_us_treasury": "a1e5a3389a4aac431911f48813d723a49eee75958492e15292b559c70a7d47b6",
+    "short_term_us_treasury_2x": "a06cb38bfff450c45f4235cf50b25721953a68f99fd34e783b6b57b24af9a67d",
+    "us_large_cap_2x_sp500": "4eb3f781577a2a85358e7c1a08bc98ee32faec5341c9e5ac5cde473c4dce1404",
+    "us_large_cap_3x_sp500": "855fcf3f61c502cb4311f09672a011a967f0881025ce7f6f13b49762ed906ca6",
+    "us_large_cap_sp500": "1276e268862279ba2efe0cb7a217c68c05d2abfa9fc017e2642956bd02766492"
   },
   "last_full_source_check": "2026-12-01",
   "latest_sources": {

@@ -14,7 +14,7 @@ Reference fund: **ProShares Ultra S&P500**.
 - Objective/index: S&P 500.
 - Expense ratio used: **0.84%** (net; gross 0.88%).
 - Fund inception: 2006-06-19.
-- `Close` and `Adj Close` are equal: the single series is the total-return NAV level, 100 on 1970-01-02.
+- `Close` and `Adj Close` are equal: the single series is the total-return NAV level, 100 on 1969-12-31.
 - `Price Return` equals `Total Return`. `Open`, `High`, `Low` and `Volume` are blank.
 
 ## Output files
@@ -32,7 +32,7 @@ Reference fund: **ProShares Ultra S&P500**.
 
 ## Coverage
 
-- First observation: `1970-01-02` (base level 100).
+- First observation: `1969-12-31` (base level 100); the first return is 1970-01-02.
 - Last observation: the latest `USLCAP` date. The README table and build metadata give current dates and row counts.
 - Initial build snapshot (2026-10-31, data through 2026-10-27): 14,327 rows; 9,208 synthetic, 5,119 observed SSO.
 
@@ -59,7 +59,7 @@ level_t = level_(t-1) * (1 + lev_ret_t)      # starts at 100
 
 | Flag | Segment |
 |---|---|
-| `model_2x_daily_reset_synthetic_from_uslcap_total_return_minus_financing_and_sso_fee` | 1970-01-02 through SSO's first trading day (2006-06-21) |
+| `model_2x_daily_reset_synthetic_from_uslcap_total_return_minus_financing_and_sso_fee` | 1969-12-31 through SSO's first trading day (2006-06-21) |
 | `observed_sso_etf_adjusted_total_return` | SSO trading days after its first trading day |
 
 ### Calibration

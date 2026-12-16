@@ -32,18 +32,18 @@ To convert a USD asset level to AUD, divide by `AUDUSD` on the same date (see th
 | Update scripts | `src/update_fx_aud_usd.py`, `update_fx_eur_usd.py`, `update_fx_gbp_usd.py` |
 | Test files | `tests/validation/test_fx_rates_contract.py`, `tests/automation/test_fx_rates.py` |
 
-Coverage starts on `1970-01-02`. Rows exist only on days the source published a rate, so the calendar follows BIS observation days before 1999 and ECB (TARGET) business days afterward. It is not the U.S. trading calendar and no rate is carried forward across holidays.
+Coverage starts on `1969-12-31`, a base observation; the first return is 1970-01-02. Rows exist only on days the source published a rate, so the calendar follows BIS observation days before 1999 and ECB (TARGET) business days afterward. It is not the U.S. trading calendar and no rate is carried forward across holidays.
 
 ## Segments
 
 | Pair | Period | Source | Quality flag |
 |---|---|---|---|
-| AUDUSD | 1970-01-02 to 1970-12-31 | Modeled from BIS daily GBP per USD and the sterling peg | `model_sterling_peg_cross_from_bis_gbp_usd` |
+| AUDUSD | 1969-12-31 to 1970-12-31 | Modeled from BIS daily GBP per USD and the sterling peg | `model_sterling_peg_cross_from_bis_gbp_usd` |
 | AUDUSD | 1971-01-04 to 1998-12-31 | BIS `WS_XRU` `D.AU.AUD.A`, inverted | `observed_bis_daily_aud_usd` |
 | AUDUSD | 1999-01-04 onward | ECB reference rates, USD/EUR divided by AUD/EUR | `observed_ecb_reference_rate_cross_aud_usd` |
-| EURUSD | 1970-01-02 to 1998-12-31 | BIS `WS_XRU` `D.DE.EUR.A`, inverted (Deutsche Mark at 1.95583 DEM per EUR) | `proxy_bis_deutsche_mark_at_fixed_euro_conversion_rate` |
+| EURUSD | 1969-12-31 to 1998-12-31 | BIS `WS_XRU` `D.DE.EUR.A`, inverted (Deutsche Mark at 1.95583 DEM per EUR) | `proxy_bis_deutsche_mark_at_fixed_euro_conversion_rate` |
 | EURUSD | 1999-01-04 onward | ECB USD/EUR reference rate as published | `observed_ecb_reference_rate_eur_usd` |
-| GBPUSD | 1970-01-02 to 1998-12-31 | BIS `WS_XRU` `D.GB.GBP.A`, inverted | `observed_bis_daily_gbp_usd` |
+| GBPUSD | 1969-12-31 to 1998-12-31 | BIS `WS_XRU` `D.GB.GBP.A`, inverted | `observed_bis_daily_gbp_usd` |
 | GBPUSD | 1999-01-04 onward | ECB reference rates, USD/EUR divided by GBP/EUR | `observed_ecb_reference_rate_cross_gbp_usd` |
 
 ## Production Sources
@@ -57,10 +57,10 @@ BIS states that the ECB is its primary source of recent daily data and that it r
 
 1. Fetch the BIS series for 1969-12-01 to 1999-12-31 in three decade-long requests and cache the combined CSV under `sources/raw/`. Single long requests have arrived truncated; each chunk must start and end within ten days of its requested range. Days BIS marks `NaN` are dropped.
 2. Fetch the ECB history file and compute USD per unit: the USD rate itself for EUR, and the USD rate divided by the currency's rate for AUD and GBP. A day on which either leg is `N/A` produces no row.
-3. For 1970-01-02 through 1998-12-31, take the inverse of the BIS rate.
+3. For 1969-12-31 through 1998-12-31, take the inverse of the BIS rate.
 4. **AUD in 1970 (modeled).** BIS has no daily AUD observation before 1971-01-04. The Australian dollar was pegged to sterling until December 1971, so USD per AUD is the observed daily BIS sterling rate divided by a fixed AUD-per-GBP ratio. The ratio is the median of the observed daily AUD/GBP ratio from 1971-01-04 to 1971-06-30 (2.1514; the 125 daily ratios in that window range from 2.1512 to 2.1550, and the builder rejects a spread above 0.3%). The 251 modeled rows therefore have exactly the daily returns of GBPUSD and lie between USD 1.107 and USD 1.120 per AUD.
 5. Append the ECB series from 1999-01-04.
-6. Check the 1999 BIS/ECB overlap (at least 200 days, relative difference at most 1e-5), reject any daily move above 25%, and require sorted unique dates starting on 1970-01-02.
+6. Check the 1999 BIS/ECB overlap (at least 200 days, relative difference at most 1e-5), reject any daily move above 25%, and require sorted unique dates starting on 1969-12-31.
 7. Set `Adj Close` equal to `Close` and compute returns from the stored ten-decimal levels.
 
 ## Update Method
@@ -73,7 +73,7 @@ The ordinary update starts from the committed processed CSV and reads only the E
 
 ## Tests
 
-`tests/validation/test_fx_rates_contract.py` checks, for each pair: schema, the 1970-01-02 start, sorted unique weekday dates with no gap above ten days and at least 240 rows in every complete year, spot-only columns, level bounds, return arithmetic, the segment flags above (251 modeled rows for AUD, none elsewhere), quote direction against dated events (the November 1976 and March 1983 AUD devaluations, the Plaza Accord, the November 1978 dollar rescue, the 2016 EU referendum and the 1992 ERM exit), splice continuity at 1971-01-04 and 1999-01-04, that modeled 1970 AUD returns equal GBPUSD returns, and CSV/Parquet/metadata agreement.
+`tests/validation/test_fx_rates_contract.py` checks, for each pair: schema, the 1969-12-31 start, sorted unique weekday dates with no gap above ten days and at least 240 rows in every complete year, spot-only columns, level bounds, return arithmetic, the segment flags above (251 modeled rows for AUD, none elsewhere), quote direction against dated events (the November 1976 and March 1983 AUD devaluations, the Plaza Accord, the November 1978 dollar rescue, the 2016 EU referendum and the 1992 ERM exit), splice continuity at 1971-01-04 and 1999-01-04, that modeled 1970 AUD returns equal GBPUSD returns, and CSV/Parquet/metadata agreement.
 
 `tests/automation/test_fx_rates.py` checks ECB parsing and crosses, catch-up and repeat-run stability, the publication gate, fail-closed behavior, an in-window revision, and the 1970 peg model and splice check on synthetic inputs.
 

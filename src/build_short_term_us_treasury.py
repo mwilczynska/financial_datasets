@@ -24,7 +24,8 @@ except ImportError:  # direct script execution
 
 ASSET_ID = "short_term_us_treasury"
 ASSET_NAME = "Short-Term U.S. Treasury / SHY-like Total Return"
-START_DATE = date(1970, 1, 1)
+# Base observation: the last trading day of 1969, so the 1970-01-02 return is captured.
+START_DATE = date(1969, 12, 31)
 FED_NOMINAL_YIELD_CURVE_URL = "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv"
 # 2-year maturity approximates the midpoint of the SHY 1-3 year target maturity band.
 SYNTHETIC_MATURITY_YEARS = 2.0
@@ -127,7 +128,7 @@ def chart_rows(payload: dict) -> list[dict[str, float | int | str]]:
             continue
         rows.append(
             {
-                "Date": datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat(),
+                "Date": (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat(),
                 "Close": float(close),
                 "Adj Close": float(adjusted),
                 "Volume": quote.get("volume", [None])[index],
@@ -364,7 +365,7 @@ def load_fed_curve(raw_dir: Path, refresh: bool = False) -> tuple[str, str, Path
         lambda path, value: path.write_text(value, encoding="utf-8"),
         lambda value: validate_dated_rows(
             parse_fed_yield_curve_csv(value, date(1991, 10, 28)),
-            "1970-01-02", "1991-10-28", 5000, value_columns=(),
+            "1969-12-31", "1991-10-28", 5000, value_columns=(),
         ),
         fetch_fed_nominal_yield_curve,
         refresh=refresh,

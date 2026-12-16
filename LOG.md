@@ -1,5 +1,26 @@
 # Project Log
 
+## 2026-12-16 — 1969-12-31 base observations
+
+- Market datasets began on 1970-01-02 without a return, so January 1970 missed
+  the move from the last 1969 close. USLCAP, STT, ITT, LTT, the three FX pairs,
+  GLSTOCK, GLBOND, GLSTBOND and the nine leveraged model datasets built on them
+  now begin with a 1969-12-31 base observation and publish the 1970-01-02
+  return; the builders start there too. Normalized indexes restart at 100 on
+  1969-12-31, so their levels move by a constant factor; published returns are
+  unchanged except January 1970 for ITT (whose McCulloch-Kwon month is now
+  complete), 1970 for GLSTOCK and GLBOND (annual anchors now include the first
+  day) and the leveraged series built on those.
+- CMDTY (the GSCI workbook starts on 1970-01-02), GOLDPM and GOLD2X (LBMA history
+  is no longer freely downloadable) keep their 1970-01-02 start; calendar-daily
+  CPI is unchanged here.
+- Builders convert Yahoo timestamps without `datetime.fromtimestamp`, which
+  rejects pre-1970 times on Windows. `scripts/add_1969_base_rows.py` performed
+  the migration from cached inputs plus the ^GSPC 1969-12-31 close and the
+  French/CRSP 1970-01-02 Hi 30 return. The current French file differs from the
+  published 1970-1988 USLCAP returns on 28 days in 1984-1986 by 0.0001
+  (an older CRSP vintage); those returns were left as published.
+
 ## 2026-12-16 — LTT long-rate inputs
 
 - LTT's 25-year model used the Fed 10-year yield for 1970-01-02 to

@@ -28,7 +28,7 @@ There is no separate observed price index for the full 1970-present chain, so th
 | Update script | `src/update_global_stocks.py` |
 | Test file | `tests/validation/test_global_stocks_contract.py` |
 
-Coverage starts on `1970-01-02`, the first USLCAP trading date after the 1970 anchor.
+Coverage starts on `1969-12-31`, USLCAP's base observation; the first return is 1970-01-02.
 
 ## Update Method
 
@@ -38,7 +38,7 @@ The ordinary update starts from the committed processed CSV, fetches a 14-calend
 
 | Segment | Dates | Source | Quality flag |
 |---|---|---|---|
-| Early annual-anchored model | 1970-01-02 to 1989-12-29 | USLCAP daily path, monthly blend with a GDP-weighted ex-U.S. path, years anchored to MSCI World gross annual returns | `model_msci_world_annual_anchored_us_daily_exus_monthly_path` |
+| Early annual-anchored model | 1969-12-31 to 1989-12-29 | USLCAP daily path, monthly blend with a GDP-weighted ex-U.S. path, years anchored to MSCI World gross annual returns | `model_msci_world_annual_anchored_us_daily_exus_monthly_path` |
 | Gap fill | 1990-01-02 to 1990-06-29 | Same monthly U.S. plus ex-U.S. blend, no annual anchor | `model_us_daily_exus_monthly_path_gap_until_ff_developed_daily` |
 | Developed-market daily | 1990-07-02 to 2008-06-26 | Kenneth French Developed 3 Factors Daily, `Mkt-RF + RF` | `observed_fama_french_developed_market_total_return` |
 | Observed all-world ETF | 2008-06-27 onward | Yahoo `VT` adjusted-close returns | `observed_vt_etf_adjusted_total_return` |

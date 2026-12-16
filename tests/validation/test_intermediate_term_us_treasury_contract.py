@@ -76,7 +76,7 @@ def test_intermediate_treasury_yahoo_compatible_schema():
 def test_intermediate_treasury_coverage_starts_at_1970():
     rows = read_csv(DATASET)
     dates = [date.fromisoformat(row["Date"]) for row in rows]
-    assert min(dates) == date(1970, 1, 2)
+    assert min(dates) == date(1969, 12, 31)
     assert len(dates) == len(set(dates))
     assert dates == sorted(dates)
 
@@ -136,7 +136,7 @@ def test_intermediate_treasury_has_fed_modelled_pre_vfitx_segment():
     fed_rows = [row for row in rows if row["Quality Flag"] in model_flags]
     assert RAW_FED.exists()
     assert len(fed_rows) > 4000
-    assert fed_rows[0]["Date"] == "1970-01-02"
+    assert fed_rows[0]["Date"] == "1969-12-31"
     assert fed_rows[-1]["Date"] < "1991-11-01"
     assert any(row["Total Return"] != row["Price Return"] for row in fed_rows[1:100])
     assert decimal_value(fed_rows[-1]["Adj Close"]) > decimal_value(fed_rows[0]["Adj Close"]) * Decimal("1.5")
@@ -148,6 +148,6 @@ def test_intermediate_treasury_flags_curve_extrapolation_before_published_10y_yi
     anchored = [row["Date"] for row in rows if row["Quality Flag"] == "model_fed_yield_curve_8pt5y_par_month_end_anchored_to_mcculloch_kwon"]
     extrapolated = [row["Date"] for row in rows if row["Quality Flag"] == "model_fed_yield_curve_8pt5y_par_extrapolated_beyond_published_maturities"]
     plain = [row["Date"] for row in rows if row["Quality Flag"] == "model_fed_yield_curve_8pt5y_par_treasury_total_return"]
-    assert anchored[0] == "1970-01-02" and anchored[-1] == "1971-07-30"
+    assert anchored[0] == "1969-12-31" and anchored[-1] == "1971-07-30"
     assert extrapolated[0] == "1971-08-02" and extrapolated[-1] == "1971-08-13"
     assert plain[0] == "1971-08-16"

@@ -27,7 +27,7 @@ The adjusted history before Yahoo `^SP500TR` availability is a CRSP/French U.S. 
 | Update script | `src/update_us_large_cap_sp500.py` |
 | Test file | `tests/validation/test_us_large_cap_contract.py` |
 
-Coverage starts on `1970-01-02`, the first trading observation after the `1970-01-01` anchor.
+Coverage starts on `1969-12-31`, the base observation (^GSPC close; `Adj Close` equals `Close`), so the first return is 1970-01-02.
 
 ## Production Sources
 
@@ -68,7 +68,7 @@ The ordinary update starts from the committed processed CSV, fetches a 14-calend
 `tests/validation/test_us_large_cap_contract.py` covers:
 
 - Yahoo-compatible schema and column order.
-- Date parsing, sorted unique dates, and coverage back to `1970-01-02`.
+- Date parsing, sorted unique dates, and coverage back to `1969-12-31`.
 - Positive `Close` and `Adj Close` levels.
 - `Price Return` and `Total Return` arithmetic.
 - Recent `Close` comparison against FRED `SP500` within 0.01 rounding tolerance.

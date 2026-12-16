@@ -129,7 +129,7 @@ def chart_rows(payload: dict) -> list[dict]:
         if close is None:
             continue
         adj = adjusted[index] if index < len(adjusted) else close
-        rows.append({"Date": datetime.fromtimestamp(timestamp, exchange_tz).date().isoformat(),
+        rows.append({"Date": (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)).astimezone(exchange_tz).date().isoformat(),
                      "Close": float(close), "Adj Close": float(close if adj is None else adj)})
     return rows
 
