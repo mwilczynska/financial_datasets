@@ -52,6 +52,11 @@ sources:
     status: active_from_1986
     url: https://query1.finance.yahoo.com/v8/finance/chart/VUSTX
     notes: Used as a public long-term Treasury mutual fund adjusted-return proxy before TLT has daily return history.
+  - name: Federal Reserve H.15 20-year Treasury constant maturity
+    role: long_rate_input_1970_to_1977
+    status: active
+    url: https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip
+    notes: Series RIFLGFCY20_N.B, daily from 1962-01-02; bond-equivalent par yield converted to continuous compounding. Replaced the Fed 10-year yield for 1970-01-02 to 1977-02-14 in December 2026.
   - name: FRED DGS30
     role: candidate_model_input_1977_1986
     status: candidate_not_sufficient_alone

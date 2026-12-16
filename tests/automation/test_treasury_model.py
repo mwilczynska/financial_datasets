@@ -92,3 +92,23 @@ def test_mcculloch_kwon_anchor_makes_each_month_compound_to_its_target():
     got = anchored[february_end]["Adj Close"] / anchored[january_end]["Adj Close"] - 1.0
     assert got == pytest.approx(expected[1], rel=1e-12)
     assert {value["Quality Flag"] for value in anchored.values()} == {itt.MK_ANCHORED_FLAG}
+
+
+def test_ltt_yield_source_switch_books_no_level_gap():
+    from src import build_long_term_us_treasury as ltt
+
+    curves = [{"Date": day, "SVENY10": 0.05, "BETA0": 5.0, "BETA1": 0.0, "BETA2": 0.0, "TAU1": 1.0}
+              for day in ("1977-02-11", "1977-02-14", "1977-02-15", "1977-02-16")]
+    h15 = {"1977-02-11": 0.074, "1977-02-14": 0.074, "1977-02-15": 0.074, "1977-02-16": 0.074}
+    tyx = {"1977-02-15": 0.0775, "1977-02-16": 0.0775}  # 35 bp above the 20-year yield, unchanged
+    levels = ltt.build_fed_synthetic_rows(curves, "1977-03-01", tyx, h15)
+    switch = levels["1977-02-15"]["Adj Close"] / levels["1977-02-14"]["Adj Close"] - 1.0
+    after = levels["1977-02-16"]["Adj Close"] / levels["1977-02-15"]["Adj Close"] - 1.0
+    assert 0.0 < switch < 0.001
+    assert 0.0 < after < 0.001
+
+
+def test_ltt_par_yields_are_converted_to_continuous_compounding():
+    from src import build_long_term_us_treasury as ltt
+
+    assert ltt.continuous_from_bond_equivalent(0.12) == pytest.approx(2 * math.log(1.06), rel=1e-15)

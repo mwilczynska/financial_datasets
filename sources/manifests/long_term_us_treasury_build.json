@@ -7,7 +7,7 @@
   "first_date": "1970-01-02",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/long_term_us_treasury.csv",
-  "csv_sha256": "2705108889726a4c829cd6c9323668c7cb79d93ce639c9154bee8dd9c0a68b71",
+  "csv_sha256": "636f7eed3b4bfcbb7c3997bdf6abaed58974fad77fd17a8445037e5b7c00646d",
   "parquet_written": true,
   "quality_flags": [
     "model_fed_yield_curve_25y_par_treasury_total_return",
@@ -45,6 +45,56 @@
           "mode": "cached",
           "path": "sources/raw/long_term_us_treasury_yahoo_tyx_chart.json",
           "sha256": "7af6b1992b345c89974aa18b3f9ba03dcf026b9361ad24739791272046378815"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:04:01.237911+00:00",
+      "reason": "LTT 1970-01-02 to 1977-02-14 uses the H.15 20-year constant-maturity yield instead of the Fed 10-year yield; observed par yields (H.15, ^TYX) converted from bond-equivalent to continuous compounding",
+      "segment_flags": [
+        "model_fed_yield_curve_25y_par_treasury_total_return"
+      ],
+      "rows_replaced": 4078,
+      "inputs": {
+        "fed_nominal_yield_curve": {
+          "mode": "cached",
+          "path": "sources/raw/long_term_us_treasury_fed_nominal_yield_curve.csv",
+          "sha256": "027531562d98533a3dd3066dfc2e79ac6d78ae49d9c5bde0e178b893d4a2827f"
+        },
+        "^TYX": {
+          "mode": "cached",
+          "path": "sources/raw/long_term_us_treasury_yahoo_tyx_chart.json",
+          "sha256": "7af6b1992b345c89974aa18b3f9ba03dcf026b9361ad24739791272046378815"
+        },
+        "h15_20y_cmt": {
+          "mode": "cached",
+          "path": "sources/raw/long_term_us_treasury_h15_20y_cmt.csv",
+          "sha256": "d2e71c4623038a4e5173c42133d9a21beb24477da52e13db2cd1bd01fdbe5e34"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:05:57.298620+00:00",
+      "reason": "LTT long-yield source switches measured within one series; removes one-day jumps at 1977-02-15 and 1985-11-25",
+      "segment_flags": [
+        "model_fed_yield_curve_25y_par_treasury_total_return"
+      ],
+      "rows_replaced": 4078,
+      "inputs": {
+        "fed_nominal_yield_curve": {
+          "mode": "cached",
+          "path": "sources/raw/long_term_us_treasury_fed_nominal_yield_curve.csv",
+          "sha256": "027531562d98533a3dd3066dfc2e79ac6d78ae49d9c5bde0e178b893d4a2827f"
+        },
+        "^TYX": {
+          "mode": "cached",
+          "path": "sources/raw/long_term_us_treasury_yahoo_tyx_chart.json",
+          "sha256": "7af6b1992b345c89974aa18b3f9ba03dcf026b9361ad24739791272046378815"
+        },
+        "h15_20y_cmt": {
+          "mode": "cached",
+          "path": "sources/raw/long_term_us_treasury_h15_20y_cmt.csv",
+          "sha256": "d2e71c4623038a4e5173c42133d9a21beb24477da52e13db2cd1bd01fdbe5e34"
         }
       }
     }

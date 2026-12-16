@@ -10,11 +10,11 @@
     },
     "data/processed/distributions/asset_cash_events.csv": {
       "row_count": 21056,
-      "sha256": "bb741aa17a8206aa45d3e8f67ae422b40e11c3326777a7287b3d8e80a130ad1a"
+      "sha256": "3b7f349568f1c19d405f524ae28233fdcd45a39fda75857ca3eddf4edc94361c"
     },
     "data/processed/distributions/asset_cash_events.parquet": {
       "row_count": 21056,
-      "sha256": "024f1a25ba95681c5bd11febd146bb5198752c89d49674fad8048265c224780f"
+      "sha256": "f004f6a452cc1df92e4d920b7d08dec7ff05cc7bed9c5269e41fe2595c5bcc3c"
     },
     "data/processed/distributions/broad_commodities.csv": {
       "row_count": 14282,
@@ -138,27 +138,27 @@
     },
     "data/processed/distributions/long_term_us_treasury.csv": {
       "row_count": 14300,
-      "sha256": "9cd4f0a79ad37e4f1c1c94ede20082c5bb24e1cb8ad9fdbca87bcabbdbf53dec"
+      "sha256": "634b34723f7947eb8019667d36087daaf19e1ca1f65f1adf9697bd16b147792b"
     },
     "data/processed/distributions/long_term_us_treasury.parquet": {
       "row_count": 14300,
-      "sha256": "f044754a3f2f2386d7a281a6093fe5799f0b43ed6cc64fc794fa9dc78de72018"
+      "sha256": "a175b21a50db5528b3f884c0ef023c55365de3f9137a5713c05798e2d144e015"
     },
     "data/processed/distributions/long_term_us_treasury_2x.csv": {
       "row_count": 14300,
-      "sha256": "83d46607d175cf74e8d058f53e5703a78ba73067b845f797d2658a7a2f368a34"
+      "sha256": "3a15a700d93f7e45d42c95269f30d2e8e596d1bb0e20bf757253ab9d253dcfed"
     },
     "data/processed/distributions/long_term_us_treasury_2x.parquet": {
       "row_count": 14300,
-      "sha256": "272e8e91505481138cac4ae6179e3ed778c19f3ece23d622291d33d9e096217b"
+      "sha256": "e753e6db61bad5c0ac910d2ccfd26f138fa2ce8a476d3aaaece92d13b328ddbc"
     },
     "data/processed/distributions/long_term_us_treasury_3x.csv": {
       "row_count": 14300,
-      "sha256": "7c7e7a02335fce21560d0bd1f93132572df56cfc58cc79495520df214e2cb000"
+      "sha256": "b95be75c285a44dd94f7128cda1e402c2768f6e92db8191e55f7435ec3e94a2d"
     },
     "data/processed/distributions/long_term_us_treasury_3x.parquet": {
       "row_count": 14300,
-      "sha256": "30d75cfb1569ad4e1f5ffcd6a0631509b3c6df092a09cf6a6164713e5ccd8d10"
+      "sha256": "07d896e11c6b9706552e57de71cf5e2ecb044e46c2d3ea6f55bd9a5f8dcdf487"
     },
     "data/processed/distributions/model_parameters.json": {
       "sha256": "5d6a25ec78822863d0bf5f3c8439f50698aeedaa5f8c03c778dcc5a857558d37"
@@ -2685,9 +2685,9 @@
     "intermediate_term_us_treasury": "4347662d8cd495b81fd2e77c1c81d40ee22f7843511d7e7086cba9b875904d7f",
     "intermediate_term_us_treasury_2x": "78a2e73205156bf0f2b359c37f381b26c54a160df4ed95a68c2b6f326232759e",
     "intermediate_term_us_treasury_3x": "423bb1a377b01575c31134f9f3157f1b4fc2541123a5fcf1381ca8b6a9ea0c3c",
-    "long_term_us_treasury": "2705108889726a4c829cd6c9323668c7cb79d93ce639c9154bee8dd9c0a68b71",
-    "long_term_us_treasury_2x": "23d01b7570e4d72496be7f8a3889342d7d0a4c746a36e41cb8f5bdc6989be685",
-    "long_term_us_treasury_3x": "30df6db458713e7391517398702599ac985c91c7a9cecd75fcf6ea76e21a3fdd",
+    "long_term_us_treasury": "636f7eed3b4bfcbb7c3997bdf6abaed58974fad77fd17a8445037e5b7c00646d",
+    "long_term_us_treasury_2x": "7a824f489d80bfdceb49dca923113609aeca72cf07a096cfe475c4b4adeee433",
+    "long_term_us_treasury_3x": "bc9bcd0ccf9ab7cdde1ccf192567dd89b59f9c2b07de18539c14b0f79c9c30e4",
     "short_term_us_treasury": "a7ff659da113b9f76fd5904ae5942303d3b802829676f6e47dad819c7f7bcab5",
     "short_term_us_treasury_2x": "907765b8868180a11dbfe9ccc876c8115093576045d24b12287ca508e6d9d409",
     "us_large_cap_2x_sp500": "f3982fbd67f4d6f28dc28a2a50f2b476f2115ec7049c9766a82c19e19dcbc76d",

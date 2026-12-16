@@ -232,6 +232,14 @@ To be added after U.S. large-cap equities:
   - Daily yield is used to price a synthetic 25-year par bond; the bond pricing introduces a flat-yield curve assumption.
   - Yahoo terms must be reviewed before redistribution.
 
+### Federal Reserve H.15 20-Year Treasury Constant Maturity
+
+- Status: `active`
+- URL: https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip (series `RIFLGFCY20_N.B`)
+- Role: long-rate input of the LTT model for 1970-01-02 to 1977-02-14, replacing the Fed 10-year yield.
+- Current finding (2026-12-16): the Federal Reserve's H.15 package downloads with a generic client (FRED's CSV route timed out); the series is daily from 1962-01-02. Only the extracted 20-year series is cached (`sources/raw/long_term_us_treasury_h15_20y_cmt.csv`).
+- Caveats: a constant-maturity par yield on a bond-equivalent basis, converted to continuous compounding; early-1970s long Treasury quotes include low-coupon issues, so it is a yield estimate rather than a traded bond's return.
+
 ### FRED DGS30
 
 - Status: `candidate_model_input`

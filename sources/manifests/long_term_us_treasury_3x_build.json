@@ -14,7 +14,7 @@
   "synthetic_rows": 9857,
   "observed_etf_rows": 4342,
   "csv_path": "data/processed/long_term_us_treasury_3x.csv",
-  "csv_sha256": "30df6db458713e7391517398702599ac985c91c7a9cecd75fcf6ea76e21a3fdd",
+  "csv_sha256": "bc9bcd0ccf9ab7cdde1ccf192567dd89b59f9c2b07de18539c14b0f79c9c30e4",
   "parquet_written": true,
   "quality_flags": [
     "model_3x_daily_reset_synthetic_from_ltt_total_return_minus_financing_and_fee",
@@ -51,6 +51,20 @@
       "reason": "Treasury par-bond model: roll every cash flow by calendar days and count coupon income once (STT overstated, LTT understated, ITT slightly overstated)",
       "segment_flag": "model_3x_daily_reset_synthetic_from_ltt_total_return_minus_financing_and_fee",
       "rows_replaced": 4078,
+      "method": "return + 3 x change in long_term_us_treasury daily total return"
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:04:02.710577+00:00",
+      "reason": "LTT 1970-01-02 to 1977-02-14 uses the H.15 20-year constant-maturity yield instead of the Fed 10-year yield; observed par yields (H.15, ^TYX) converted from bond-equivalent to continuous compounding",
+      "segment_flag": "model_3x_daily_reset_synthetic_from_ltt_total_return_minus_financing_and_fee",
+      "rows_replaced": 3959,
+      "method": "return + 3 x change in long_term_us_treasury daily total return"
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:05:58.787560+00:00",
+      "reason": "LTT long-yield source switches measured within one series; removes one-day jumps at 1977-02-15 and 1985-11-25",
+      "segment_flag": "model_3x_daily_reset_synthetic_from_ltt_total_return_minus_financing_and_fee",
+      "rows_replaced": 2,
       "method": "return + 3 x change in long_term_us_treasury daily total return"
     }
   ]

@@ -1,5 +1,19 @@
 # Project Log
 
+## 2026-12-16 — LTT long-rate inputs
+
+- LTT's 25-year model used the Fed 10-year yield for 1970-01-02 to
+  1977-02-14. It now uses the Federal Reserve H.15 20-year constant-maturity
+  yield (daily from 1962, downloaded from the Fed's H.15 package).
+- Observed par yields (H.15 and ^TYX) are converted from bond-equivalent to
+  continuous compounding before pricing; treating them as continuous had
+  overstated income by 20-36 basis points a year in 1979-1985.
+- Each step now uses the highest-priority yield series quoted on both days, so
+  series changes no longer book level gaps as price moves (previously -4.9% on
+  1977-02-15 and -5.9% on 1985-11-25).
+- LTT compounds at 7.23% a year over 1971-1985 (CRSP-based 20-year returns:
+  7.55%); 1973 is -8.97% and 1985 +33.46%. LTT2X and LTT3X follow.
+
 ## 2026-12-16 — ITT before published 8-10 year Fed yields
 
 - The Fed curve publishes no yield beyond 7 years before 1971-08-16, so ITT's
