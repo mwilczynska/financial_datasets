@@ -307,6 +307,23 @@ an ETF index, not USD/oz. See [methodology](methodology_goldpm.md).
 - Role: same-administrator sanity reference.
 - Caveat: useful for gross checks, but not independent from LBMA PM.
 
+### goldpriceoz.com London gold fixing transcription (GOLDPM 1969-12-31 base)
+
+- Status: `secondary_transcription`; used for one value.
+- URL: https://www.goldpriceoz.com/historical-london-gold-fixing/1969.html (and `/1970.html` for checking), accessed 2026-12-16.
+- Cached: `sources/raw/gold_goldpriceoz_london_fixing_1969.html` (SHA-256 `5909b48a5fd4957f9a89ca862f83d3f8facbdf43a80d4ddb77d32031e95e4a64`) and `_1970.html` (`9b645db28b01e26f881e87f7e2ae9a7bfe0703eb0c65fb351186ec417237ff4e`).
+- Role: GOLDPM base close 35.20 USD/oz, the last 1969 London PM fixing listed (30-Dec-69).
+- Checks: its 1970 PM prices equal GOLDPM's LBMA closes on 221 of 253 days, most others by one cent. It omits some year-end fixings LBMA has (1970-12-31).
+- Caveats: secondary site; terms not reviewed. sdbullion.com lists 35.20 for 31-Dec-69 in search results but refused download (HTTP 403).
+
+### Deutsche Bundesbank Frankfurt gold fixing (GOLDPM base cross-check)
+
+- Status: `validation`.
+- URL: https://api.statistiken.bundesbank.de/rest/data/BBEX3/D.XAU.DEM.EA.AC.C01?startPeriod=1968-06-01&endPeriod=1975-12-31&format=csv&lang=en, accessed 2026-12-16.
+- Cached: `sources/raw/gold_bundesbank_frankfurt_fixing_1968_1975.csv` (SHA-256 `24cd99c27226ae339c1b2838d45b0b7bff8b92d64f85c164405e9fac88f0ff4e`); daily from 1968-06-18, DM per kg of fine gold.
+- Role: converted at BIS DEM/USD, implies 35.18 for the 1969-12-31 London base (−0.281% to 1970-01-02).
+- Caveats: Frankfurt fixing (not London); 1970–71 daily return correlation with London 0.77, median absolute difference 0.12%. The Bundesbank no longer serves the London USD fixings. Reuse with source attribution.
+
 ### FRED Gold PM
 
 - Status: `candidate_validation_source`
@@ -323,6 +340,13 @@ an ETF index, not USD/oz. See [methodology](methodology_goldpm.md).
 - Current finding: endpoint returned `403` from this environment.
 
 ## Broad Commodities / DBC-like Diversified Futures Total Return
+
+### Goldman Sachs monthly GSCI workbook (CMDTY 1969-12-31 base)
+
+- Status: `active_base_level`; cached at `sources/raw/cmdty_1970s_research/duke_gsci_0406.xls` (SHA-256 `ae7c428e26ba56c1fb433d75db58d8c51105d1a95b63eb2745e5eb7841f0b37a`).
+- URL: https://people.duke.edu/~charvey/Teaching/BA453_2005/GSCI_0406.xls (Campbell Harvey's Duke course directory), accessed 2026-09-30.
+- Role: sets GSCI spot, ER and TR to 100 at 1969-12-31, the level of the daily series on 1970-01-02, so CMDTY's base row is 100 and the 1970-01-02 return is zero. Its January 1970 returns (ER +1.15%, TR +1.78%) equal CMDTY's base-to-month-end returns.
+- Caveats: copyright 2004 The Goldman Sachs Group; a course copy, not a vendor delivery.
 
 ### Direct daily GSCI ER/TR — Trading_Commo public workbook
 

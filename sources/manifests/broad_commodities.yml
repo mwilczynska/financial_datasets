@@ -1,7 +1,7 @@
 asset_id: broad_commodities
 asset_name: Broad Commodities / DBC-like Total Return
 backtest_alias: CMDTY
-minimum_start_date: 1970-01-02
+minimum_start_date: 1969-12-31
 target_frequency: daily
 output_contract: yahoo_compatible_ohlcv_plus_returns
 status: complete_daily_gsci_er_tr_source_spliced_series
@@ -27,6 +27,12 @@ update_policy:
   unavailable_historical_source: retain_valid_cache_or_fail_explicitly
   provenance: source_output_calendar_and_versioned_baseline_hashes
 segments:
+  - name: gsci_december_1969_base
+    first_date: 1969-12-31
+    last_date: 1969-12-31
+    rows: 1
+    source: Goldman Sachs monthly GSCI workbook (Duke course copy GSCI_0406.xls); spot, ER and TR = 100 at 1969-12-31
+    notes: Same level as the first daily value, so the 1970-01-02 return is zero. Added December 2026.
   - name: gsci_daily_er_tr
     first_date: 1970-01-02
     last_date: 1991-01-02

@@ -92,3 +92,7 @@ again in 2006. Numerical continuity does not create identical economic exposure.
 Pre-launch back-calculation and weekday filling remain explicit row labels.
 See [the implemented methodology](../../docs/methodology_cmdty.md) and
 [DATA_LICENSE.md](../../DATA_LICENSE.md) before any redistribution.
+
+## 1969-12-31 base level (December 2026)
+
+- Goldman Sachs, monthly GSCI workbook (Campbell Harvey's Duke course copy, `GSCI_0406.xls`). Used: spot, ER and TR equal to 100 at 1969-12-31.

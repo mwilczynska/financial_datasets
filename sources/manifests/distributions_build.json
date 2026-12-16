@@ -17,12 +17,12 @@
       "sha256": "e5813188146de2b892988f43a0940bbbcfbea5369e788d806a9ec80afcf36892"
     },
     "data/processed/distributions/broad_commodities.csv": {
-      "row_count": 14282,
-      "sha256": "037856850eab08cf138d33a6badbcf023bab30c0180950414f742094f85abd61"
+      "row_count": 14283,
+      "sha256": "415a5d90d6e4f36d7e9707117a0bc75fbd0945e79575d37ba015c9e3d79df192"
     },
     "data/processed/distributions/broad_commodities.parquet": {
-      "row_count": 14282,
-      "sha256": "475f28e51c20ccf89b0467d9bb4765be03a27ae2b0a36aed0408cca75871cecc"
+      "row_count": 14283,
+      "sha256": "bf00b0ccb7fe26f5383c36be56462af528932321c2fe18e0422830b5c7fa7922"
     },
     "data/processed/distributions/calibration_summary.csv": {
       "row_count": 18,
@@ -97,20 +97,20 @@
       "sha256": "0593d212c60b5ac30326efda56091140bfc1b57d5cfa1332acc296ff21ed5d5b"
     },
     "data/processed/distributions/gold.csv": {
-      "row_count": 14323,
-      "sha256": "43ab4b72d0835a95addbe7642bc2d46387ab1d574fce4bd8e3ce31eae9fcb789"
+      "row_count": 14324,
+      "sha256": "64dcb50720df61c042584a161117982a7fd8900d3f3c41dac401fee86fe333e1"
     },
     "data/processed/distributions/gold.parquet": {
-      "row_count": 14323,
-      "sha256": "b7e8cc4da1e747c4f5c0dfc0fd8970b91cfd1fab68de0404e051d56049ed55d0"
+      "row_count": 14324,
+      "sha256": "486d5ea9f193255ff7738f382546cd58a67436b778441a3b45a4dc538cfd9287"
     },
     "data/processed/distributions/gold_2x.csv": {
-      "row_count": 14323,
-      "sha256": "89aef96f119a24ea6c8d7456894016b40e6d1224b548207b34639b2c6892c382"
+      "row_count": 14324,
+      "sha256": "2a9456dad74a1475c59a141d296387461f73068320959b24e271e7c0b9b74a02"
     },
     "data/processed/distributions/gold_2x.parquet": {
-      "row_count": 14323,
-      "sha256": "04fb3ba26ea92a5802395291fcde05f7b3c511ae7d5e6124290bd8cb740574ed"
+      "row_count": 14324,
+      "sha256": "c79186744735ba1fbcbe20242c94a8a9e3b3e1d6e616c3c1482584a4b0888b99"
     },
     "data/processed/distributions/intermediate_term_us_treasury.csv": {
       "row_count": 14285,
@@ -208,21 +208,21 @@
     "assets": {
       "CMDTY": {
         "basis_counts": {
-          "modeled": 9036,
+          "modeled": 9037,
           "observed": 5246
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
           "modeled_current_fund_income_state": 9,
           "modeled_current_fund_income_state_extrapolated": 27,
-          "modeled_no_scheduled_payout": 9000,
+          "modeled_no_scheduled_payout": 9001,
           "observed_no_vendor_cash_event": 5237,
           "observed_primary_transcribed": 1,
           "observed_vendor_rounded": 8
         },
-        "row_count": 14282,
+        "row_count": 14283,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
@@ -335,33 +335,33 @@
       },
       "GOLD2X": {
         "basis_counts": {
-          "modeled": 9788,
+          "modeled": 9789,
           "verified_zero": 4535
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_zero_routine_cash_policy": 9788,
+          "modeled_zero_routine_cash_policy": 9789,
           "verified_zero_policy": 4535
         },
-        "row_count": 14323,
+        "row_count": 14324,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
       "GOLDPM": {
         "basis_counts": {
-          "modeled": 8771,
+          "modeled": 8772,
           "verified_zero": 5552
         },
         "existing_return_source_differences": [],
-        "first_date": "1970-01-02",
+        "first_date": "1969-12-31",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_zero_routine_cash_policy": 8771,
+          "modeled_zero_routine_cash_policy": 8772,
           "verified_zero_policy": 5552
         },
-        "row_count": 14323,
+        "row_count": 14324,
         "source_gap_dates": [],
         "unit_definition": "One synthetic unit initially USD 100; cash is not reinvested inside the unit."
       },
@@ -2674,14 +2674,14 @@
     }
   },
   "input_return_sha256": {
-    "broad_commodities": "d3fccf6be2703c4cd777dc700214e92bff3a742dc8f5f9f4c7587c54a2156868",
+    "broad_commodities": "66092c89395ec9f9acfb5eb294976b584ebf6bb9967710798b9b09ba21b55500",
     "global_bonds": "40aad9968fed97d8b4c63c9bbc2fa8207a91595fb066aad36b901aea27770266",
     "global_bonds_2x": "5f51dcf4c10f3bf0c68be2651a6f8ae97b5019d9e006ffd8bde578eba219ff0e",
     "global_short_term_bonds": "f4152b9267b41f910902fc29f2c13c6db2df7250a395c040ea49a8c0d63b7df6",
     "global_stocks": "eae2eb2c12611ee9ebfa1410bd70f08057329acab1d960a8c2ac4de455ef9c22",
     "global_stocks_2x": "c3c5955f25c78ab6ff5ab8624f6fd5e014150a23ad40543f8f40a11c169a141c",
-    "gold": "b8daec67b6c2b9113408371d2289dd106bb24c7c631107af4bfd59fa07da4612",
-    "gold_2x": "5737b8c6bc2e8da401abb80f9682d98be982e1f41fd33f7e50e4fb75212517b5",
+    "gold": "48955be4f67aafa7fc257bc907cd266eaddd991cad49376d5b4464a82572995c",
+    "gold_2x": "956b77ead29236a2b6ae048497a8eb5f8002cae6b58033c4acbc8b5646ebb73a",
     "intermediate_term_us_treasury": "3ab391a962d6f18d8f3e6f47795a01bd5fca5a0788389245b92145bfaa1dc3ee",
     "intermediate_term_us_treasury_2x": "19ef462bac042b8ef812b6099b4ed0e6e07b92b8322a9487bfc8ce6714c8a5b5",
     "intermediate_term_us_treasury_3x": "af4a2013ad6a5519788eb8f1b8e9d9a8bf3e366c409e5451a651a8c9eac08509",

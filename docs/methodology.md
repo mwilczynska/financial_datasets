@@ -34,7 +34,7 @@ If `Adj Close` is not a true total-return level or defensible daily proxy, `Tota
 
 ## Minimum Coverage
 
-Core datasets must cover from 1970-01-01. Trading-day datasets begin with a base observation on 1969-12-31, the last trading day of 1969, so the 1970-01-02 return is published; a dataset whose source has no 1969-12-31 observation (CMDTY, GOLDPM, GOLD2X) begins on the first trading day after the anchor and documents the exception. If a dataset cannot meet this standard, it must remain provisional until the exception is documented in its methodology file and docs/source_registry.md.
+Core datasets must cover from 1970-01-01. Trading-day datasets begin with a base observation on 1969-12-31, the last trading day of 1969, so the 1970-01-02 return is published. Where a source has no ordinary 1969-12-31 quote, the methodology documents the base: CMDTY uses the GSCI's December 1969 index base (100), and GOLDPM the last 1969 London PM fixing from a secondary transcription (flagged `secondary_lbma_pm_transcription_base_close`). If a dataset cannot meet this standard, it must remain provisional until the exception is documented in its methodology file and docs/source_registry.md.
 
 Earlier history may be included when the source is documented, the data can be transformed into the canonical contract, validation can be performed against an independent source or methodology, and reconstruction assumptions are explicit.
 

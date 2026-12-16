@@ -17,6 +17,7 @@ Normalized indexes restart at 100 on 1969-12-31; every published return except
 those of the first 1970 days touched above is kept, so levels move by a constant
 factor. CMDTY (the GSCI workbook starts on 1970-01-02), GOLDPM and GOLD2X (LBMA
 history is no longer freely downloadable) and calendar-daily CPI are unchanged.
+Those three gained base rows later (scripts/add_1969_base_rows_gold_cmdty.py).
 
     python scripts/add_1969_base_rows.py
 """

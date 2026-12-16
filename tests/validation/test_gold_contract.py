@@ -15,12 +15,13 @@ MANIFEST = Path("sources/manifests/gold.yml")
 
 YAHOO_COLUMNS = ["Date", "Open", "High", "Low", "Close", "Adj Close", "Volume"]
 PROJECT_COLUMNS = ["Price Return", "Total Return", "Source", "Quality Flag", "Source Notes"]
-MIN_START_DATE = date(1970, 1, 1)
+MIN_START_DATE = date(1969, 12, 31)  # base observation; returns start 1970-01-02
 MAX_START_LAG_DAYS = 7
 RETURN_TOLERANCE = Decimal("0.0000000001")
 SEGMENT_TOLERANCE = Decimal("0.000000001")  # 1e-9 for spliced/observed-segment checks
 
 MODEL_FLAG = "model_gld_tracking_lbma_pm_spot_minus_gld_expense"
+BASE_FLAG = "secondary_lbma_pm_transcription_base_close"
 ETF_FLAG = "observed_gld_etf_price_and_adjusted_total_return"
 OBSERVED_FLAGS = {ETF_FLAG}
 GLD_EXPENSE_RATIO = Decimal("0.0040")
@@ -215,4 +216,17 @@ def test_gold_first_gld_quote_stitches_without_a_level_jump():
     for column in ("Close", "Adj Close"):
         assert first[column] == before[column]
     assert Decimal(first["Price Return"]) == Decimal(first["Total Return"]) == 0
-    assert {r["Quality Flag"] for r in rows} == {MODEL_FLAG, ETF_FLAG}
+    assert {r["Quality Flag"] for r in rows} == {BASE_FLAG, MODEL_FLAG, ETF_FLAG}
+
+
+def test_gold_base_row_is_the_last_1969_london_pm_fixing():
+    """The 1969-12-31 base (35.20, secondary LBMA transcription) gives the 1970-01-02 return."""
+    rows = read_csv(DATASET)
+    base, first = rows[0], rows[1]
+    assert (base["Date"], base["Quality Flag"]) == ("1969-12-31", BASE_FLAG)
+    assert decimal_value(base["Close"]) == decimal_value(base["Adj Close"]) == Decimal("35.2")
+    assert base["Price Return"] == base["Total Return"] == ""
+    assert (first["Date"], first["Quality Flag"], first["Close"]) == ("1970-01-02", MODEL_FLAG, "35.08")
+    fee_factor = Decimal("1") - GLD_EXPENSE_RATIO * Decimal(2) / Decimal("365")
+    assert abs(decimal_value(first["Price Return"]) - (Decimal("35.08") / Decimal("35.2") - 1)) <= SEGMENT_TOLERANCE
+    assert abs(decimal_value(first["Total Return"]) - ((Decimal("35.08") / Decimal("35.2")) * fee_factor - 1)) <= SEGMENT_TOLERANCE

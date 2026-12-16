@@ -29,3 +29,8 @@ These preserved published inputs include the old GLD-stepped UK holidays.
 
 Yahoo access/redistribution rights remain unresolved. An open-source client
 does not license its data: https://github.com/ranaroussi/yfinance
+
+## 1969-12-31 base close (December 2026)
+
+- goldpriceoz.com, "Historical London Gold Fixing - January 1969 to December 1969", https://www.goldpriceoz.com/historical-london-gold-fixing/1969.html, accessed 2026-12-16. Used: 30-Dec-69 PM fixing, 35.20 USD/oz.
+- Deutsche Bundesbank, time series BBEX3.D.XAU.DEM.EA.AC.C01, "Gold price in Frankfurt am Main / Frankfurt Stock Exchange fixing", accessed 2026-12-16. Used as a cross-check only.

@@ -6,10 +6,10 @@ Long-horizon daily asset-class datasets for Python portfolio backtesting.
 
 This repository publishes generated CSV and Parquet outputs for a set of
 long-history asset-class proxies. The public data lives under data/processed/
-Most datasets begin with a base observation on 1969-12-31, the last trading
-day of 1969, so their first return is 1970-01-02. CMDTY, GOLDPM and GOLD2X
-begin on 1970-01-02 because their sources start then or are no longer freely
-available for 1969. CPI is calendar-daily and begins on 1969-12-31 with
+Every dataset begins with a base observation on 1969-12-31, the last trading
+day of 1969, so its first return is 1970-01-02. CMDTY's base is the GSCI's
+December 1969 index base, and GOLDPM's is the last 1969 London PM fixing from a
+secondary transcription, cross-checked against the Frankfurt fixing. CPI is calendar-daily and begins on 1969-12-31 with
 December 1969's index; each month's not seasonally adjusted CPI-U sits on the
 last day of that month.
 The table below reports the first observation in each published processed CSV.
@@ -20,7 +20,7 @@ Public repository: https://github.com/mwilczynska/financial_datasets
 ![Long-horizon growth of selected asset-class total-return proxies](docs/assets/asset-class-growth.png)
 
 The 1920 × 1080 chart compares six unlevered total-return proxies over their
-common published history, 1970-01-02–2026-12-14. Levels are rebased to 100 and
+common published history, 1969-12-31–2026-12-14. Levels are rebased to 100 and
 shown on a logarithmic scale; modeled and source-spliced periods remain subject
 to each dataset's methodology. The commodity curve includes the daily GSCI
 replacement described below.
@@ -76,9 +76,9 @@ dataset in different formats.
 | ITT3X | 3x daily-reset intermediate-term Treasury, TYD-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/intermediate_term_us_treasury_3x.csv) | [Parquet](data/processed/intermediate_term_us_treasury_3x.parquet) | [ITT3X](docs/methodology_itt3x.md) |
 | LTT | Long-term U.S. Treasury, TLT-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/long_term_us_treasury.csv) | [Parquet](data/processed/long_term_us_treasury.parquet) | [LTT](docs/methodology_ltt.md) |
 | LTT3X | 3x daily-reset long-term Treasury, TMF-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/long_term_us_treasury_3x.csv) | [Parquet](data/processed/long_term_us_treasury_3x.parquet) | [LTT3X](docs/methodology_ltt3x.md) |
-| GOLDPM | Gold — GLD price and total return with modeled history | 1970-01-02 | 2026-12-14 | [CSV](data/processed/gold.csv) | [Parquet](data/processed/gold.parquet) | [GOLDPM](docs/methodology_goldpm.md) |
-| GOLD2X | 2x daily-reset gold, UGL-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/gold_2x.csv) | [Parquet](data/processed/gold_2x.parquet) | [GOLD2X](docs/methodology_gold2x.md) |
-| CMDTY | Broad commodities, DBC-like | 1970-01-02 | 2026-12-14 | [CSV](data/processed/broad_commodities.csv) | [Parquet](data/processed/broad_commodities.parquet) | [CMDTY](docs/methodology_cmdty.md) |
+| GOLDPM | Gold — GLD price and total return with modeled history | 1969-12-31 | 2026-12-14 | [CSV](data/processed/gold.csv) | [Parquet](data/processed/gold.parquet) | [GOLDPM](docs/methodology_goldpm.md) |
+| GOLD2X | 2x daily-reset gold, UGL-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/gold_2x.csv) | [Parquet](data/processed/gold_2x.parquet) | [GOLD2X](docs/methodology_gold2x.md) |
+| CMDTY | Broad commodities, DBC-like | 1969-12-31 | 2026-12-14 | [CSV](data/processed/broad_commodities.csv) | [Parquet](data/processed/broad_commodities.parquet) | [CMDTY](docs/methodology_cmdty.md) |
 | CPI | U.S. CPI-U daily model-derived deflator | 1969-12-31 | 2026-12-14 | [CSV](data/processed/cpi_inflation.csv) | [Parquet](data/processed/cpi_inflation.parquet) | [CPI](docs/methodology_cpi.md) |
 | GLSTOCK | Global all-world stocks proxy | 1969-12-31 | 2026-12-14 | [CSV](data/processed/global_stocks.csv) | [Parquet](data/processed/global_stocks.parquet) | [GLSTOCK](docs/methodology_glstock.md) |
 | GLBOND | Unhedged global bonds proxy | 1969-12-31 | 2026-12-14 | [CSV](data/processed/global_bonds.csv) | [Parquet](data/processed/global_bonds.parquet) | [GLBOND](docs/methodology_glbond.md) |

@@ -1,5 +1,20 @@
 # Project Log
 
+## 2026-12-16 — 1969-12-31 base rows for CMDTY, GOLDPM and GOLD2X
+
+- CMDTY: Goldman Sachs' monthly GSCI workbook sets spot, ER and TR to 100 at
+  1969-12-31, the level of the daily series on 1970-01-02. The base row is 100
+  and the 1970-01-02 return is zero; no level changed.
+- GOLDPM: the LBMA feed still returns HTTP 403. The base close is 35.20 USD/oz,
+  the last 1969 London PM fixing in goldpriceoz.com's transcription (flagged
+  `secondary_lbma_pm_transcription_base_close`). The Bundesbank Frankfurt
+  fixing implies 35.18. The 1970-01-02 return is −0.343% after GLD fee; Close
+  prices are unchanged and Adj Close scales by 0.99997808.
+- GOLD2X: the 2x model step on that return with the 1970-01-02 ^IRX rate
+  (−0.736%); later returns unchanged.
+- Applied with `scripts/add_1969_base_rows_gold_cmdty.py`. Every dataset now
+  starts on 1969-12-31.
+
 ## 2026-12-16 — Documentation drift
 
 - ECB euro reference rates are set at the concertation around 14:10 CET (ECB

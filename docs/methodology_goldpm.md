@@ -10,12 +10,39 @@ is retained for consumers; modern prices are no longer London PM fixings.
 
 | Segment | Calendar | Close / Price Return | Adj Close / Total Return |
 |---|---|---|---|
+| 1969-12-31 | Base observation | 35.20 USD/oz, last 1969 London PM fixing (secondary transcription; see below) | Equal to Close; no return |
 | 1970-01-02–2004-11-17 | Historical LBMA/London | Published LBMA PM USD/oz and spot returns | Published spot model less 0.40% annual GLD expense accrual, actual/365 |
 | 2004-11-18 onward | GLD/NYSE trading dates | Constant multiple of Yahoo GLD market close and its daily returns | Constant multiple of Yahoo GLD adjusted close and its daily returns |
 
 Observed levels are **indices, not USD-per-ounce quotes**. GLD's prices already
 include fund expenses; no additional GLD fee is deducted. OHLC fields other than
 Close, and Volume, remain blank because outputs are stitched indices.
+
+## 1969-12-31 base observation
+
+The LBMA feed behind the model refuses downloads (HTTP 403 on 2026-09-30 and
+2026-12-16), so the base close comes from secondary sources and carries its own
+flag, `secondary_lbma_pm_transcription_base_close`:
+
+- **Base close 35.20 USD/oz.** It is the last 1969 London PM fixing in
+  goldpriceoz.com's transcription of LBMA history, where it is listed for
+  30-Dec-69 (the PM fixing on 29-Dec-69 was also 35.20). A second listing,
+  sdbullion.com, shows 35.20 for 31-Dec-69 in search results but refused direct
+  download (HTTP 403), so it is not relied on.
+- **Transcription quality.** For 1970 the goldpriceoz PM prices equal this
+  dataset's LBMA closes on 221 of 253 days; most differences are one cent. The
+  site also omits some year-end fixings that LBMA has, including 1970-12-31, so
+  its lack of a 31-Dec-69 row does not show that there was no fixing that day.
+- **Independent cross-check.** The Bundesbank's Frankfurt fixing
+  (`BBEX3.D.XAU.DEM.EA.AC.C01`, DM per kg) converted at BIS daily DEM/USD moved
+  −0.281% from 1969-12-31 to 1970-01-02, implying a London base of 35.18. Over
+  1970–71 Frankfurt and London daily returns correlate 0.77, with a median
+  absolute difference of 0.12%, so it confirms the level but cannot replace it.
+
+The 1970-01-02 price return is 35.08 / 35.20 − 1 = −0.341%, and the total return
+deducts two days of GLD expense. Close prices are unchanged; every later Adj Close
+carries the extra two days of drag (factor 0.99997808). Added by
+`scripts/add_1969_base_rows_gold_cmdty.py` in December 2026.
 
 ## Stitch at GLD's first available quote
 

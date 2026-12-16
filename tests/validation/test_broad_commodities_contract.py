@@ -67,7 +67,7 @@ def test_broad_commodities_scaffold_paths_exist():
 def test_broad_commodities_processed_outputs_and_metadata_agree(rows, metadata):
     assert DATASET.is_file() and PARQUET_DATASET.is_file()
     assert metadata["row_count"] == len(rows)
-    assert metadata["first_date"] == rows[0]["Date"] == "1970-01-02"
+    assert metadata["first_date"] == rows[0]["Date"] == builder.BASE_DATE
     assert metadata["last_date"] == rows[-1]["Date"]
     assert metadata["csv_sha256"] == builder.checksum(DATASET)
     assert metadata["parquet_sha256"] == builder.checksum(PARQUET_DATASET)
@@ -102,7 +102,7 @@ def test_broad_commodities_cumulative_tr_growth_exceeds_er_growth(rows):
 def test_every_gsci_level_matches_the_pinned_paired_daily_source(rows, daily):
     source = {row["Date"]: row for row in daily}
     calendar = gsci_daily.load_calendar(ROOT)
-    early = [row for row in rows if row["Date"] <= "1991-01-02"]
+    early = [row for row in rows if gsci_daily.FIRST_DATE <= row["Date"] <= "1991-01-02"]
     assert len(early) == 5255
     assert [row["Date"] for row in early] == calendar
     for row in early:
@@ -139,14 +139,14 @@ def test_gsci_provenance_and_fill_qualification(rows, metadata):
     assert "PREVIOUS_VALUE" in source["fill"]
     assert "No verified grant" in source["redistribution_rights"]
     for row in rows:
-        if row["Quality Flag"] == builder.GSCI_FLAG:
+        if row["Quality Flag"] == builder.GSCI_FLAG and row["Date"] != builder.BASE_DATE:
             notes = row["Source Notes"].lower()
             assert "back-calculated" in notes and "holidays" in notes and "1991-05-01" in notes
 
 
 def test_gsci_calendar_is_unchanged_from_versioned_baseline(rows, baseline):
-    assert [row["Date"] for row in rows if row["Date"] <= "1991-01-02"] == [
-        row["Date"] for row in baseline if row["Date"] <= "1991-01-02"]
+    assert [row["Date"] for row in rows if gsci_daily.FIRST_DATE <= row["Date"] <= "1991-01-02"] == [
+        row["Date"] for row in baseline if gsci_daily.FIRST_DATE <= row["Date"] <= "1991-01-02"]
 
 
 def test_migration_preserves_later_historical_returns_and_splices(rows, baseline, metadata):
@@ -194,7 +194,7 @@ def test_quality_flags_and_segment_counts(rows, metadata):
     flags = {row["Quality Flag"] for row in rows}
     assert flags == {builder.GSCI_FLAG, builder.BCOM_FLAG, builder.DBC_FLAG}
     counts = {flag: sum(row["Quality Flag"] == flag for row in rows) for flag in flags}
-    assert counts[builder.GSCI_FLAG] == 5255
+    assert counts[builder.GSCI_FLAG] == 5256  # 1969-12-31 base plus 5,255 daily rows
     assert counts[builder.BCOM_FLAG] == 3781
     assert counts[builder.DBC_FLAG] > 5000
     assert metadata["segment_row_counts"] == counts
@@ -269,3 +269,26 @@ def test_historical_bcom_rejects_incomplete_cache(tmp_path, monkeypatch):
     monkeypatch.setattr(builder, "fetch_chart", unavailable)
     with pytest.raises(RuntimeError, match="no valid cache"):
         builder.load_historical_chart(tmp_path, "^BCOM", date(2026, 9, 30))
+
+
+def test_gsci_base_row_is_the_december_1969_index_base(rows):
+    base, first = rows[0], rows[1]
+    assert base["Date"] == builder.BASE_DATE and first["Date"] == gsci_daily.FIRST_DATE
+    assert (base["Close"], base["Adj Close"], base["Price Return"], base["Total Return"]) == ("100", "100", "", "")
+    assert base["Quality Flag"] == builder.GSCI_FLAG and base["Source"] == builder.BASE_SOURCE
+    assert (first["Close"], first["Adj Close"], first["Price Return"], first["Total Return"]) == ("100", "100", "0", "0")
+
+
+def test_january_1970_matches_the_goldman_monthly_workbook(rows):
+    # Goldman Sachs' monthly GSCI workbook (Duke course copy) is 100 at 1969-12-31; its
+    # January 1970 returns must equal CMDTY's base-to-month-end returns.
+    path = ROOT / "sources/raw/cmdty_1970s_research/duke_gsci_0406.xls"
+    if not path.exists():
+        pytest.skip("Duke GSCI workbook not cached")
+    xlrd = pytest.importorskip("xlrd")
+    book = xlrd.open_workbook(str(path))
+    january = [row for row in rows if row["Date"].startswith("1970-01")][-1]
+    for sheet, column in (("GSCI-TR", "Adj Close"), ("GSCI-ER", "Close")):
+        values = book.sheet_by_name(sheet)
+        assert values.cell_value(2, 1) == 100.0
+        assert abs(Decimal(january[column]) / 100 - Decimal(str(values.cell_value(3, 1))) / 100) < Decimal("1e-8")
