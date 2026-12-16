@@ -236,6 +236,133 @@ def fetch_oecd_yields(raw_dir: Path, refresh_static_sources: bool = False) -> di
     return yields
 
 
+SWINKELS_URL = "https://dataverse.nl/api/access/datafile/512630"
+SWINKELS_SHEETS = {"SWE": "Sweden_SE_1920", "NOR": "Norway_NO_1921"}
+IMF_BOND_YIELD_URL = "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,MFS_IR/ITA+ESP.S13BOND_RT_PT_A_PT.M"
+IMF_COUNTRIES = ("ITA", "ESP")
+ODS_NS = {
+    "table": "urn:oasis:names:tc:opendocument:xmlns:table:1.0",
+    "office": "urn:oasis:names:tc:opendocument:xmlns:office:1.0",
+}
+
+
+def parse_swinkels_yields(ods_bytes: bytes) -> dict[str, dict[str, float]]:
+    """Month-end 10-year yields (decimal) for Sweden and Norway from Swinkels' workbook.
+
+    Swinkels, "Historical Data: International monthly government bond returns"
+    (DataverseNL, doi 10.34894/YWT2IX, CC BY 4.0); column "Yield 10Y" of the country sheets
+    (Riksbank and Norges Bank series).
+    """
+    table_tag = "{%s}table" % ODS_NS["table"]
+    row_tag = "{%s}table-row" % ODS_NS["table"]
+    repeat = "{%s}number-columns-repeated" % ODS_NS["table"]
+    office = "{%s}" % ODS_NS["office"]
+    with ZipFile(BytesIO(ods_bytes)) as archive:
+        root = ET.fromstring(archive.read("content.xml"))
+    wanted = {sheet: iso for iso, sheet in SWINKELS_SHEETS.items()}
+    result: dict[str, dict[str, float]] = {}
+    for table in root.iter(table_tag):
+        iso = wanted.get(table.get("{%s}name" % ODS_NS["table"]))
+        if iso is None:
+            continue
+        series: dict[str, float] = {}
+        for row in table.iter(row_tag):
+            values: list[str | None] = []
+            for cell in row:
+                count = min(int(cell.get(repeat, "1")), 4)
+                value = cell.get(office + "date-value") or cell.get(office + "value")
+                values.extend([value] * count)
+                if len(values) >= 2:
+                    break
+            if len(values) >= 2 and values[0] and values[1] and re.match(r"\d{4}-\d{2}-\d{2}", values[0]):
+                series[values[0][:7]] = float(values[1]) / 100.0
+        result[iso] = series
+    if set(result) != set(SWINKELS_SHEETS) or any(not series for series in result.values()):
+        raise ValueError("Swinkels workbook lacks the Sweden or Norway yield sheet")
+    return result
+
+
+def fetch_swinkels_yields(raw_dir: Path, refresh_static_sources: bool = False) -> dict[str, dict[str, float]]:
+    content = cached_binary(raw_dir, f"{ASSET_ID}_swinkels_intl_govt_bond_returns.ods", SWINKELS_URL,
+                            refresh_static_sources, "Swinkels international government bond workbook")
+    return parse_swinkels_yields(content)
+
+
+def parse_imf_bond_yields(text: str) -> dict[str, dict[str, float]]:
+    """Monthly government bond yields (decimal) from an IMF MFS_IR SDMX-CSV response."""
+    result: dict[str, dict[str, float]] = {iso: {} for iso in IMF_COUNTRIES}
+    for row in csv.DictReader(text.lstrip("\ufeff").splitlines()):
+        iso, period, value = row.get("COUNTRY"), row.get("TIME_PERIOD", ""), row.get("OBS_VALUE", "")
+        if iso in result and row.get("INDICATOR") == "S13BOND_RT_PT_A_PT" and value and re.match(r"\d{4}-M\d{2}$", period):
+            result[iso][f"{period[:4]}-{period[6:8]}"] = float(value) / 100.0
+    if any(not series for series in result.values()):
+        raise ValueError("IMF response lacks Italian or Spanish government bond yields")
+    return result
+
+
+def fetch_imf_bond_yields(raw_dir: Path, refresh_static_sources: bool = False) -> dict[str, dict[str, float]]:
+    path = raw_dir / f"{ASSET_ID}_imf_mfs_ir_bond_yields.csv"
+    if refresh_static_sources or not path.exists():
+        log("Fetching IMF MFS_IR government bond yields for Italy and Spain ...")
+        response = requests.get(IMF_BOND_YIELD_URL, params={"startPeriod": "1969", "endPeriod": "2008"},
+                                headers={"Accept": "application/vnd.sdmx.data+csv;version=1.0.0",
+                                         "User-Agent": "Mozilla/5.0"}, timeout=120)
+        response.raise_for_status()
+        path.write_text(response.text, encoding="utf-8")
+    return parse_imf_bond_yields(path.read_text(encoding="utf-8"))
+
+
+def supplement_yields(
+    oecd: dict[str, dict[str, float]], extra: dict[str, dict[str, float]],
+) -> dict[str, dict[str, float]]:
+    """Add months before each country's first OECD yield from a supplementary national series."""
+    combined = {iso: dict(series) for iso, series in oecd.items()}
+    for iso, series in extra.items():
+        first = min(combined.get(iso, {}) or {"9999-12": 0.0})
+        for month, value in series.items():
+            if month < first:
+                combined.setdefault(iso, {})[month] = value
+    return combined
+
+
+def load_model_yields(raw_dir: Path, refresh_static_sources: bool = False) -> dict[str, dict[str, float]]:
+    """OECD 10-year yields, extended back with Swinkels (Sweden, Norway) and IMF (Italy, Spain)."""
+    yields = fetch_oecd_yields(raw_dir, refresh_static_sources)
+    yields = supplement_yields(yields, fetch_swinkels_yields(raw_dir, refresh_static_sources))
+    return supplement_yields(yields, fetch_imf_bond_yields(raw_dir, refresh_static_sources))
+
+
+def canada_annual_bond_returns(yields: dict[str, dict[str, float]], first: int, last: int) -> dict[int, Decimal]:
+    """Calendar-year local total returns of the 10-year par-bond model on Canada's OECD yields.
+
+    JST R6 has no Canadian bond returns, so Canada would otherwise carry no weight in the
+    anchor basket. Only complete years (twelve monthly returns) are produced.
+    """
+    monthly = monthly_bond_returns({"CAN": yields.get("CAN", {})})["CAN"]
+    annual: dict[int, Decimal] = {}
+    for year in range(first, last + 1):
+        months = [monthly.get(f"{year:04d}-{month:02d}") for month in range(1, 13)]
+        if all(value is not None for value in months):
+            growth = Decimal("1")
+            for value in months:
+                growth *= Decimal("1") + value
+            annual[year] = growth - Decimal("1")
+    return annual
+
+
+def anchor_records(records: list[dict[str, str]], yields: dict[str, dict[str, float]]) -> list[dict[str, str]]:
+    """JST records with Canada's missing bond returns filled from the yield model."""
+    canada = canada_annual_bond_returns(yields, FIRST_ANCHOR_YEAR - 1, ETF_BLEND_START.year)
+    filled = []
+    for row in records:
+        if row.get("iso") == "CAN" and row.get("year") and not row.get("bond_tr", "").strip():
+            year = int(Decimal(row["year"]))
+            if year in canada:
+                row = {**row, "bond_tr": str(canada[year])}
+        filled.append(row)
+    return filled
+
+
 def _japanese_era_to_iso(value: str) -> str | None:
     """Convert a JST CSV date like 'S49.9.24' / 'H1.1.4' / 'R3.4.1' to ISO."""
     match = re.match(r"\s*([SHR])(\d+)\.(\d+)\.(\d+)\s*$", value)
@@ -247,20 +374,29 @@ def _japanese_era_to_iso(value: str) -> str | None:
 
 
 def parse_mof_jgb_10y(content: bytes) -> dict[str, float]:
-    """Parse daily 10-year JGB yields (decimal) from the Japanese MoF historical CSV."""
+    """Parse daily 10-year JGB yields (decimal) from the Japanese MoF historical CSV.
+
+    The 10-year node is continuous only from 1986-07; before it the 9-year node (continuous
+    from 1974-09) stands in, as in Swinkels' international bond returns.
+    """
     lines = [line for line in content.decode("cp932", errors="replace").splitlines() if line.strip()]
     header = lines[1].split(",")  # row 1 holds maturity labels; row 0 is a title
     ten_year_index = next(i for i, label in enumerate(header) if label.strip().startswith("10"))
-    yields: dict[str, float] = {}
+    nine_year_index = next(i for i, label in enumerate(header) if label.strip().startswith("9"))
+    ten: dict[str, float] = {}
+    nine: dict[str, float] = {}
     for line in lines[2:]:
         cells = line.split(",")
         iso = _japanese_era_to_iso(cells[0])
-        if iso is None or len(cells) <= ten_year_index:
+        if iso is None:
             continue
-        raw_value = cells[ten_year_index].strip()
-        if raw_value in ("", "-"):
-            continue
-        yields[iso] = float(raw_value) / 100.0
+        for index, target in ((ten_year_index, ten), (nine_year_index, nine)):
+            raw_value = cells[index].strip() if len(cells) > index else ""
+            if raw_value not in ("", "-"):
+                target[iso] = float(raw_value) / 100.0
+    first_ten = min(day for day in ten if day >= "1986-07-01") if any(day >= "1986-07-01" for day in ten) else None
+    yields = {day: value for day, value in nine.items() if first_ten is None or day < first_ten}
+    yields.update({day: value for day, value in ten.items() if first_ten is not None and day >= first_ten})
     return yields
 
 
@@ -904,7 +1040,8 @@ def rebuild_early_path(
     """
     raw_dir = root / "sources" / "raw"
     records = parse_jst_rows(cached_binary(raw_dir, f"{ASSET_ID}_jst_macrohistory_r6.xlsx", JST_URL, False, "JST Macrohistory workbook"))
-    annual_returns, weights_by_year = jst_basket(records, xrusd_overrides)
+    yields = load_model_yields(raw_dir, False)
+    annual_returns, weights_by_year = jst_basket(anchor_records(records, yields), xrusd_overrides)
     base_dates = load_base_dates(root / "data" / "processed" / "us_large_cap_sp500.csv", date.today())
     grid = [day for day in base_dates if (grid_start or START_DATE.isoformat()) <= day < blend_start]
     grid_set = set(grid)
@@ -917,7 +1054,7 @@ def rebuild_early_path(
     }
     override = {iso: {day: value for day, value in series.items() if day in grid_set} for iso, series in sources.items()}
     return build_early_daily_returns(
-        grid, weights_by_year, fetch_bis_fx(raw_dir, False), fetch_oecd_yields(raw_dir, False), annual_returns, override,
+        grid, weights_by_year, fetch_bis_fx(raw_dir, False), yields, annual_returns, override,
     )
 
 
@@ -931,7 +1068,7 @@ def main() -> None:
     refresh_static = args.refresh_static_sources
     jst_bytes = cached_binary(raw_dir, f"{ASSET_ID}_jst_macrohistory_r6.xlsx", JST_URL, refresh_static, "JST Macrohistory workbook")
     fx_levels = fetch_bis_fx(raw_dir, refresh_static)
-    yields = fetch_oecd_yields(raw_dir, refresh_static)
+    yields = load_model_yields(raw_dir, refresh_static)
     jgb_yields = fetch_mof_jgb_10y(raw_dir, refresh_static)
     gilt_yields = fetch_boe_gilt_10y(raw_dir, refresh_static)
     log(f"Fetching {BND_SYMBOL} ...")
@@ -942,7 +1079,7 @@ def main() -> None:
     (raw_dir / f"{ASSET_ID}_yahoo_bwx_chart.json").write_text(json.dumps(bwx_payload), encoding="utf-8")
 
     log("Building GLBOND rows ...")
-    annual_returns, weights_by_year = jst_basket(parse_jst_rows(jst_bytes))
+    annual_returns, weights_by_year = jst_basket(anchor_records(parse_jst_rows(jst_bytes), yields))
     base_dates = load_base_dates(root / "data" / "processed" / "us_large_cap_sp500.csv", end_date)
     itt_returns = load_itt_daily_total_returns(root / "data" / "processed" / ITT_CSV_NAME)
     daily_bond_sources = {

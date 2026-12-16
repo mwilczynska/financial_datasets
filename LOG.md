@@ -1,5 +1,19 @@
 # Project Log
 
+## 2026-12-16 — GLBOND national yield legs and Canada
+
+- Countries without an OECD yield fell back to the basket-average bond move.
+  GLBOND now adds month-end Swinkels yields for Sweden (1919+) and Norway
+  (1921+, CC BY 4.0), IMF government bond yields for Italy (1980+) and Spain
+  (1978+), and Japan's daily MoF 9-year yield from 1974-09 (10-year from
+  1986-07) before each country's previous coverage.
+- JST R6 has no Canadian bond returns, so Canada had no weight. Its annual
+  local return now comes from the 10-year par-bond model on OECD yields, giving
+  it its real-GDP weight (about 4-5%). The anchor moves from 7.92% to 8.44% in
+  1970 and by up to about 0.6 points in other years.
+- Applied with `scripts/rechain_global_bonds.py --baseline-ref` (baseline
+  agreement 1.7e-10); GLBOND2X follows.
+
 ## 2026-12-16 — Calibrated GLSTBOND 2-year interpolation
 
 - GLSTBOND estimated a 2-year yield for countries without one as a straight

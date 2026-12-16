@@ -6,6 +6,16 @@ target_frequency: daily
 output_contract: yahoo_compatible_ohlcv_plus_returns
 status: complete_model_derived_public_source_proxy
 sources:
+  - name: Swinkels international monthly government bond workbook
+    role: month_end_10y_yields_sweden_norway_before_oecd
+    status: active_model_input
+    url: https://dataverse.nl/api/access/datafile/512630
+    notes: CC BY 4.0 (doi 10.34894/YWT2IX). Yield 10Y column for Sweden (1919+) and Norway (1921+).
+  - name: IMF MFS_IR government bond yields
+    role: monthly_yields_italy_spain_before_oecd
+    status: active_model_input
+    url: https://api.imf.org/external/sdmx/2.1/data/IMF.STA,MFS_IR/ITA+ESP.S13BOND_RT_PT_A_PT.M
+    notes: Italy from 1980-01, Spain from 1978-03. Reuse with attribution; one cached request per deliberate rebuild.
   - name: Jorda-Schularick-Taylor Macrohistory Database
     role: annual_level_anchor_and_gdp_weights
     status: active_model_input

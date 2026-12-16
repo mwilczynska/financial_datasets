@@ -18,9 +18,11 @@ from build_global_bonds import (  # noqa: E402
     BWX_WEIGHT,
     EARLY_FLAG,
     ETF_BLEND_FLAG,
+    anchor_records,
     close_series,
     jst_annual_unhedged_returns,
     jst_basket,
+    load_model_yields,
     parse_jst_rows,
 )
 
@@ -118,7 +120,8 @@ def test_global_bonds_early_segment_anchors_to_jst_annual_returns():
     by_year: dict[int, list[dict[str, str]]] = {}
     for row in rows:
         by_year.setdefault(date.fromisoformat(row["Date"]).year, []).append(row)
-    annual = jst_annual_unhedged_returns(parse_jst_rows(RAW_JST.read_bytes()))
+    # Canada has no JST bond return; the anchor fills it from the OECD-yield par-bond model.
+    annual = jst_annual_unhedged_returns(anchor_records(parse_jst_rows(RAW_JST.read_bytes()), load_model_yields(RAW_JST.parent)))
 
     for year in range(1970, 2007):
         growth = Decimal("1")
@@ -219,11 +222,18 @@ def test_global_bonds_basket_weights_are_economically_sane():
 
 def test_global_bonds_daily_rate_leg_coverage():
     # The three largest weights get a genuinely daily bond return (US in-repo Treasury TR from
-    # 1970, Japan MoF 10y from 1986-07, UK BoE 10y spot from 1979); everyone else stays
+    # 1970, Japan MoF 9y from 1974-09 then 10y from 1986-07, UK BoE 10y spot from 1979); everyone else stays
     # monthly. This guards that the daily rate sources are actually wired into the build.
     if not BUILD_META.exists():
         pytest.skip("build metadata not present")
     coverage = json.loads(BUILD_META.read_text(encoding="utf-8"))["daily_rate_coverage"]
     assert coverage["USA"]["first"] <= "1970-01-31" and coverage["USA"]["count"] > 9000
-    assert "1986-01-01" <= coverage["JPN"]["first"] <= "1986-12-31" and coverage["JPN"]["count"] > 4000
+    assert "1974-09-01" <= coverage["JPN"]["first"] <= "1974-12-31" and coverage["JPN"]["count"] > 8000  # 9-year MoF node before 1986-07
     assert "1979-01-01" <= coverage["GBR"]["first"] <= "1979-12-31" and coverage["GBR"]["count"] > 6000
+
+
+def test_global_bonds_anchor_includes_canada_with_its_gdp_weight():
+    records = anchor_records(parse_jst_rows(RAW_JST.read_bytes()), load_model_yields(RAW_JST.parent))
+    _, weights = jst_basket(records)
+    for year in (1970, 1985, 2005):
+        assert Decimal("0.02") < weights[year]["CAN"] < Decimal("0.08")

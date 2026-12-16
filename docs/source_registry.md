@@ -763,6 +763,20 @@ The observed segment uses a daily BND/BWX unhedged blend.
 - Caveats: monthly frequency (not daily); countries without an early yield are basket-proxied on
   the bond-price leg until their data begins, but still carry daily FX.
 
+### Swinkels international monthly government bond workbook (GLBOND Sweden and Norway legs)
+
+- Status: `active_model_input`
+- URL: https://dataverse.nl/api/access/datafile/512630 (DataverseNL doi 10.34894/YWT2IX; figshare doi 10.25397/eur.8152748)
+- Role: month-end 10-year yields ("Yield 10Y") for Sweden (from 1919-12, Riksbank series) and Norway (from 1921-01, Norges Bank series), used in GLBOND before each country's OECD coverage (1986-12 and 1985-01).
+- Caveats: CC BY 4.0; cite Swinkels, "Data: International Government Bond Returns Since 1947". Month-end yields join OECD monthly averages at the switch month.
+
+### IMF MFS_IR government bond yields (GLBOND Italy and Spain legs)
+
+- Status: `active_model_input`
+- URL: https://api.imf.org/external/sdmx/2.1/data/IMF.STA,MFS_IR/ITA+ESP.S13BOND_RT_PT_A_PT.M
+- Role: monthly government bond yields for Italy (from 1980-01) and Spain (from 1978-03), used in GLBOND before OECD coverage (1991-03 and 1980-01); one targeted request is cached as `sources/raw/global_bonds_imf_mfs_ir_bond_yields.csv`.
+- Caveats: IMF content is reusable with attribution; automated bulk downloads need IMF permission, so only this static request is made, and only by deliberate full rebuilds. Sampling is not stated.
+
 ### MoF Japan historical JGB yields (`jgbcm_all.csv`)
 
 - Status: `active_model_input`

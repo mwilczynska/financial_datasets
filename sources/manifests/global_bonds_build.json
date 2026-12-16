@@ -7,7 +7,7 @@
   "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/global_bonds.csv",
-  "csv_sha256": "227f81dbd8ce1fef97bd9bbc5e192086d124d1355b58bdb7e61b9500fc608060",
+  "csv_sha256": "40aad9968fed97d8b4c63c9bbc2fa8207a91595fb066aad36b901aea27770266",
   "parquet_written": true,
   "quality_flags": [
     "model_jst_anchored_daily_fx_monthly_yield_global_govt_bond_unhedged",
@@ -53,9 +53,9 @@
       "count": 9457
     },
     "JPN": {
-      "first": "1986-07-08",
+      "first": "1974-09-25",
       "last": "2007-10-10",
-      "count": 5364
+      "count": 8341
     },
     "GBR": {
       "first": "1979-01-03",
@@ -113,6 +113,19 @@
       "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
       "returns_changed": 254,
       "method": "published return + (path on the 1969-12-31 grid - path on the old grid)"
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:55:50.559926+00:00",
+      "reason": "Added national yield legs (Sweden and Norway from Swinkels, Italy and Spain from IMF, Japan's 9-year MoF yield from 1974) and Canada to the JST anchor basket via its OECD 10-year yields",
+      "segment_flag": "model_jst_anchored_daily_fx_monthly_yield_global_govt_bond_unhedged",
+      "rows_replaced": 9536,
+      "method": "published return + (rebuilt path - rebuilt baseline path); baseline: model at HEAD"
     }
-  ]
+  ],
+  "supplementary_yield_sources": {
+    "SWE, NOR": "Swinkels international monthly government bond workbook (DataverseNL doi 10.34894/YWT2IX, CC BY 4.0), month-end Yield 10Y, before OECD coverage",
+    "ITA, ESP": "IMF MFS_IR S13BOND_RT_PT_A_PT monthly government bond yields, before OECD coverage",
+    "JPN": "MoF 9-year daily yield before the 10-year node starts (1986-07)",
+    "CAN": "JST has no bond_tr; anchor uses calendar-year returns of the OECD 10-year par-bond model"
+  }
 }
