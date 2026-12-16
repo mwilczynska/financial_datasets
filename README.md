@@ -121,8 +121,9 @@ Exchange rates (`AUDUSD`, `EURUSD`, `GBPUSD`) are daily spot rates in USD per
 one unit of foreign currency: BIS daily rates through 1998, then ECB reference
 rates. They carry no interest income and follow the source calendars, not the
 U.S. trading calendar. `EURUSD` before 1999 is the Deutsche Mark at the fixed
-euro conversion rate, and `AUDUSD` for 1970 is modeled from sterling because
-the Australian dollar was pegged to it. ECB rates are set around 14:15 CET,
+euro conversion rate. `AUDUSD` in 1970 uses observed BIS month-end rates, with
+the days in between modeled from sterling because the Australian dollar was
+pegged to it. ECB rates are set around 14:15 CET,
 hours before the U.S. close. See the [FX methodology](docs/methodology_fx.md).
 
 Leveraged 2x datasets follow current 2x funds: `USLCAP2X` (ProShares SSO),

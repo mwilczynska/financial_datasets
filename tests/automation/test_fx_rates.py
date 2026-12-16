@@ -168,3 +168,16 @@ def test_historical_levels_model_1970_aud_and_check_the_splice() -> None:
         fx.historical_levels(pair, aud, wrong, gbp)
     with pytest.raises(RuntimeError, match="no peg model"):
         fx.historical_levels(pair, aud, ecb)
+
+
+def test_month_end_anchor_meets_observed_month_ends_and_keeps_daily_shape() -> None:
+    path = {"1969-12-31": Decimal("1.10"), "1970-01-02": Decimal("1.11"), "1970-01-05": Decimal("1.10"),
+            "1970-01-30": Decimal("1.12")}
+    month_end = {"1969-12": Decimal(1) / Decimal("1.118"), "1970-01": Decimal(1) / Decimal("1.118")}
+    anchored = fx.anchor_to_month_ends(path, month_end)
+    assert anchored["1969-12-31"] == Decimal(1) / (Decimal(1) / Decimal("1.118"))
+    assert anchored["1970-01-30"] == Decimal(1) / (Decimal(1) / Decimal("1.118"))
+    path_move = path["1970-01-05"] / path["1970-01-02"]
+    anchored_move = anchored["1970-01-05"] / anchored["1970-01-02"]
+    step = (anchored["1970-01-02"] / path["1970-01-02"]) / (anchored["1969-12-31"] / path["1969-12-31"])
+    assert abs(anchored_move / path_move - step) < Decimal("1e-12")

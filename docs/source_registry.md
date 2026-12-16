@@ -905,7 +905,7 @@ Daily spot rates in USD per unit of foreign currency. Details, hashes and terms 
   arrived truncated, so the builder fetches decade chunks. BIS releases weekly and names the ECB as its primary source of
   recent daily data. The DBnomics mirror used by GLBOND ended on 2025-07-08.
 - Caveats: fixing time of pre-1999 observations is not stated; the German series before 1999 is the Deutsche Mark at
-  1.95583 per euro; 1970 AUD is modeled from sterling. Terms require citing the BIS and restrict commercial use that adds a
+  1.95583 per euro; 1970 AUD month ends are BIS end-of-period rates (`M.AU.AUD.E`) with days modeled from sterling. Terms require citing the BIS and restrict commercial use that adds a
   charge for users.
 
 ### ECB euro foreign exchange reference rates

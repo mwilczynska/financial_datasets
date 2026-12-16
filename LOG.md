@@ -1,5 +1,17 @@
 # Project Log
 
+## 2026-12-16 — Observed 1970 AUD month ends
+
+- AUDUSD's 1970 rows were BIS daily sterling divided by the 1971 peg ratio.
+  BIS publishes end-of-period AUD rates for every 1970 month (equal to its daily
+  rate on the last business day in 1971), so each 1970 month end is now that
+  observed rate and the days in between follow sterling with a constant daily
+  adjustment (`fx_rates.anchor_to_month_ends`). Month ends range from USD 1.110
+  to 1.121; the first daily quote, 1971-01-04, is 0.21% below 1970-12-31.
+- The full builder reproduced every later published row exactly; only the
+  1970 rows and the 1971-01-04 return changed. New flag:
+  `model_sterling_peg_path_anchored_to_bis_month_end_aud_usd`.
+
 ## 2026-12-16 — CPI deflator: unrevised series, month-end placement
 
 - The daily CPI used seasonally adjusted CPI-U (`CUSR0000SA0`) placed on the
