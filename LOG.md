@@ -1,5 +1,22 @@
 # Project Log
 
+## 2026-12-16 — Ex-U.S. path in GLSTOCK 1970-1990
+
+- GLSTOCK's 1970-1989 segment used USLCAP's daily path scaled to MSCI World
+  annual returns, so its months moved with U.S. stocks (0.991 monthly
+  correlation), and the 1990 gap was plain USLCAP. Each month now compounds to
+  a real-GDP-weighted blend of USLCAP and a 15-country ex-U.S. USD return built
+  from OECD monthly share prices (CC BY 4.0), month-end BIS exchange rates and
+  JST dividend yields; days keep USLCAP's shape and years keep the MSCI anchor.
+  The 1970-1989 correlation with U.S. stocks is now 0.803 (observed 1990-2008:
+  0.844); 1990 changes from -9.50% to -11.03%.
+- The ex-U.S. path correlates 0.85 with French's EAFE-weighted international
+  index over 1975-1990 (a local check only; French data is not an input).
+  `scripts/rechain_global_stocks.py` rebuilt the segment and GLSTOCK2X without
+  refetching Fama/French or VT data. New flags:
+  `model_msci_world_annual_anchored_us_daily_exus_monthly_path` and
+  `model_us_daily_exus_monthly_path_gap_until_ff_developed_daily`.
+
 ## 2026-12-16 — Official yen rate in the GLBOND anchor
 
 - JST R6 keeps Japan on black-market exchange rates through 1970 (380 yen per

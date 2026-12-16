@@ -7,21 +7,21 @@
   "first_date": "1970-01-02",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/global_stocks.csv",
-  "csv_sha256": "59e9621e928c69a1ecdaca662c581aad2d532a9a6ebc0611c319a86eaf45abb5",
+  "csv_sha256": "518bab3555f6581f76ac4b651775760040297cd4b82eb98923512ed50cef279f",
   "parquet_written": true,
   "quality_flags": [
-    "model_msci_world_annual_return_scaled_uslcap_daily_proxy",
-    "model_uslcap_daily_proxy_gap_until_ff_developed_daily",
+    "model_msci_world_annual_anchored_us_daily_exus_monthly_path",
+    "model_us_daily_exus_monthly_path_gap_until_ff_developed_daily",
     "observed_fama_french_developed_market_total_return",
     "observed_vt_etf_adjusted_total_return"
   ],
   "ff_developed_start": "1990-07-02",
   "vt_inception": "2008-06-26",
   "segment_counts": {
-    "model_msci_world_annual_return_scaled_uslcap_daily_proxy": 5054,
-    "model_uslcap_daily_proxy_gap_until_ff_developed_daily": 126,
+    "model_msci_world_annual_anchored_us_daily_exus_monthly_path": 5054,
+    "model_us_daily_exus_monthly_path_gap_until_ff_developed_daily": 126,
     "observed_fama_french_developed_market_total_return": 4694,
-    "observed_vt_etf_adjusted_total_return": 4544
+    "observed_vt_etf_adjusted_total_return": 4645
   },
   "last_incremental_update_utc": "2026-12-15T11:29:33.896955+00:00",
   "incremental_update": {
@@ -35,6 +35,51 @@
         "first_date": "2026-11-11",
         "last_date": "2026-12-14"
       }
+    }
+  },
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T02:46:01.092301+00:00",
+      "reason": "Early path blends USLCAP with a GDP-weighted ex-U.S. monthly return (OECD share prices, BIS FX, JST dividend yields) instead of USLCAP alone",
+      "rows_replaced": 5179,
+      "segment_flags": [
+        "model_msci_world_annual_anchored_us_daily_exus_monthly_path",
+        "model_us_daily_exus_monthly_path_gap_until_ff_developed_daily"
+      ],
+      "inputs": {
+        "oecd_share_prices": {
+          "mode": "cached",
+          "path": "sources/raw/global_stocks_oecd_share_prices_1969_1990.csv",
+          "sha256": "43e06b501ee14f23c119cc4f70458e7108764ba3f4a1a210be531d21901e59e7"
+        },
+        "jst_macrohistory": {
+          "mode": "cached",
+          "path": "sources/raw/global_stocks_jst_macrohistory_r6.xlsx",
+          "sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d"
+        },
+        "bis_daily_fx": {
+          "mode": "cached",
+          "path": "sources/raw/global_bonds_bis_fx.json",
+          "sha256": "2c4d9b7ab0bf2f909d9bf0d43651b63850c8a077e85a7c422b6c4a04d167ab10"
+        }
+      }
+    }
+  ],
+  "historical_sources": {
+    "oecd_share_prices": {
+      "mode": "cached",
+      "path": "sources/raw/global_stocks_oecd_share_prices_1969_1990.csv",
+      "sha256": "43e06b501ee14f23c119cc4f70458e7108764ba3f4a1a210be531d21901e59e7"
+    },
+    "jst_macrohistory": {
+      "mode": "cached",
+      "path": "sources/raw/global_stocks_jst_macrohistory_r6.xlsx",
+      "sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d"
+    },
+    "bis_daily_fx": {
+      "mode": "cached",
+      "path": "sources/raw/global_bonds_bis_fx.json",
+      "sha256": "2c4d9b7ab0bf2f909d9bf0d43651b63850c8a077e85a7c422b6c4a04d167ab10"
     }
   }
 }

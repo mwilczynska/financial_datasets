@@ -38,8 +38,16 @@ def total_returns(rows: list[dict[str, str]]) -> dict[str, Decimal]:
     return {row["Date"]: Decimal(row["Total Return"]) for row in rows if row["Total Return"].strip()}
 
 
-def rechain(rows: list[dict[str, str]], replacements: Returns) -> list[dict[str, str]]:
-    """Replace model-row returns and re-compound every level from the first row."""
+def rechain(
+    rows: list[dict[str, str]], replacements: Returns,
+    relabels: dict[str, tuple[str, str, str]] | None = None,
+) -> list[dict[str, str]]:
+    """Replace model-row returns and re-compound every level from the first row.
+
+    `relabels` maps dates to a new (Source, Quality Flag, Source Notes) for rows whose
+    model definition changed.
+    """
+    relabels = relabels or {}
     if not rows:
         raise ValueError("No rows to re-chain")
     dates = [row["Date"] for row in rows]
@@ -50,10 +58,14 @@ def rechain(rows: list[dict[str, str]], replacements: Returns) -> list[dict[str,
         raise ValueError(f"Replacement dates not in the dataset after its first row: {sorted(unknown)[:5]}")
 
     output = [dict(rows[0])]
+    if rows[0]["Date"] in relabels:
+        output[0]["Source"], output[0]["Quality Flag"], output[0]["Source Notes"] = relabels[rows[0]["Date"]]
     close = Decimal(rows[0]["Close"])
     adjusted = Decimal(rows[0]["Adj Close"])
     for row in rows[1:]:
         updated = dict(row)
+        if row["Date"] in relabels:
+            updated["Source"], updated["Quality Flag"], updated["Source Notes"] = relabels[row["Date"]]
         if row["Date"] in replacements:
             price_return, total_return = replacements[row["Date"]]
             updated["Price Return"] = round_number(price_return)

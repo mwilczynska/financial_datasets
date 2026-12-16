@@ -15,7 +15,7 @@
   "synthetic_rows": 14326,
   "observed_etf_rows": 160,
   "csv_path": "data/processed/global_stocks_2x.csv",
-  "csv_sha256": "da7a586719ad3217edacb323892afffa794e462b6ba92a06defb5b88b15506a5",
+  "csv_sha256": "414164a6e2cf82765a579775d32315bd8dc87a61a734639027a15d5d7341f90c",
   "parquet_written": true,
   "quality_flags": [
     "model_2x_daily_reset_synthetic_from_glstock_total_return_minus_financing_and_wldu_fee",
@@ -45,5 +45,14 @@
         "last_date": "2026-12-14"
       }
     }
-  }
+  },
+  "model_rechains": [
+    {
+      "timestamp_utc": "2026-12-16T02:46:01.521849+00:00",
+      "reason": "Early path blends USLCAP with a GDP-weighted ex-U.S. monthly return (OECD share prices, BIS FX, JST dividend yields) instead of USLCAP alone",
+      "segment_flag": "model_2x_daily_reset_synthetic_from_glstock_total_return_minus_financing_and_wldu_fee",
+      "rows_replaced": 5179,
+      "method": "return + 2 x change in global_stocks daily total return"
+    }
+  ]
 }

@@ -11,7 +11,7 @@
 
 Daily publication now uses each committed processed CSV as its historical baseline. Current approved sources are fetched over a bounded overlap; historical raw caches and historical endpoints are used only for deliberate full rebuilds. The publication gate checks the newly fetched responses and preserves all rows outside the permitted recent revision window. This matters while Yahoo `^BCOM` is unavailable: CMDTY can extend its observed DBC segment, but changing its historical source or benchmark remains a reviewed methodology decision. See [Dataset Update Source Policy](update_source_policy.md).
 
-Full historical builders validate fixed inputs for source identity where available, required splice dates, minimum observations, sorted unique dates, finite positive levels where applicable, and gaps before reuse. USLCAP caches the Kenneth French/CRSP Hi 30 ZIP (1970-1988); STT and ITT cache the Fed curve and VFISX/VFITX; LTT caches the Fed curve, `^TYX`, and VUSTX; GLSTOCK caches the Fama/French developed-market ZIP; CMDTY uses a pinned daily GSCI workbook and a preserved observation calendar, with validated BCOM/IRX charts required for raw-source full rebuilds. GLBOND and GLSTBOND use heavy JST/BIS/OECD/MoF/BoE historical inputs. Historical cache hashes and cache/fetch modes remain in full-build metadata. `--refresh-historical-sources` and `--refresh-static-sources` explicitly invoke historical builders. Source URLs, use, licensing, and validation caveats remain in the per-source entries below and the citation files.
+Full historical builders validate fixed inputs for source identity where available, required splice dates, minimum observations, sorted unique dates, finite positive levels where applicable, and gaps before reuse. USLCAP caches the Kenneth French/CRSP Hi 30 ZIP (1970-1988); STT and ITT cache the Fed curve and VFISX/VFITX; LTT caches the Fed curve, `^TYX`, and VUSTX; GLSTOCK caches the Fama/French developed-market ZIP and the 1969-1990 OECD share prices (with GLBOND's BIS FX and the JST workbook); CMDTY uses a pinned daily GSCI workbook and a preserved observation calendar, with validated BCOM/IRX charts required for raw-source full rebuilds. GLBOND and GLSTBOND use heavy JST/BIS/OECD/MoF/BoE historical inputs. Historical cache hashes and cache/fetch modes remain in full-build metadata. `--refresh-historical-sources` and `--refresh-static-sources` explicitly invoke historical builders. Source URLs, use, licensing, and validation caveats remain in the per-source entries below and the citation files.
 
 The per-alias cache and live-fetch decisions are listed in [Dataset Update Source Policy](update_source_policy.md).
 
@@ -650,16 +650,30 @@ licensed source, so the early history is model-derived and heavily caveated.
 - Status: `active_model_input`
 - Role: annual return anchor for the 1970-1989 model segment.
 - Current finding: MSCI World has public annual gross total-return history from 1970.
-- Caveats: annual returns are not daily observations. The build uses USLCAP daily returns as the
-  within-year path and applies a constant log overlay so each calendar year matches the annual
-  MSCI World gross return.
+- Caveats: annual returns are not daily observations. Months follow a GDP-weighted blend of
+  USLCAP and an ex-U.S. path, days follow USLCAP, and a constant log overlay makes each calendar
+  year match the annual MSCI World gross return.
 
 ### USLCAP Base Dataset
 
 - Status: `active_model_input`
 - Path: `data/processed/us_large_cap_sp500.csv`
-- Role: early daily path proxy and short 1990 gap fill.
-- Caveats: U.S.-biased proxy, not global equity history.
+- Role: within-month daily path and U.S. monthly leg for 1970-1990, including the 1990 gap.
+- Caveats: the daily shape inside each month is U.S.; monthly co-movement comes from the blend.
+
+### OECD Share Prices (`DF_FINMARK`, measure `SHARE`)
+
+- Status: `active_model_input`
+- URL: https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/.M.SHARE......?startPeriod=1969-01&endPeriod=1990-12&format=csvfilewithlabels
+- Role: monthly ex-U.S. price path for 15 developed markets, 1969-1990, cached as
+  `sources/raw/global_stocks_oecd_share_prices_1969_1990.csv`.
+- Current finding (2026-12-16): monthly coverage from 1968 for Australia, Canada, France, Germany,
+  Italy, Japan, the Netherlands, Switzerland, Sweden, Finland and the United Kingdom; Denmark 1983,
+  Belgium and Spain 1985, Norway 1986.
+- Caveats: national price indices, not total return; some are monthly averages. Converted with
+  month-end BIS rates (GLBOND's cache), with JST `eq_dp` dividend yields added and JST real-GDP
+  weights. OECD content published since July 2024 is CC BY 4.0. Over 1975-1990 the resulting
+  ex-U.S. return correlates 0.85 monthly with French's EAFE-weighted international index.
 
 ### Kenneth French Data Library / Developed 3 Factors Daily
 

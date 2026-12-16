@@ -14,12 +14,26 @@ sources:
   - name: MSCI World gross annual total returns
     role: early_annual_anchor
     status: active_model_input
-    notes: Public annual gross total-return figures for MSCI World, used only to anchor 1970-1989 annual returns. Daily path is model-derived from USLCAP daily returns.
+    notes: Public annual gross total-return figures for MSCI World, used only to anchor 1970-1989 annual returns. The monthly path blends USLCAP with an ex-U.S. path; days follow USLCAP.
   - name: USLCAP base dataset
-    role: early_daily_path_proxy
+    role: early_daily_path_and_us_monthly_leg
     status: active_model_input
     path: data/processed/us_large_cap_sp500.csv
-    notes: Supplies the daily return path for the 1970-1989 model segment before daily developed-market data is available.
+    notes: Supplies the within-month daily path and the U.S. monthly leg of the 1970-1990 model segment before daily developed-market data is available.
+  - name: OECD share prices (DF_FINMARK, measure SHARE)
+    role: early_exus_monthly_price_path
+    status: active_model_input
+    url: https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/.M.SHARE......?startPeriod=1969-01&endPeriod=1990-12&format=csvfilewithlabels
+    notes: Monthly national share price indices for 15 developed ex-U.S. markets, 1969-1990. OECD content is CC BY 4.0. Some indices are monthly averages.
+  - name: BIS daily exchange rates (WS_XRU via DBnomics, GLBOND cache)
+    role: early_exus_month_end_fx
+    status: active_model_input
+    notes: Month-end local currency per USD for the ex-U.S. monthly path; shared cache sources/raw/global_bonds_bis_fx.json.
+  - name: Jorda-Schularick-Taylor Macrohistory R6
+    role: early_exus_dividend_yields_and_gdp_weights
+    status: active_model_input
+    url: https://www.macrohistory.net/database/
+    notes: eq_dp dividend-price ratios and prior-year real GDP (rgdpmad x pop) weights for the ex-U.S. path and the U.S./ex-U.S. split. CC BY-NC-SA 4.0.
   - name: Kenneth French Data Library Developed 3 Factors Daily
     role: developed_market_daily_total_return
     status: active
@@ -38,6 +52,7 @@ validation:
     - positive_levels
     - return_arithmetic
     - msci_annual_model_match
+    - early_segment_not_us_only
     - raw_fama_french_segment_match
     - raw_vt_segment_match
 
