@@ -247,7 +247,7 @@ To be added after U.S. large-cap equities:
 - Role: alternative to Yahoo ^TYX for the 1977–1985 sub-period; not used in the implemented model after the initial FRED CSV retrieval timed out. This endpoint was not reassessed during the later CPI delivery repair.
 - Current finding: FRED documents DGS30 as a daily 30-year Treasury constant maturity yield sourced from Federal Reserve H.15.
 - Caveats:
-  - The 30-year series was discontinued from 2002-02-18 to 2006-02-09.
+  - Treasury issued no 30-year bonds from 2002-02-18 to 2006-02-09; the H.15 30-year series nevertheless carries values for that period (1,250 daily observations in 2002-2006, H.15 package checked 2026-12-16).
   - A yield series is not a coupon-aware observed total-return index.
   - CSV retrieval timed out in this environment during initial implementation.
 
@@ -443,7 +443,7 @@ post-inception return source.
 
 - Status: `reference`
 - URL: https://www.proshares.com/our-etfs/leveraged-and-inverse/upro
-- Role: parameter reference (3x daily S&P 500 objective; 0.91% expense ratio).
+- Role: parameter reference (3x daily S&P 500 objective). The model keeps the 0.91% expense ratio of its calibration; the fund page listed 0.88% on 2026-12-15.
 
 ## 3x Long-Term Treasury (TMF-like) / LTT3X
 
@@ -930,7 +930,7 @@ Daily spot rates in USD per unit of foreign currency. Details, hashes and terms 
   are crosses through the euro.
 - Current finding (2026-11-14): coverage 1999-01-04 to 2026-11-13. The BIS AUD series equals the ECB cross at six decimals
   on all 7,133 common days since 1999, and all three pairs agree within 8.0e-7 relative on the 1999 overlap.
-- Caveats: set around 14:15 CET, not at the U.S. close; published on TARGET business days for information purposes only;
+- Caveats: set around 14:10 CET (the ECB's daily concertation time; documented as 14:15 before December 2026), not at the U.S. close; published on TARGET business days for information purposes only;
   reuse requires citing the ECB (wording read from a page summary, not verbatim).
 
 ### FRED H.10 and RBA historical rates

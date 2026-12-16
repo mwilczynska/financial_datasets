@@ -8,7 +8,7 @@
   "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/fx_gbp_usd.csv",
-  "csv_sha256": "af2f13165008e94ba7fe8d432a8db3c92f513a0759e79e21fc0555678cde75c9",
+  "csv_sha256": "3c518dc0fca0dac66bc24fffd1c961f071729a38c5b0e937c591a52b15accc37",
   "parquet_written": true,
   "quality_flags": [
     "observed_bis_daily_gbp_usd",
@@ -72,6 +72,11 @@
         "last_date": "1999-12-30",
         "observations": 7600
       }
+    },
+    {
+      "timestamp_utc": "2026-12-16T04:01:05.794176+00:00",
+      "reason": "Source Notes: ECB concertation time is around 14:10 CET",
+      "rows_relabelled": 7157
     }
   ]
 }

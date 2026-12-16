@@ -8,7 +8,7 @@
   "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/fx_eur_usd.csv",
-  "csv_sha256": "a527a09c3155d2bdb86745e9a2b03fbdfb57e88d50c597c84ed409ea934a7846",
+  "csv_sha256": "2e359f198df1fc0a2dc49318c062093f81b177d4cdca2a7a6c192804f2b0b567",
   "parquet_written": true,
   "quality_flags": [
     "observed_ecb_reference_rate_eur_usd",
@@ -72,6 +72,11 @@
         "last_date": "1999-12-30",
         "observations": 7596
       }
+    },
+    {
+      "timestamp_utc": "2026-12-16T04:01:05.361775+00:00",
+      "reason": "Source Notes: ECB concertation time is around 14:10 CET",
+      "rows_relabelled": 7157
     }
   ]
 }

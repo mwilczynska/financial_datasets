@@ -56,7 +56,7 @@ MAX_START_LAG_DAYS = 7
 # Model parameters (see methodology_uslcap3x.md). Calibrated against the UPRO live
 # overlap so that synthetic-vs-observed daily returns track closely.
 LEVERAGE = Decimal("3")
-EXPENSE_RATIO = Decimal("0.0091")      # ProShares UPRO annual expense ratio (0.91%).
+EXPENSE_RATIO = Decimal("0.0091")      # UPRO expense ratio at calibration (0.91%); 0.88% on 2026-12-15.
 BORROW_SPREAD = Decimal("0.0065")      # Borrowing spread over the 13-week T-bill, annual.
                                        # Calibrated so synthetic cumulative growth matches observed
                                        # UPRO over the 2009+ overlap (ratio ~1.0).

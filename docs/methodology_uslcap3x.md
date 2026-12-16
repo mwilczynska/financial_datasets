@@ -49,7 +49,7 @@ and build metadata for current dates and total row counts.
 - **Financing benchmark** (`active`): Yahoo `^IRX` 13-week T-bill discount yield (percent),
   daily from 1969-12-31.
 - **Observed ETF / calibration target** (`active_from_2009`): Yahoo `UPRO` adjusted close.
-- **Parameter reference**: ProShares UPRO prospectus (3x daily S&P 500 objective; 0.91% ER).
+- **Parameter reference**: ProShares UPRO prospectus (3x daily S&P 500 objective). The model uses the 0.91% expense ratio in effect when it was calibrated; ProShares listed 0.88% (gross and net) on 2026-12-15, and the model has not been re-calibrated.
 
 ## Build method
 
@@ -66,7 +66,7 @@ For each underlying trading date `t` (from `USLCAP`):
 
    - `L = 3` (leverage multiple).
    - `spread = 0.0065` borrowing spread over `^IRX`, **calibrated** to the UPRO overlap.
-   - `expense_ratio = 0.0091` (UPRO 0.91%).
+   - `expense_ratio = 0.0091` (UPRO's 0.91% at calibration; 0.88% on 2026-12-15).
    - `IRX_t` is the `^IRX` close for `t` (forward-filled for missing dates).
    - `days_t` is the calendar-day gap to the previous trading row, so weekend/holiday financing
      and expense carry are captured (financing actual/360, expense actual/365).

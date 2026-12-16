@@ -8,7 +8,7 @@
   "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/fx_aud_usd.csv",
-  "csv_sha256": "4d34ebfa730c3a8440803c694005e14de211c739d74280e5f7d26742f5cb1b51",
+  "csv_sha256": "71eef570e6e9931d3f6a35b15ade958a1dfc9141bb266dd0aa26f12f44f88524",
   "parquet_written": true,
   "quality_flags": [
     "model_sterling_peg_path_anchored_to_bis_month_end_aud_usd",
@@ -106,6 +106,11 @@
         "first_month": "1969-12",
         "last_month": "1971-01"
       }
+    },
+    {
+      "timestamp_utc": "2026-12-16T04:01:04.876694+00:00",
+      "reason": "Source Notes: ECB concertation time is around 14:10 CET",
+      "rows_relabelled": 7157
     }
   ],
   "month_end_anchor": {

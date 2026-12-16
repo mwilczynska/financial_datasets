@@ -40,7 +40,7 @@ Accessed: 2026-06-17
 - URL: https://www.proshares.com/our-etfs/leveraged-and-inverse/upro
 - Use: parameter reference.
 - Finding: UPRO seeks daily investment results, before fees and expenses, of 300% of the daily
-  performance of the S&P 500; the fund's annual expense ratio is 0.91%.
+  performance of the S&P 500; the fund's annual expense ratio was 0.91% at calibration and 0.88% (gross and net) on the fund page on 2026-12-15; the model keeps 0.91%.
 - Caveat: the fund references the S&P 500; the model uses S&P 500 **total** return (USLCAP) as the
   underlying because UPRO's swap exposure and NAV reflect index dividends. Daily reset and
   financing on the borrowed exposure are inherent to the daily-objective structure rather than

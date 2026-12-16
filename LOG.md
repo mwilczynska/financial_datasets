@@ -1,5 +1,18 @@
 # Project Log
 
+## 2026-12-16 — Documentation drift
+
+- ECB euro reference rates are set at the concertation around 14:10 CET (ECB
+  reference-rate page, read 2026-12-16), not 14:15. Corrected in the FX
+  methodology, README, registry, manifests, the `fx_rates.py` pair notes and the
+  ECB rows' Source Notes (values unchanged).
+- UPRO: ProShares listed a 0.88% gross and net expense ratio on 2026-12-15.
+  USLCAP3X keeps the 0.91% of its calibration; the docs now say so instead of
+  presenting 0.91% as the current fee.
+- The H.15 30-year series carries 1,250 daily values in 2002-2006 even though
+  Treasury issued no 30-year bonds from 2002-02-18 to 2006-02-09; the registry
+  and LTT methodology no longer describe that period as a data gap.
+
 ## 2026-12-16 — GLBOND national yield legs and Canada
 
 - Countries without an OECD yield fell back to the basket-average bond move.

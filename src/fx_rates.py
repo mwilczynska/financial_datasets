@@ -82,7 +82,7 @@ PAIRS = {
     "fx_aud_usd": Pair(
         "fx_aud_usd", "AUDUSD", "Australian dollar spot rate, USD per AUD", "AUD", "AU", "AUD",
         "observed_ecb_reference_rate_cross_aud_usd",
-        "USD per AUD as the cross of the ECB USD/EUR and AUD/EUR reference rates set around 14:15 CET. "
+        "USD per AUD as the cross of the ECB USD/EUR and AUD/EUR reference rates set around 14:10 CET. "
         "Spot rate only; no interest carry.",
         "observed_bis_daily_aud_usd",
         "USD per AUD as the inverse of the BIS daily AUD-per-USD rate. Spot rate only; no interest carry.",
@@ -90,7 +90,7 @@ PAIRS = {
     "fx_eur_usd": Pair(
         "fx_eur_usd", "EURUSD", "Euro spot rate, USD per EUR", "EUR", "DE", "EUR",
         "observed_ecb_reference_rate_eur_usd",
-        "USD per EUR, the ECB reference rate set around 14:15 CET. Spot rate only; no interest carry.",
+        "USD per EUR, the ECB reference rate set around 14:10 CET. Spot rate only; no interest carry.",
         "proxy_bis_deutsche_mark_at_fixed_euro_conversion_rate",
         "USD per EUR before the euro existed: inverse of the BIS German series, which is the observed "
         "Deutsche Mark rate converted at the fixed 1.95583 DEM per EUR. Spot rate only; no interest carry.",
@@ -98,7 +98,7 @@ PAIRS = {
     "fx_gbp_usd": Pair(
         "fx_gbp_usd", "GBPUSD", "Pound sterling spot rate, USD per GBP", "GBP", "GB", "GBP",
         "observed_ecb_reference_rate_cross_gbp_usd",
-        "USD per GBP as the cross of the ECB USD/EUR and GBP/EUR reference rates set around 14:15 CET. "
+        "USD per GBP as the cross of the ECB USD/EUR and GBP/EUR reference rates set around 14:10 CET. "
         "Spot rate only; no interest carry.",
         "observed_bis_daily_gbp_usd",
         "USD per GBP as the inverse of the BIS daily GBP-per-USD rate. Spot rate only; no interest carry.",

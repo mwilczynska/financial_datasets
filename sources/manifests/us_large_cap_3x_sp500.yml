@@ -13,7 +13,7 @@ target_definition: >
   financing on the borrowed (2x) exposure and a ProShares-style fund expense ratio.
 model_parameters:
   leverage: 3.0
-  expense_ratio: 0.0091           # ProShares UPRO annual expense ratio (0.91%).
+  expense_ratio: 0.0091           # UPRO expense ratio at calibration (0.91%); the fund listed 0.88% on 2026-12-15.
   borrow_spread: 0.0065           # Spread over ^IRX, calibrated to the UPRO live overlap.
   financing_benchmark: "^IRX"     # 13-week T-bill discount yield (Yahoo).
   financing_day_count: 360        # actual/360 financing accrual.
@@ -68,7 +68,8 @@ sources:
     status: reference
     url: https://www.proshares.com/our-etfs/leveraged-and-inverse/upro
     notes: >
-      Confirms 3x daily S&P 500 objective and the 0.91% expense ratio. Daily reset and
+      Confirms the 3x daily S&P 500 objective. The model keeps the 0.91% expense ratio of its
+      calibration; the fund page listed 0.88% (gross and net) on 2026-12-15. Daily reset and
       financing on borrowed exposure are inherent to the daily-objective structure.
 validation:
   required_independent_sources: 1

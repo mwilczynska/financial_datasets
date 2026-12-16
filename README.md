@@ -123,7 +123,7 @@ rates. They carry no interest income and follow the source calendars, not the
 U.S. trading calendar. `EURUSD` before 1999 is the Deutsche Mark at the fixed
 euro conversion rate. `AUDUSD` in 1970 uses observed BIS month-end rates, with
 the days in between modeled from sterling because the Australian dollar was
-pegged to it. ECB rates are set around 14:15 CET,
+pegged to it. ECB rates are set around 14:10 CET,
 hours before the U.S. close. See the [FX methodology](docs/methodology_fx.md).
 
 Leveraged 2x datasets follow current 2x funds: `USLCAP2X` (ProShares SSO),
