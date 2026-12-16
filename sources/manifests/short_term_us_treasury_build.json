@@ -3,11 +3,11 @@
   "asset_name": "Short-Term U.S. Treasury / SHY-like Total Return",
   "source": "Federal Reserve nominal yield curve; Yahoo Finance chart API (VFISX and SHY adjusted close)",
   "build_timestamp_utc": "2026-07-23T02:33:09.464667+00:00",
-  "row_count": 14285,
+  "row_count": 14286,
   "first_date": "1969-12-31",
-  "last_date": "2026-12-14",
+  "last_date": "2026-12-15",
   "csv_path": "data/processed/short_term_us_treasury.csv",
-  "csv_sha256": "a1e5a3389a4aac431911f48813d723a49eee75958492e15292b559c70a7d47b6",
+  "csv_sha256": "b6ce3f736cc79d11735c13e9fedeb8fc2f8dce5d12338a20afa67c5638cdca85",
   "parquet_written": true,
   "quality_flags": [
     "model_fed_yield_curve_2y_par_treasury_total_return",
@@ -15,17 +15,17 @@
     "observed_yahoo_vfisx_short_treasury_total_return_proxy"
   ],
   "notes": "SHY-like short Treasury total-return proxy. Federal Reserve nominal yield curves are used for a synthetic 2-year par Treasury segment before VFISX; VFISX is used before SHY daily history is available.",
-  "last_incremental_update_utc": "2026-12-15T11:29:22.637592+00:00",
+  "last_incremental_update_utc": "2026-12-16T22:13:09.909121+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-12-11",
-    "requested_end_date": "2026-12-14",
+    "overlap_anchor": "2026-12-14",
+    "requested_end_date": "2026-12-15",
     "recent_sources": {
       "SHY": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/SHY",
         "path": "sources/raw/incremental/short_term_us_treasury_shy.json",
-        "sha256": "9fe97fdc48bea4fb56d3ff1b2aa8c44352162cae79fd3e9d20e9edd51bdf0e59",
-        "first_date": "2026-11-11",
-        "last_date": "2026-12-14"
+        "sha256": "59fe2bf71e93e9daff89d10f61307feef2033f03ed8190a2a4b5cd6d2cfafc4f",
+        "first_date": "2026-11-13",
+        "last_date": "2026-12-15"
       }
     }
   },
