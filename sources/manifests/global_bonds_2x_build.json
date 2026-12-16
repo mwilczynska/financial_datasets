@@ -15,7 +15,7 @@
   "synthetic_rows": 14326,
   "observed_etf_rows": 0,
   "csv_path": "data/processed/global_bonds_2x.csv",
-  "csv_sha256": "7054c53a7324a5d253ba1f2e0866e52b8b7fdbced0d2041091df960aab348017",
+  "csv_sha256": "35aedd106f9d2325e2a19b66c32d3dc4e705131e478b2de73676dbb671710e02",
   "parquet_written": true,
   "quality_flags": [
     "model_2x_daily_reset_synthetic_from_glbond_total_return_minus_financing_and_proshares_treasury_style_fee"
@@ -50,6 +50,13 @@
     {
       "timestamp_utc": "2026-12-16T02:37:24.149644+00:00",
       "reason": "Japan's JST exchange rate replaced by the official 360-yen parity through 1970; re-anchors 1970 and 1971",
+      "segment_flag": "model_2x_daily_reset_synthetic_from_glbond_total_return_minus_financing_and_proshares_treasury_style_fee",
+      "rows_replaced": 506,
+      "method": "return + 2 x change in global_bonds daily total return"
+    },
+    {
+      "timestamp_utc": "2026-12-16T02:54:38.135912+00:00",
+      "reason": "ITT 1970-01 to 1971-07 months anchored to a McCulloch-Kwon 8.5-year par model; 1971-08-02 to 1971-08-13 flagged as extrapolated beyond published Fed maturities",
       "segment_flag": "model_2x_daily_reset_synthetic_from_glbond_total_return_minus_financing_and_proshares_treasury_style_fee",
       "rows_replaced": 506,
       "method": "return + 2 x change in global_bonds daily total return"

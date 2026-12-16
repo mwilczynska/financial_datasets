@@ -65,20 +65,6 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def rebuilt_model_levels(stem: str, rows: list[dict[str, str]], raw_dir: Path, refresh: bool) -> tuple[dict, dict]:
-    module = BASES[stem]
-    flag = module.FED_SYNTHETIC_FLAG
-    stop_before = next(row["Date"] for row in rows if row["Quality Flag"] != flag)
-    fed_csv, fed_mode, fed_path = module.load_fed_curve(raw_dir, refresh)
-    fed_rows = module.parse_fed_yield_curve_csv(fed_csv, date.fromisoformat(stop_before))
-    sources = {"fed_nominal_yield_curve": source_record(fed_path, fed_mode)}
-    if module is ltt:
-        tyx, tyx_mode, tyx_path = ltt.load_tyx_yields(raw_dir, date.fromisoformat(stop_before), refresh)
-        sources["^TYX"] = source_record(tyx_path, tyx_mode)
-        return ltt.build_fed_synthetic_rows(fed_rows, stop_before, tyx), sources
-    return module.build_fed_synthetic_rows(fed_rows, stop_before), sources
-
-
 def growth(rows: list[dict[str, str]], end: str) -> float:
     selected = [row for row in rows if row["Date"] <= end]
     return float(Decimal(selected[-1]["Adj Close"]) / Decimal(selected[0]["Adj Close"]))
@@ -94,15 +80,21 @@ def main() -> None:
 
     for stem, module in BASES.items():
         rows = model_rechain.load(root, stem)
-        levels, sources = rebuilt_model_levels(stem, rows, raw_dir, args.refresh_historical_sources)
-        replacements = model_rechain.model_step_replacements(rows, module.FED_SYNTHETIC_FLAG, levels)
-        rebuilt = model_rechain.rechain(rows, replacements)
+        stop_before = next(row["Date"] for row in rows if row["Quality Flag"] not in module.MODEL_FLAGS)
+        levels, sources = module.rebuild_model_levels(raw_dir, stop_before, args.refresh_historical_sources)
+        replacements = model_rechain.model_step_replacements(rows, module.MODEL_FLAGS, levels)
+        relabels = {}
+        for day, level in levels.items():
+            flag = str(level.get("Quality Flag", module.FED_SYNTHETIC_FLAG))
+            source, notes = module.MODEL_LABELS[flag]
+            relabels[day] = (source, flag, notes)
+        rebuilt = model_rechain.rechain(rows, replacements, relabels)
         old_base[stem] = model_rechain.total_returns(rows)
         new_base[stem] = model_rechain.total_returns(rebuilt)
         last_model = max(replacements)
         print(f"{stem}: {len(replacements)} model returns; growth to {last_model} "
               f"{growth(rows, last_model):.4f} -> {growth(rebuilt, last_model):.4f}")
-        outputs[stem] = (rebuilt, {"reason": args.reason, "segment_flag": module.FED_SYNTHETIC_FLAG,
+        outputs[stem] = (rebuilt, {"reason": args.reason, "segment_flags": sorted({flag for _, flag, _ in relabels.values()}),
                                    "rows_replaced": len(replacements), "inputs": sources})
 
     for stem, base, leverage, flag in LEVERAGED:
@@ -158,8 +150,10 @@ def main() -> None:
         print("Dry run: no files written")
         return
     for stem, (rows, note) in outputs.items():
-        model_rechain.write_dataset(root, stem, rows, note)
-        print(f"Wrote {stem}")
+        if model_rechain.write_if_changed(root, stem, rows, note):
+            print(f"Wrote {stem}")
+        else:
+            print(f"{stem} unchanged")
 
 
 if __name__ == "__main__":

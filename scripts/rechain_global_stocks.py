@@ -77,8 +77,10 @@ def main() -> None:
         print("Dry run: no files written")
         return
     for name, (dataset, note) in outputs.items():
-        model_rechain.write_dataset(root, name, dataset, note)
-        print(f"Wrote {name}")
+        if model_rechain.write_if_changed(root, name, dataset, note):
+            print(f"Wrote {name}")
+        else:
+            print(f"{name} unchanged")
     manifest = root / "sources" / "manifests" / f"{stem}_build.json"
     metadata = json.loads(manifest.read_text(encoding="utf-8"))
     counts: dict[str, int] = {}

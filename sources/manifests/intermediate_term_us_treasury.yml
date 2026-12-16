@@ -32,6 +32,11 @@ milestones:
     name: Document methodology and caveats
     status: complete
 sources:
+  - name: McCulloch-Kwon month-end zero curves
+    role: month_end_anchor_1970_01_to_1971_07
+    status: active_model_input
+    url: https://www.asc.ohio-state.edu/mcculloch.2/ts/mcckwon/zeroyld1
+    notes: Fitted on actual Treasury bonds including long maturities; anchors the months when the Fed curve publishes no yield beyond 7 years. Reproduction permitted with citation of McCulloch and Kwon (1993), Ohio State working paper 93-6.
   - name: CRSP US Treasury Database
     role: preferred_future_constituent_level_upgrade_source
     status: candidate_upgrade

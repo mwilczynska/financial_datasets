@@ -10,11 +10,11 @@
     },
     "data/processed/distributions/asset_cash_events.csv": {
       "row_count": 21056,
-      "sha256": "0f85eb4f2df221f4d93c48caa08c7e5018e64de9aabb4a76553a0ceadc5a029f"
+      "sha256": "bb741aa17a8206aa45d3e8f67ae422b40e11c3326777a7287b3d8e80a130ad1a"
     },
     "data/processed/distributions/asset_cash_events.parquet": {
       "row_count": 21056,
-      "sha256": "833fcf6945a11eadd74690b6ab55227ecbfa9d80a8531cbe56399a1f8a17fddf"
+      "sha256": "024f1a25ba95681c5bd11febd146bb5198752c89d49674fad8048265c224780f"
     },
     "data/processed/distributions/broad_commodities.csv": {
       "row_count": 14282,
@@ -58,19 +58,19 @@
     },
     "data/processed/distributions/global_bonds.csv": {
       "row_count": 14359,
-      "sha256": "04f47af97ee2b6b16d483813362a95234201deaa71203f3efd0975a935b4040b"
+      "sha256": "5360d5475e54a2b524f3b1b9422ac2a06653e4941036cee6a57d97d61d0d5701"
     },
     "data/processed/distributions/global_bonds.parquet": {
       "row_count": 14359,
-      "sha256": "5aa77e0a954fb51e0d3897b33ea233b4b09b90281150d95478c5027ce6ad2a52"
+      "sha256": "2cb70fc42990676802c21a9a19143f03b9a5a5e3eb2fdd9640f6e2a0fa35048a"
     },
     "data/processed/distributions/global_bonds_2x.csv": {
       "row_count": 14359,
-      "sha256": "bdc45a32f87e37612f4c706f2ba81a0112db9538b1cfa4075b50ff6343ab264e"
+      "sha256": "285dfa278db68957b35d732c50a7a72fdc5589d4546aa422e86a17b4b412f912"
     },
     "data/processed/distributions/global_bonds_2x.parquet": {
       "row_count": 14359,
-      "sha256": "55b28f8c00f60530f59a39435ad278e29aedb726f345a4b8fb327c59c23919e0"
+      "sha256": "535ed54c92ee9109e37bd7d0946753ef49d666f55e6be29412b32318a9fadaef"
     },
     "data/processed/distributions/global_short_term_bonds.csv": {
       "row_count": 14359,
@@ -114,27 +114,27 @@
     },
     "data/processed/distributions/intermediate_term_us_treasury.csv": {
       "row_count": 14284,
-      "sha256": "dc3dc4bea35e1312e3c2068eeb9bbe5f02a2dfdffb4494f9bb3f756ca2958a9e"
+      "sha256": "6238bc9e6264345c103134024ecbed26e87d7f9b9a711971eef2682f6be6a6cc"
     },
     "data/processed/distributions/intermediate_term_us_treasury.parquet": {
       "row_count": 14284,
-      "sha256": "783e696eb1f359fb7eb6313ea8ddcd258eccbe4660963b73efcaff408e4ac4db"
+      "sha256": "fd7740e09ab591b6b39a4831de50ec1df21fa2e0b833601d0b2e4af4a3fe215e"
     },
     "data/processed/distributions/intermediate_term_us_treasury_2x.csv": {
       "row_count": 14284,
-      "sha256": "c35fc1b8eb074133045d7f2120315124ea24f66d2aea43d77334511494f777a4"
+      "sha256": "431e55f27fa966cb675ba2ae31d8deca8f1906ef03143b73f2bfbd630f6e1fc6"
     },
     "data/processed/distributions/intermediate_term_us_treasury_2x.parquet": {
       "row_count": 14284,
-      "sha256": "5e546806be18e87911d627bee5c4ae93454f1c171f5315125b33d8a83cb084be"
+      "sha256": "f96c0ff2f3be18146cfcaecbee83606936070f3f10677a921f9d12aaad99e08e"
     },
     "data/processed/distributions/intermediate_term_us_treasury_3x.csv": {
       "row_count": 14284,
-      "sha256": "eee899b9812548311f0c14111047fde347b667209051805ef3a5f8ffe24c4e17"
+      "sha256": "7ff44f792e5c5852f36cb7f89b4e3c1fb072c5ac3af7cc17d67d6ec2a895f4b8"
     },
     "data/processed/distributions/intermediate_term_us_treasury_3x.parquet": {
       "row_count": 14284,
-      "sha256": "2114559f0cf5fd2a2251d6dc5c6a2e228be6b74468286cff3153ecaf1534b0a2"
+      "sha256": "6f0be6b59918d7c9b4d926f44e124b9d638c287ce9adc72f30ed1413c06d7e51"
     },
     "data/processed/distributions/long_term_us_treasury.csv": {
       "row_count": 14300,
@@ -2675,16 +2675,16 @@
   },
   "input_return_sha256": {
     "broad_commodities": "8ec155959ea2464c668b0fc7555dc327144e33eaada7360b74ec85058eb4b47b",
-    "global_bonds": "11e53c67013a4eb45a0fca4bfa883f30b44a16bfb7c1e2adee41ccfc15abb806",
-    "global_bonds_2x": "7054c53a7324a5d253ba1f2e0866e52b8b7fdbced0d2041091df960aab348017",
+    "global_bonds": "1660adcbc090a783145d19bf3fb31b763847d31d48271d7f20f602ea35e59cf1",
+    "global_bonds_2x": "35aedd106f9d2325e2a19b66c32d3dc4e705131e478b2de73676dbb671710e02",
     "global_short_term_bonds": "63ed49963a9b2c1b14dce3b826473e185479e2d6ba79d67eaab52d69ffb28902",
     "global_stocks": "518bab3555f6581f76ac4b651775760040297cd4b82eb98923512ed50cef279f",
     "global_stocks_2x": "414164a6e2cf82765a579775d32315bd8dc87a61a734639027a15d5d7341f90c",
     "gold": "b8daec67b6c2b9113408371d2289dd106bb24c7c631107af4bfd59fa07da4612",
     "gold_2x": "5737b8c6bc2e8da401abb80f9682d98be982e1f41fd33f7e50e4fb75212517b5",
-    "intermediate_term_us_treasury": "8c13f63570c6fc95d11ef8a63a9090a15e191eaf1194813419eba6b2c5fb1fd8",
-    "intermediate_term_us_treasury_2x": "12ef7efac6c46793611b4cbad137ff753c05b5de432d9edc5a21d2ee520498b6",
-    "intermediate_term_us_treasury_3x": "de7d0831526a136a141b41a508a792e1546b85f2df67eaada3ce9257b2571413",
+    "intermediate_term_us_treasury": "4347662d8cd495b81fd2e77c1c81d40ee22f7843511d7e7086cba9b875904d7f",
+    "intermediate_term_us_treasury_2x": "78a2e73205156bf0f2b359c37f381b26c54a160df4ed95a68c2b6f326232759e",
+    "intermediate_term_us_treasury_3x": "423bb1a377b01575c31134f9f3157f1b4fc2541123a5fcf1381ca8b6a9ea0c3c",
     "long_term_us_treasury": "2705108889726a4c829cd6c9323668c7cb79d93ce639c9154bee8dd9c0a68b71",
     "long_term_us_treasury_2x": "23d01b7570e4d72496be7f8a3889342d7d0a4c746a36e41cb8f5bdc6989be685",
     "long_term_us_treasury_3x": "30df6db458713e7391517398702599ac985c91c7a9cecd75fcf6ea76e21a3fdd",

@@ -69,3 +69,26 @@ def test_still_upward_curve_earns_roll_down_above_the_par_yield():
     coupon = par_coupon(curve, 8.5)
     _, total_return = step_returns(curve, curve, 8.5, 30)
     assert total_return > coupon * 30 / 365.25
+
+
+def test_mcculloch_kwon_anchor_makes_each_month_compound_to_its_target():
+    from src import build_intermediate_term_us_treasury as itt
+
+    days = []
+    current = date(1970, 1, 2)
+    while current <= date(1970, 3, 31):
+        if current.weekday() < 5:
+            days.append(current.isoformat())
+        current += timedelta(days=1)
+    levels, level = {}, 100.0
+    for index, day in enumerate(days):
+        level *= 1.0 + (0.0003 if index % 2 else -0.0001)
+        levels[day] = {"Date": day, "Close": level * 0.99, "Adj Close": level}
+    flat = [(0.0, 0.07), (30.0, 0.07)]
+    curves = {"1969-12": flat, "1970-01": flat, "1970-02": [(0.0, 0.065), (30.0, 0.065)], "1970-03": flat}
+    anchored = itt.anchor_to_mcculloch_kwon(levels, curves, (0.0, 0.0))
+    january_end, february_end = "1970-01-30", "1970-02-27"
+    expected = itt.step_returns(itt.zero_curve_discount(lambda t: 0.07), itt.zero_curve_discount(lambda t: 0.065), 8.5, 28)
+    got = anchored[february_end]["Adj Close"] / anchored[january_end]["Adj Close"] - 1.0
+    assert got == pytest.approx(expected[1], rel=1e-12)
+    assert {value["Quality Flag"] for value in anchored.values()} == {itt.MK_ANCHORED_FLAG}

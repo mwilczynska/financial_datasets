@@ -186,6 +186,14 @@ To be added after U.S. large-cap equities:
   - It provides fitted curves, not observed index total returns.
   - The pre-VFITX intermediate Treasury segment is model-derived at 8.5-year maturity, with coupon carry computed by the project builder.
 
+### McCulloch-Kwon Month-End Zero Curves (ITT)
+
+- Status: `active`
+- URL: https://www.asc.ohio-state.edu/mcculloch.2/ts/mcckwon/mccull.htm (file `zeroyld1`)
+- Role: month-end anchor for the 8.5-year model from 1970-01 to 1971-07, when the Fed curve publishes no yield beyond 7 years.
+- Current finding (2026-12-16): month-end zero curves 1946-12 to 1991-02 (`zeroyld1` to 1985-08), continuously compounded, fitted on actual bond quotes. The Fed curve's extrapolated 8-year yield differs by +7.8 bp on average (sd 9.8 bp) over 1961-1971.
+- Caveats: citation of McCulloch and Kwon (1993), Ohio State working paper 93-6, is required for reproduction; month-end only, so daily moves inside anchored months still come from the extrapolated Fed curve.
+
 ### CRSP US Treasury Database (ITT)
 
 - Status: `candidate_upgrade`

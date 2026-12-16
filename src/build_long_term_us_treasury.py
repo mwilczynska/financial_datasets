@@ -437,6 +437,18 @@ def load_tyx_yields(raw_dir: Path, end_date: date, refresh: bool = False) -> tup
     return tyx_by_date, tyx_mode, tyx_path
 
 
+MODEL_FLAGS = (FED_SYNTHETIC_FLAG,)
+MODEL_LABELS = {FED_SYNTHETIC_FLAG: ("Federal Reserve nominal yield curve model", FED_SYNTHETIC_NOTES)}
+
+
+def rebuild_model_levels(raw_dir: Path, stop_before: str, refresh: bool = False) -> tuple[dict, dict]:
+    """Model levels before `stop_before` from cached inputs, with the sources used."""
+    fed_csv, fed_mode, fed_path = load_fed_curve(raw_dir, refresh)
+    tyx_by_date, tyx_mode, tyx_path = load_tyx_yields(raw_dir, date.fromisoformat(stop_before), refresh)
+    levels = build_fed_synthetic_rows(parse_fed_yield_curve_csv(fed_csv, date.fromisoformat(stop_before)), stop_before, tyx_by_date)
+    return levels, {"fed_nominal_yield_curve": source_record(fed_path, fed_mode), "^TYX": source_record(tyx_path, tyx_mode)}
+
+
 def main() -> None:
     args = parse_args()
     root = Path(args.root)

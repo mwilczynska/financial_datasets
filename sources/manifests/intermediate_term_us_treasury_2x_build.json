@@ -15,7 +15,7 @@
   "synthetic_rows": 10042,
   "observed_etf_rows": 4209,
   "csv_path": "data/processed/intermediate_term_us_treasury_2x.csv",
-  "csv_sha256": "12ef7efac6c46793611b4cbad137ff753c05b5de432d9edc5a21d2ee520498b6",
+  "csv_sha256": "78a2e73205156bf0f2b359c37f381b26c54a160df4ed95a68c2b6f326232759e",
   "parquet_written": true,
   "quality_flags": [
     "model_2x_daily_reset_synthetic_from_itt_total_return_minus_financing_and_ust_fee",
@@ -52,6 +52,13 @@
       "reason": "Treasury par-bond model: roll every cash flow by calendar days and count coupon income once (STT overstated, LTT understated, ITT slightly overstated)",
       "segment_flag": "model_2x_daily_reset_synthetic_from_itt_total_return_minus_financing_and_ust_fee",
       "rows_replaced": 5439,
+      "method": "return + 2 x change in intermediate_term_us_treasury daily total return"
+    },
+    {
+      "timestamp_utc": "2026-12-16T02:54:35.488797+00:00",
+      "reason": "ITT 1970-01 to 1971-07 months anchored to a McCulloch-Kwon 8.5-year par model; 1971-08-02 to 1971-08-13 flagged as extrapolated beyond published Fed maturities",
+      "segment_flag": "model_2x_daily_reset_synthetic_from_itt_total_return_minus_financing_and_ust_fee",
+      "rows_replaced": 394,
       "method": "return + 2 x change in intermediate_term_us_treasury daily total return"
     }
   ]

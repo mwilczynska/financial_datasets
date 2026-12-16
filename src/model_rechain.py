@@ -81,12 +81,13 @@ def rechain(
 
 
 def model_step_replacements(
-    rows: list[dict[str, str]], flag: str, levels: dict[str, dict[str, float | str]],
+    rows: list[dict[str, str]], flags: Iterable[str], levels: dict[str, dict[str, float | str]],
 ) -> Returns:
-    """Returns of the rows carrying `flag`, taken from a rebuilt model level path."""
-    model_dates = [row["Date"] for row in rows if row["Quality Flag"] == flag]
+    """Returns of the rows carrying any of `flags`, taken from a rebuilt model level path."""
+    flags = set(flags)
+    model_dates = [row["Date"] for row in rows if row["Quality Flag"] in flags]
     if not model_dates or model_dates[0] != rows[0]["Date"]:
-        raise ValueError(f"{flag} rows must start the dataset")
+        raise ValueError(f"{sorted(flags)} rows must start the dataset")
     missing = [day for day in model_dates if day not in levels]
     if missing:
         raise ValueError(f"Rebuilt model lacks {len(missing)} published dates, first {missing[0]}")
@@ -186,6 +187,14 @@ def write_dataset(root: Path, stem: str, rows: list[dict[str, str]], note: dict)
     history.append({"timestamp_utc": datetime.now(timezone.utc).isoformat(), **note})
     metadata["model_rechains"] = history
     manifest.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+
+
+def write_if_changed(root: Path, stem: str, rows: list[dict[str, str]], note: dict) -> bool:
+    """Write the dataset only when a row differs from the published file."""
+    if rows == load(root, stem):
+        return False
+    write_dataset(root, stem, rows, note)
+    return True
 
 
 def load(root: Path, stem: str) -> list[dict[str, str]]:

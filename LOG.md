@@ -1,5 +1,16 @@
 # Project Log
 
+## 2026-12-16 — ITT before published 8-10 year Fed yields
+
+- The Fed curve publishes no yield beyond 7 years before 1971-08-16, so ITT's
+  8.5-year model extrapolated the fitted curve for 405 rows. The extrapolation
+  is unbiased against McCulloch-Kwon month-end curves (+7.8 bp, sd 9.8 bp at 8
+  years over 1961-1971) but noisy month to month. Each month from 1970-01 to
+  1971-07 now compounds to an 8.5-year par bond on McCulloch-Kwon curves, with
+  the Fed curve's daily shape; 1971-08-02 to 1971-08-13 stays extrapolated.
+  Both are flagged. ITT moves from 16.40% to 17.15% in 1970 and 9.07% to 9.25%
+  in 1971; ITT2X, ITT3X and GLBOND follow via `scripts/rechain_treasury_models.py`.
+
 ## 2026-12-16 — Ex-U.S. path in GLSTOCK 1970-1990
 
 - GLSTOCK's 1970-1989 segment used USLCAP's daily path scaled to MSCI World
