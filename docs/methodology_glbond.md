@@ -65,6 +65,11 @@ supplies the annual *level* anchor; the FX + yield reconstruction supplies the w
    16 advanced economies contribute every year 1970-2007. (Real GDP is used because JST's
    nominal `gdp` column has inconsistent units across countries, so `gdp / xrusd` is not
    comparable and badly mis-weights the basket toward small economies.)
+   JST keeps Japan on Reinhart-Rogoff black-market rates through 1970 (376-386 yen per USD
+   in 1964-1970). The anchor replaces Japan's `xrusd` with the official parity of 360 yen
+   for 1949-1970 (`OFFICIAL_XRUSD`), the rate at which unhedged investors could hold yen
+   bonds until August 1971. This lowered the 1971 anchor from 20.57% to 19.65% and raised
+   1970 from 7.77% to 7.92% (December 2026, `scripts/rechain_global_bonds.py`).
 2. **Daily FX leg (BIS).** Fetch BIS `WS_XRU` daily exchange rates (local currency per USD)
    for all 16 countries via DBnomics. For euro-legacy countries the chained `.EUR.` series
    is used (BIS splices the legacy currency into the euro series), reaching back to the
@@ -127,7 +132,8 @@ and the daily rate leg must cover US (from 1970), Japan (from 1986) and UK (from
   not a full global aggregate including corporate, securitized, emerging-market, or
   inflation-linked bonds.
 - Currency exposure is intentionally unhedged. FX is now daily (BIS) in the path and annual
-  (JST `xrusd`) in the anchor.
+  (JST `xrusd`, with Japan at the official parity through 1970) in the anchor. JST's other
+  pre-1960 parallel-market rates lie outside the 1970-2007 anchor years.
 - Country weights use prior-year comparable real GDP (`rgdpmad` x `pop`), not market value
   of investable bond debt. (JST's nominal `gdp` column is not used for weights: its units
   are inconsistent across countries, so `gdp / xrusd` mis-weights the basket toward small

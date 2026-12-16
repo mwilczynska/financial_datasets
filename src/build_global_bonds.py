@@ -35,6 +35,11 @@ ALIAS = "GLBOND"
 START_DATE = date(1970, 1, 1)
 ETF_BLEND_START = date(2007, 10, 11)
 JST_URL = "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx?t=1720600177"
+# JST R6 keeps Japan on Reinhart-Rogoff black-market rates through 1970 (376-386 yen per USD in
+# 1964-1970) while the official Bretton Woods parity was 360 yen from 1949-04-25 until August 1971.
+# Unhedged investors in yen bonds transacted at the official rate, so the anchor uses the parity for
+# Japan through 1970; from 1971 JST's IMF end-of-period rates apply unchanged.
+OFFICIAL_XRUSD: dict[tuple[str, int], Decimal] = {("JPN", year): Decimal("360") for year in range(1949, 1971)}
 BND_SYMBOL = "BND"
 BWX_SYMBOL = "BWX"
 BND_WEIGHT = Decimal("0.45")
@@ -450,7 +455,10 @@ def parse_jst_rows(workbook_bytes: bytes) -> list[dict[str, str]]:
     return [{header[index]: value for index, value in enumerate(row) if index < len(header)} for row in rows[1:]]
 
 
-def jst_basket(records: list[dict[str, str]]) -> tuple[dict[int, Decimal], dict[int, dict[str, Decimal]]]:
+def jst_basket(
+    records: list[dict[str, str]],
+    xrusd_overrides: dict[tuple[str, int], Decimal] | None = None,
+) -> tuple[dict[int, Decimal], dict[int, dict[str, Decimal]]]:
     """Annual GDP-weighted unhedged USD government-bond basket return and country weights.
 
     Returns (annual_returns, weights_by_year) where weights_by_year[year][iso] is the
@@ -462,7 +470,11 @@ def jst_basket(records: list[dict[str, str]]) -> tuple[dict[int, Decimal], dict[
     billions of USD while Spain's is in millions of pesetas), so `gdp / xrusd` does not
     yield comparable cross-country GDP and badly mis-weights the basket toward small
     economies. Real GDP in common international dollars is comparable across all countries.
+
+    `xrusd_overrides` replaces JST exchange rates for (iso, year) pairs; it defaults to
+    `OFFICIAL_XRUSD`. Pass an empty dict to reproduce JST's own rates.
     """
+    overrides = OFFICIAL_XRUSD if xrusd_overrides is None else xrusd_overrides
     by_country_year: dict[tuple[str, int], dict[str, Decimal]] = {}
     for row in records:
         raw_year = row.get("year", "")
@@ -471,7 +483,7 @@ def jst_basket(records: list[dict[str, str]]) -> tuple[dict[int, Decimal], dict[
             continue
         year = int(Decimal(raw_year))
         bond_tr = _decimal_or_none(row.get("bond_tr", ""))
-        xrusd = _decimal_or_none(row.get("xrusd", ""))
+        xrusd = overrides.get((iso, year), _decimal_or_none(row.get("xrusd", "")))
         rgdp_per_capita = _decimal_or_none(row.get("rgdpmad", ""))
         population = _decimal_or_none(row.get("pop", ""))
         if bond_tr is None or xrusd is None or xrusd <= 0:
@@ -872,6 +884,38 @@ def write_build_metadata(path: Path, rows: list[dict[str, str]], csv_path: Path,
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+
+
+def rebuild_early_path(
+    root: Path,
+    blend_start: str,
+    *,
+    itt_returns: dict[str, Decimal] | None = None,
+    xrusd_overrides: dict[tuple[str, int], Decimal] | None = None,
+) -> dict[str, Decimal]:
+    """Recompute the JST-anchored daily model returns from cached static inputs.
+
+    Used by the re-chain scripts to measure how one input change moves the published
+    path; the Yahoo BND/BWX blend is not touched. `itt_returns` defaults to the
+    processed ITT dataset.
+    """
+    raw_dir = root / "sources" / "raw"
+    records = parse_jst_rows(cached_binary(raw_dir, f"{ASSET_ID}_jst_macrohistory_r6.xlsx", JST_URL, False, "JST Macrohistory workbook"))
+    annual_returns, weights_by_year = jst_basket(records, xrusd_overrides)
+    base_dates = load_base_dates(root / "data" / "processed" / "us_large_cap_sp500.csv", date.today())
+    grid = [day for day in base_dates if START_DATE.isoformat() <= day < blend_start]
+    grid_set = set(grid)
+    if itt_returns is None:
+        itt_returns = load_itt_daily_total_returns(root / "data" / "processed" / ITT_CSV_NAME)
+    sources = {
+        "USA": itt_returns,
+        "JPN": daily_bond_returns_from_yields(fetch_mof_jgb_10y(raw_dir, False), base_dates),
+        "GBR": daily_bond_returns_from_yields(fetch_boe_gilt_10y(raw_dir, False), base_dates),
+    }
+    override = {iso: {day: value for day, value in series.items() if day in grid_set} for iso, series in sources.items()}
+    return build_early_daily_returns(
+        grid, weights_by_year, fetch_bis_fx(raw_dir, False), fetch_oecd_yields(raw_dir, False), annual_returns, override,
+    )
 
 
 def main() -> None:

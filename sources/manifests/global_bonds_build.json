@@ -7,7 +7,7 @@
   "first_date": "1970-01-02",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/global_bonds.csv",
-  "csv_sha256": "6bc91e7a4b65f4e0fa4af4705ceb9a6701ba0f3bfafdf05538a56883e33bbc90",
+  "csv_sha256": "11e53c67013a4eb45a0fca4bfa883f30b44a16bfb7c1e2adee41ccfc15abb806",
   "parquet_written": true,
   "quality_flags": [
     "model_jst_anchored_daily_fx_monthly_yield_global_govt_bond_unhedged",
@@ -93,6 +93,13 @@
       "segment_flag": "model_jst_anchored_daily_fx_monthly_yield_global_govt_bond_unhedged",
       "rows_replaced": 5559,
       "method": "published return + (path rebuilt with corrected ITT - path rebuilt with published ITT); annual JST anchors unchanged"
+    },
+    {
+      "timestamp_utc": "2026-12-16T02:37:23.696950+00:00",
+      "reason": "Japan's JST exchange rate replaced by the official 360-yen parity through 1970; re-anchors 1970 and 1971",
+      "segment_flag": "model_jst_anchored_daily_fx_monthly_yield_global_govt_bond_unhedged",
+      "rows_replaced": 506,
+      "method": "published return + (rebuilt path - rebuilt baseline path); baseline: current model with JST exchange rates"
     }
   ]
 }

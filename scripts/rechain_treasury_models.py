@@ -79,29 +79,6 @@ def rebuilt_model_levels(stem: str, rows: list[dict[str, str]], raw_dir: Path, r
     return module.build_fed_synthetic_rows(fed_rows, stop_before), sources
 
 
-def glbond_paths(root: Path, raw_dir: Path, old_itt: dict[str, Decimal], new_itt: dict[str, Decimal]):
-    """GLBOND's JST-anchored daily path rebuilt with the published and the corrected ITT."""
-    manifest = json.loads((root / "sources" / "manifests" / f"{glbond.ASSET_ID}_build.json").read_text(encoding="utf-8"))
-    blend_start = manifest["blend_start"]
-    annual_returns, weights_by_year = glbond.jst_basket(glbond.parse_jst_rows(glbond.cached_binary(
-        raw_dir, f"{glbond.ASSET_ID}_jst_macrohistory_r6.xlsx", glbond.JST_URL, False, "JST Macrohistory workbook")))
-    fx_levels = glbond.fetch_bis_fx(raw_dir, False)
-    yields = glbond.fetch_oecd_yields(raw_dir, False)
-    base_dates = glbond.load_base_dates(root / "data" / "processed" / "us_large_cap_sp500.csv", date.today())
-    grid = [day for day in base_dates if glbond.START_DATE.isoformat() <= day < blend_start]
-    grid_set = set(grid)
-    other_legs = {
-        "JPN": glbond.daily_bond_returns_from_yields(glbond.fetch_mof_jgb_10y(raw_dir, False), base_dates),
-        "GBR": glbond.daily_bond_returns_from_yields(glbond.fetch_boe_gilt_10y(raw_dir, False), base_dates),
-    }
-    paths = []
-    for itt_returns in (old_itt, new_itt):
-        override = {iso: {day: value for day, value in series.items() if day in grid_set}
-                    for iso, series in {"USA": itt_returns, **other_legs}.items()}
-        paths.append(glbond.build_early_daily_returns(grid, weights_by_year, fx_levels, yields, annual_returns, override))
-    return paths[0], paths[1]
-
-
 def growth(rows: list[dict[str, str]], end: str) -> float:
     selected = [row for row in rows if row["Date"] <= end]
     return float(Decimal(selected[-1]["Adj Close"]) / Decimal(selected[0]["Adj Close"]))
@@ -155,8 +132,9 @@ def main() -> None:
 
     stem = glbond.ASSET_ID
     rows = model_rechain.load(root, stem)
-    old_path, new_path = glbond_paths(root, raw_dir, old_base["intermediate_term_us_treasury"],
-                                      new_base["intermediate_term_us_treasury"])
+    blend_start = json.loads((root / "sources" / "manifests" / f"{stem}_build.json").read_text(encoding="utf-8"))["blend_start"]
+    old_path = glbond.rebuild_early_path(root, blend_start, itt_returns=old_base["intermediate_term_us_treasury"])
+    new_path = glbond.rebuild_early_path(root, blend_start, itt_returns=new_base["intermediate_term_us_treasury"])
     replacements = model_rechain.delta_replacements(rows, glbond.EARLY_FLAG, old_path, new_path)
     rebuilt = model_rechain.rechain(rows, replacements)
     print(f"{stem}: {len(replacements)} JST-anchored returns changed by the rebuilt path's ITT difference")

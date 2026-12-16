@@ -15,7 +15,7 @@
   "synthetic_rows": 14326,
   "observed_etf_rows": 0,
   "csv_path": "data/processed/global_bonds_2x.csv",
-  "csv_sha256": "3a63e84f709390fb1ff7bcc174798ff729f18c80bba3bfac91334326ac75b230",
+  "csv_sha256": "7054c53a7324a5d253ba1f2e0866e52b8b7fdbced0d2041091df960aab348017",
   "parquet_written": true,
   "quality_flags": [
     "model_2x_daily_reset_synthetic_from_glbond_total_return_minus_financing_and_proshares_treasury_style_fee"
@@ -45,6 +45,13 @@
       "reason": "Treasury par-bond model: roll every cash flow by calendar days and count coupon income once (STT overstated, LTT understated, ITT slightly overstated)",
       "segment_flag": "model_2x_daily_reset_synthetic_from_glbond_total_return_minus_financing_and_proshares_treasury_style_fee",
       "rows_replaced": 5559,
+      "method": "return + 2 x change in global_bonds daily total return"
+    },
+    {
+      "timestamp_utc": "2026-12-16T02:37:24.149644+00:00",
+      "reason": "Japan's JST exchange rate replaced by the official 360-yen parity through 1970; re-anchors 1970 and 1971",
+      "segment_flag": "model_2x_daily_reset_synthetic_from_glbond_total_return_minus_financing_and_proshares_treasury_style_fee",
+      "rows_replaced": 506,
       "method": "return + 2 x change in global_bonds daily total return"
     }
   ]

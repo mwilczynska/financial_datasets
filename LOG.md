@@ -1,5 +1,16 @@
 # Project Log
 
+## 2026-12-16 — Official yen rate in the GLBOND anchor
+
+- JST R6 keeps Japan on black-market exchange rates through 1970 (380 yen per
+  USD in 1970 against the 360 parity), which inflated Japan's 1971 USD bond
+  return to +28.9%. `build_global_bonds.jst_basket` now uses the official
+  parity for Japan in 1949-1970. The GLBOND anchor falls from 20.57% to 19.65%
+  in 1971 and rises from 7.77% to 7.92% in 1970; GLBOND2X follows.
+- `scripts/rechain_global_bonds.py` rebuilt the path from cached static inputs
+  with and without the override and applied only the difference; the baseline
+  rebuild reproduced the published model returns within 1e-10.
+
 ## 2026-12-16 — Treasury model accrual correction
 
 - The STT, ITT and LTT model segments advanced each trading-day row by one
