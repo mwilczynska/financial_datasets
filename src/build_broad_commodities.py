@@ -68,7 +68,8 @@ GSCI_NOTES = (
 )
 BCOM_NOTES = (
     "Bloomberg Commodity Excess Return Index via Yahoo ^BCOM (spot + roll yield; no collateral). "
-    "Adj Close adds daily ^IRX T-bill collateral accrual (IRX%/100/365 per observation). "
+    "Adj Close adds ^IRX T-bill collateral accrued over the calendar days since the previous observation "
+    "(IRX%/100 x days/365). "
     "Index methodology change from daily GSCI ER/TR at the 1991 boundary: different "
     "commodity weights and a different index family."
 )
@@ -265,8 +266,10 @@ def build_normalized_rows(gsci_raw: list[dict], bcom_raw: list[dict], dbc_raw: l
     for day in bcom_dates:
         ratio = bcom[day] / bcom[prior_day]
         rate = irx[irx_dates[bisect.bisect_right(irx_dates, day) - 1]]
-        # Preserve the existing per-observation collateral convention in this segment.
-        price, total = ratio - 1, ratio * (1 + rate / 100 / 365) - 1
+        # Collateral accrues over the calendar days since the previous observation, so weekends
+        # and holidays earn interest (one day per observation before December 2026).
+        elapsed = (date.fromisoformat(day) - date.fromisoformat(prior_day)).days
+        price, total = ratio - 1, ratio * (1 + rate / 100 * elapsed / 365) - 1
         close, adjusted = close * (1 + price), adjusted * (1 + total)
         rows.append(make_row(day, close, adjusted, price, total, BCOM_FLAG,
                              "Yahoo Finance chart API (^BCOM excess return, ^IRX T-bill collateral)", BCOM_NOTES))

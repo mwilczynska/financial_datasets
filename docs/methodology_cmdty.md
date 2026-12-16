@@ -107,11 +107,14 @@ baseline Git blob, source and output hashes, independent scale factors, preserve
 return counts, maximum ratio differences and both splice checks.
 Later source feeds were not re-fetched or freshly verified during migration.
 
-BCOM retains its existing collateral factor,
-`1 + IRX_percent / 100 / 365` **per observation**, using forward-filled rates.
-It does not accrue extra days across weekends in this model. This change leaves
-that historical approximation intact. DBC's adjusted close supplies ETF total
-return without an additional project collateral calculation.
+BCOM's collateral factor is `1 + IRX_percent / 100 × calendar days / 365`, using
+forward-filled rates, so weekends and holidays accrue interest. Before December
+2026 it was `1 + IRX_percent / 100 / 365` per observation, which left about 30% of
+calendar time unpaid; `scripts/fix_cmdty_collateral_days.py` recovered each
+row's rate from its published total and excess returns and re-accrued it, raising
+the 1991-2006 total return from 6.35% to 7.64% a year (excess return 3.60%,
+unchanged). DBC's adjusted close supplies ETF total return without an additional
+project collateral calculation.
 
 ## Build and update
 

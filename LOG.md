@@ -1,5 +1,15 @@
 # Project Log
 
+## 2026-12-16 — CMDTY collateral over calendar days
+
+- CMDTY's BCOM segment (1991-01-03 to 2006-02-06) accrued ^IRX collateral as
+  IRX/100/365 per observation, so weekends and holidays earned nothing. It now
+  accrues over calendar days. Each published row's rate was recovered from its
+  total and excess returns (two- or three-decimal ^IRX quotes, recovery error
+  under 4e-6) and 821 multi-day steps were re-accrued by
+  `scripts/fix_cmdty_collateral_days.py`. The segment's total return rises from
+  6.35% to 7.64% a year; excess return and GSCI and DBC returns are unchanged.
+
 ## 2026-12-16 — Observed 1970 AUD month ends
 
 - AUDUSD's 1970 rows were BIS daily sterling divided by the 1971 peg ratio.

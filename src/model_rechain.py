@@ -183,6 +183,8 @@ def write_dataset(root: Path, stem: str, rows: list[dict[str, str]], note: dict)
         csv_sha256=checksum(csv_path),
         quality_flags=sorted({row["Quality Flag"] for row in rows}),
     )
+    if "parquet_sha256" in metadata:
+        metadata["parquet_sha256"] = checksum(csv_path.with_suffix(".parquet"))
     history = metadata.get("model_rechains", [])
     history.append({"timestamp_utc": datetime.now(timezone.utc).isoformat(), **note})
     metadata["model_rechains"] = history

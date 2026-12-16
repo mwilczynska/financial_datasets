@@ -156,17 +156,28 @@ def test_migration_preserves_later_historical_returns_and_splices(rows, baseline
     # frozen portion preceding the original 14-day update window.
     after_migration = metadata.get("last_incremental_update_utc", "") > metadata["gsci_migration"]["timestamp_utc"]
     limit = (date.fromisoformat(baseline[-1]["Date"]) - timedelta(days=15)).isoformat() if after_migration else baseline[-1]["Date"]
+    # December 2026: BCOM collateral re-accrued over calendar days (scripts/fix_cmdty_collateral_days.py).
+    calendar_days = any("calendar days" in entry.get("reason", "") for entry in metadata.get("model_rechains", []))
     checked = 0
     for index, old in enumerate(baseline):
         if not "1991-01-02" < old["Date"] <= limit:
             continue
         current, previous = new[old["Date"]], new[baseline[index - 1]["Date"]]
-        for column in ("Price Return", "Total Return", "Quality Flag"):
+        elapsed = (date.fromisoformat(old["Date"]) - date.fromisoformat(baseline[index - 1]["Date"])).days
+        expected_total = Decimal(old["Total Return"])
+        if calendar_days and old["Quality Flag"] == builder.BCOM_FLAG and elapsed != 1:
+            excess = Decimal(old["Price Return"])
+            rate = (((1 + expected_total) / (1 + excess) - 1) * 36500).quantize(Decimal("0.001"))
+            expected_total = (1 + excess) * (1 + rate / 100 * elapsed / 365) - 1
+            assert abs(Decimal(current["Total Return"]) - expected_total) < RETURN_TOLERANCE
+        else:
+            assert current["Total Return"] == old["Total Return"]
+        for column in ("Price Return", "Quality Flag"):
             assert current[column] == old[column]
-        for column in ("Close", "Adj Close"):
-            old_ratio = Decimal(old[column]) / Decimal(baseline[index - 1][column])
-            new_ratio = Decimal(current[column]) / Decimal(previous[column])
-            assert abs(new_ratio - old_ratio) < RETURN_TOLERANCE
+        for column, old_return in (("Close", Decimal(old["Close"]) / Decimal(baseline[index - 1]["Close"]) - 1),
+                                   ("Adj Close", expected_total)):
+            new_ratio = Decimal(current[column]) / Decimal(previous[column]) - 1
+            assert abs(new_ratio - old_return) < RETURN_TOLERANCE
         checked += 1
     assert checked > 8900
     for day, prior, flag in (("1991-01-03", "1991-01-02", builder.BCOM_FLAG),

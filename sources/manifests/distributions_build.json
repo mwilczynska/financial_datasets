@@ -10,19 +10,19 @@
     },
     "data/processed/distributions/asset_cash_events.csv": {
       "row_count": 21057,
-      "sha256": "27cfca17e00ad33cc8d588130fd24c0017959a3e2782e677953d609331f54a3b"
+      "sha256": "789f44386d52ef127ed7e81b0233bb4b62a5010e46b6c149a575f7427b4367e3"
     },
     "data/processed/distributions/asset_cash_events.parquet": {
       "row_count": 21057,
-      "sha256": "61784797c4b1ce4d44c3edeeb76cf58a6ff09d06874762ad7a0c77443c8e6d84"
+      "sha256": "eeac7768d75b304d96a872d9e8196cf4cd9ef83cd2ff21ca69d86077e3bec291"
     },
     "data/processed/distributions/broad_commodities.csv": {
       "row_count": 14282,
-      "sha256": "60c577a39512fae4f17ee89df749ed6f5e3a4619942b7a5c3bcdb09cbfe190d9"
+      "sha256": "037856850eab08cf138d33a6badbcf023bab30c0180950414f742094f85abd61"
     },
     "data/processed/distributions/broad_commodities.parquet": {
       "row_count": 14282,
-      "sha256": "5d07a0cc12e2c2e42a8e8be736879984066f63f53e361bf3a65cb2c905e77ff0"
+      "sha256": "475f28e51c20ccf89b0467d9bb4765be03a27ae2b0a36aed0408cca75871cecc"
     },
     "data/processed/distributions/calibration_summary.csv": {
       "row_count": 18,
@@ -215,8 +215,8 @@
         "first_date": "1970-01-02",
         "last_date": "2026-12-14",
         "quality_counts": {
-          "modeled_current_fund_income_state": 16,
-          "modeled_current_fund_income_state_extrapolated": 20,
+          "modeled_current_fund_income_state": 9,
+          "modeled_current_fund_income_state_extrapolated": 27,
           "modeled_no_scheduled_payout": 9000,
           "observed_no_vendor_cash_event": 5237,
           "observed_primary_transcribed": 1,
@@ -2674,7 +2674,7 @@
     }
   },
   "input_return_sha256": {
-    "broad_commodities": "8ec155959ea2464c668b0fc7555dc327144e33eaada7360b74ec85058eb4b47b",
+    "broad_commodities": "d3fccf6be2703c4cd777dc700214e92bff3a742dc8f5f9f4c7587c54a2156868",
     "global_bonds": "227f81dbd8ce1fef97bd9bbc5e192086d124d1355b58bdb7e61b9500fc608060",
     "global_bonds_2x": "67e05bb2797403c1b7161184df94e4042cc142f122e905a081eedacc76653cb0",
     "global_short_term_bonds": "013ee113f54803db04def651d3c84cf65f4ebde1c3f16977fe4b275ff69c05df",

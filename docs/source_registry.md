@@ -373,8 +373,8 @@ an ETF index, not USD/oz. See [methodology](methodology_goldpm.md).
   a valid permitted historical cache or another reviewed source.
 - [IRX chart](https://query1.finance.yahoo.com/v8/finance/chart/%5EIRX):
   BCOM collateral only, using a forward-filled annualized percentage rate and
-  `1 + IRX / 100 / 365` per observation. The approximation does not accrue
-  extra collateral across skipped calendar days. Direct GSCI uses its own TR.
+  `1 + IRX / 100 × days / 365` over the calendar days since the previous
+  observation (per observation only, before December 2026). Direct GSCI uses its own TR.
 - Required dates, index identity, row counts, ordering and gaps are validated.
   Optional failed refreshes preserve valid caches.
 
