@@ -89,6 +89,14 @@ BOND_MATURITY_YEARS = 2.0  # Constant-maturity 2-year par bond (mid-point of the
 # rates: 3-month interbank (~0.25y) and the 10-year long-term government bond (~10y).
 SHORT_RATE_MATURITY_YEARS = 0.25
 LONG_RATE_MATURITY_YEARS = 10.0
+# Weight of the 10-year rate in the 2-year estimate. A straight line in maturity gives
+# (2 - 0.25) / (10 - 0.25) = 0.179, but yield curves are concave. Fitted without intercept on
+# monthly observed 2-year yields (U.S. Fed curve, U.K. BoE, Japan MoF) against the same OECD
+# 3-month and 10-year inputs, 1970 to 2008: U.S. 0.50, U.K. 0.64, Japan 0.07 (2002-2008 only),
+# pooled 0.518, cutting the pooled RMSE from 82 to 57 bp
+# (scripts/calibrate_glstbond_two_year_weight.py). The fit uses the build's own inter-bank
+# 3-month rates, so the weight also absorbs their premium over government bills.
+TWO_YEAR_WEIGHT = 0.52
 
 # Genuine daily bond-return sources for the three largest weights (others stay monthly):
 #   USA -> in-repo daily 2yr Treasury total return (Fed yield-curve model -> SHY).
@@ -256,7 +264,7 @@ def fetch_oecd_series(raw_dir: Path, mei_code: str, label: str, refresh_static_s
 
 
 def _interpolate_two_year(short_rate: float | None, long_rate: float | None) -> float | None:
-    """Linear-in-maturity 2yr yield from a 3-month and a 10-year rate.
+    """2yr yield from a 3-month and a 10-year rate: short + TWO_YEAR_WEIGHT * (long - short).
 
     Falls back to whichever single rate is available (the 2yr point is closer to the short
     rate, so a short-only fallback is conservative; a long-only fallback slightly overstates
@@ -268,10 +276,7 @@ def _interpolate_two_year(short_rate: float | None, long_rate: float | None) -> 
         return long_rate
     if long_rate is None:
         return short_rate
-    weight = (BOND_MATURITY_YEARS - SHORT_RATE_MATURITY_YEARS) / (
-        LONG_RATE_MATURITY_YEARS - SHORT_RATE_MATURITY_YEARS
-    )
-    return short_rate + weight * (long_rate - short_rate)
+    return short_rate + TWO_YEAR_WEIGHT * (long_rate - short_rate)
 
 
 def build_two_year_yields(

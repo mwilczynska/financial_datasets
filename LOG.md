@@ -1,5 +1,17 @@
 # Project Log
 
+## 2026-12-16 — Calibrated GLSTBOND 2-year interpolation
+
+- GLSTBOND estimated a 2-year yield for countries without one as a straight
+  line in maturity between OECD 3-month and 10-year rates (weight 0.179 on the
+  10-year rate). Fitting the weight on observed monthly 2-year yields of the
+  U.S., U.K. and Japan against the same OECD inputs (1970-2008) gives 0.50,
+  0.64 and 0.07, pooled 0.518; 0.52 cuts the pooled error of the 2-year estimate
+  from 82 to 57 bp. The model path was rebuilt against its published baseline
+  (agreement 1e-10) and only the difference applied
+  (`scripts/rechain_global_short_bonds.py`); decade returns rise by
+  0.07-0.11 points a year.
+
 ## 2026-12-16 — CMDTY collateral over calendar days
 
 - CMDTY's BCOM segment (1991-01-03 to 2006-02-06) accrued ^IRX collateral as

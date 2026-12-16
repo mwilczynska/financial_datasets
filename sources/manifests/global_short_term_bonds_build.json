@@ -7,7 +7,7 @@
   "first_date": "1969-12-31",
   "last_date": "2026-12-14",
   "csv_path": "data/processed/global_short_term_bonds.csv",
-  "csv_sha256": "013ee113f54803db04def651d3c84cf65f4ebde1c3f16977fe4b275ff69c05df",
+  "csv_sha256": "f4152b9267b41f910902fc29f2c13c6db2df7250a395c040ea49a8c0d63b7df6",
   "parquet_written": true,
   "quality_flags": [
     "model_direct_daily_fx_2y_yield_global_short_govt_bond_unhedged_net_of_fee",
@@ -121,6 +121,13 @@
       "reason": "Added the 1969-12-31 base observation so the 1970-01-02 return is published",
       "returns_changed": 1,
       "method": "published return + (path on the 1969-12-31 grid - path on the old grid)"
+    },
+    {
+      "timestamp_utc": "2026-12-16T03:48:57.729243+00:00",
+      "reason": "2-year yield weight calibrated to 0.52 (was the linear 0.179)",
+      "segment_flag": "model_direct_daily_fx_2y_yield_global_short_govt_bond_unhedged_net_of_fee",
+      "rows_replaced": 9864,
+      "method": "published gross return + (rebuilt path - path at HEAD); net keeps its fee factor"
     }
   ]
 }

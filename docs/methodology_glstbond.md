@@ -59,8 +59,13 @@ the series is built **directly** from observed daily/monthly short-end data.
 1. **Weights (JST).** Prior-year comparable real GDP (`rgdpmad` x `pop`) gives the per-year
    basket weights (`jst_basket`) and the US-vs-ex-US split for the observed blend
    (`us_weight_by_year`, carried forward past JST's last year).
-2. **2yr yield per country (monthly).** A 2-year yield is interpolated linearly in maturity
-   between the OECD MEI 3-month (`IR3TIB01`, ~0.25y) and 10-year (`IRLTLT01`, ~10y) rates. For
+2. **2yr yield per country (monthly).** A 2-year yield is `3m + 0.52 × (10y − 3m)` from the
+   OECD MEI 3-month (`IR3TIB01`, ~0.25y) and 10-year (`IRLTLT01`, ~10y) rates. The weight was
+   fitted on monthly observed 2-year yields of the U.S., U.K. and Japan against the same OECD
+   inputs over 1970-2008 (U.S. 0.50, U.K. 0.64, Japan 0.07 for 2002-2008; pooled 0.518), which
+   cuts the pooled error of the 2-year estimate from 82 to 57 basis points; the straight line in
+   maturity used before December 2026 gave 0.179
+   (`scripts/calibrate_glstbond_two_year_weight.py`). For
    months before a country's OECD coverage, the JST annual `stir`/`ltrate` (percent),
    interpolated to 2yr and held across the year, fills the gap so every country has a 2yr
    yield back to 1970 (`build_two_year_yields`).
@@ -106,8 +111,9 @@ and that the daily 2yr rate leg covers US (1970), Japan (1974-09) and UK (1979).
   partially captured outside those markets.
 - The early segment is government-bond-only and advanced-economy-only (16 countries). It is
   not a full global short aggregate (no corporate, securitized, EM or inflation-linked bonds).
-- The 2yr yield is interpolated from the 3-month and 10-year rates where a true 2yr is
-  unavailable; this approximates the short-end curve shape but is not an observed 2yr fixing.
+- The 2yr yield is estimated from the 3-month and 10-year rates where a true 2yr is
+  unavailable; one pooled weight approximates every country's curve shape (fitted country
+  weights range from 0.07 to 0.64), so it is not an observed 2yr fixing.
 - Currency exposure is intentionally unhedged - FX dominates the daily volatility (~5%).
 - Country weights use prior-year comparable real GDP, not market value of investable short
   sovereign debt. Market-cap (e.g. BIS debt-securities) weighting is a documented future

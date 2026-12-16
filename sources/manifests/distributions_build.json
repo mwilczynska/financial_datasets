@@ -10,11 +10,11 @@
     },
     "data/processed/distributions/asset_cash_events.csv": {
       "row_count": 21057,
-      "sha256": "789f44386d52ef127ed7e81b0233bb4b62a5010e46b6c149a575f7427b4367e3"
+      "sha256": "fd5305e3a85b4838f0dfd1f8af4806cc81536b10e59f64febc3cf46f9de3941d"
     },
     "data/processed/distributions/asset_cash_events.parquet": {
       "row_count": 21057,
-      "sha256": "eeac7768d75b304d96a872d9e8196cf4cd9ef83cd2ff21ca69d86077e3bec291"
+      "sha256": "448098fb5639f6b5808b41772ec91f642c9c677e6bc920ecc1a5c9f74ad7c6b5"
     },
     "data/processed/distributions/broad_commodities.csv": {
       "row_count": 14282,
@@ -74,11 +74,11 @@
     },
     "data/processed/distributions/global_short_term_bonds.csv": {
       "row_count": 14360,
-      "sha256": "917b1367365fec921e6885328301b09dee8d751e5cb2760df6578a2a90072c3a"
+      "sha256": "7df8d088217a94d8bc6bf07b4462f5e4445d9f8de023c64a49f2d74e38a92a5e"
     },
     "data/processed/distributions/global_short_term_bonds.parquet": {
       "row_count": 14360,
-      "sha256": "308fbd45d4a0c24c133db83f8443b191741cf4505f0ebd39d018784881fef8a9"
+      "sha256": "19e7da44a1bc49dae6253e1a48a0e6efcf8a7521943f17f39786e82a9ba88a2f"
     },
     "data/processed/distributions/global_stocks.csv": {
       "row_count": 14520,
@@ -2677,7 +2677,7 @@
     "broad_commodities": "d3fccf6be2703c4cd777dc700214e92bff3a742dc8f5f9f4c7587c54a2156868",
     "global_bonds": "227f81dbd8ce1fef97bd9bbc5e192086d124d1355b58bdb7e61b9500fc608060",
     "global_bonds_2x": "67e05bb2797403c1b7161184df94e4042cc142f122e905a081eedacc76653cb0",
-    "global_short_term_bonds": "013ee113f54803db04def651d3c84cf65f4ebde1c3f16977fe4b275ff69c05df",
+    "global_short_term_bonds": "f4152b9267b41f910902fc29f2c13c6db2df7250a395c040ea49a8c0d63b7df6",
     "global_stocks": "eae2eb2c12611ee9ebfa1410bd70f08057329acab1d960a8c2ac4de455ef9c22",
     "global_stocks_2x": "c3c5955f25c78ab6ff5ab8624f6fd5e014150a23ad40543f8f40a11c169a141c",
     "gold": "b8daec67b6c2b9113408371d2289dd106bb24c7c631107af4bfd59fa07da4612",
