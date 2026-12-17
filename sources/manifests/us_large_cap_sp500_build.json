@@ -4,11 +4,11 @@
   "total_return_symbol": "^SP500TR",
   "source": "Yahoo Finance chart API (^GSPC price; ^SP500TR total return)",
   "build_timestamp_utc": "2026-07-23T02:32:59.388962+00:00",
-  "row_count": 14362,
+  "row_count": 14363,
   "first_date": "1969-12-31",
-  "last_date": "2026-12-15",
+  "last_date": "2026-12-16",
   "csv_path": "data/processed/us_large_cap_sp500.csv",
-  "csv_sha256": "46251127acc8279ffef9067a35642cce6d702ca93ef169d0fe13d58d769e6084",
+  "csv_sha256": "25a6a68cfc2345d10893afac32868762768a1a8e7531f1efdfc0fe1571a46aa4",
   "parquet_written": true,
   "first_adjusted_date": "1970-01-02",
   "quality_flags": [
@@ -16,24 +16,24 @@
     "observed_price_index_sp500_total_return"
   ],
   "notes": "Close is ^GSPC price index; Adj Close compounds daily total returns from Kenneth French/CRSP Hi 30 before ^SP500TR can supply daily returns, then ^SP500TR thereafter.",
-  "last_incremental_update_utc": "2026-12-16T22:13:08.832966+00:00",
+  "last_incremental_update_utc": "2026-12-17T19:02:43.907166+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-12-14",
-    "requested_end_date": "2026-12-15",
+    "overlap_anchor": "2026-12-15",
+    "requested_end_date": "2026-12-16",
     "recent_sources": {
       "^GSPC": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC",
         "path": "sources/raw/incremental/us_large_cap_sp500_gspc.json",
-        "sha256": "9e9515feae1a3681d64c6ae587440a3de9169f783546ba343ffd1281e5f82b36",
-        "first_date": "2026-11-13",
-        "last_date": "2026-12-15"
+        "sha256": "672a35caf0d37da04ac54980e0f152eabbb4e7d7deae2af5bc4b513c7bd3db6b",
+        "first_date": "2026-11-16",
+        "last_date": "2026-12-16"
       },
       "^SP500TR": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESP500TR",
         "path": "sources/raw/incremental/us_large_cap_sp500_sp500tr.json",
-        "sha256": "e1aebb8a1210684947499ba88e87932ab14d80dca8a8a4b62bd946af36f159f2",
-        "first_date": "2026-11-13",
-        "last_date": "2026-12-15"
+        "sha256": "d6b6d1e2b88b3f52529258ae88f31f9ee488175d8d6275661b965a41f1ccd420",
+        "first_date": "2026-11-16",
+        "last_date": "2026-12-16"
       }
     }
   },
