@@ -4,11 +4,11 @@
   "alias": "EURUSD",
   "quote_convention": "USD per 1 EUR",
   "build_timestamp_utc": "2026-11-14T01:58:07.087518+00:00",
-  "row_count": 14476,
+  "row_count": 14477,
   "first_date": "1969-12-31",
-  "last_date": "2026-12-16",
+  "last_date": "2026-12-17",
   "csv_path": "data/processed/fx_eur_usd.csv",
-  "csv_sha256": "f2cb6fe1877189742a9c90ed66f75da2f50bf0c62a7f43adc9b12e2aa71c89d8",
+  "csv_sha256": "f3e5f897113697dae83a2b61c30c16a26584589970d01b1025cc8b4872f6aa2b",
   "parquet_written": true,
   "quality_flags": [
     "observed_ecb_reference_rate_eur_usd",
@@ -44,18 +44,18 @@
     "max_relative_difference": "5.746E-7"
   },
   "notes": "Spot exchange rate. Adj Close equals Close; the series carries no interest income.",
-  "last_incremental_update_utc": "2026-12-17T19:02:51.712546+00:00",
+  "last_incremental_update_utc": "2026-12-18T18:57:55.029075+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-11-30",
-    "requested_end_date": "2026-12-16",
+    "overlap_anchor": "2026-12-01",
+    "requested_end_date": "2026-12-17",
     "recent_sources": {
       "ECB_EUROFXREF": {
         "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
         "path": "sources/raw/incremental/fx_eur_usd_ecb_eurofxref_hist.zip",
-        "sha256": "99dded810d7bd34480b8bdef89dd15d4a3df3060b277e33053b67cd921eaa553",
+        "sha256": "7145e0d05166f7b4099d2aaddffa6d9cddefce8be6b3ceec7a3d6e46ebb6f4a7",
         "first_date": "1999-01-04",
-        "last_date": "2026-12-17",
-        "accessed_at_utc": "2026-12-17T19:02:51.344878+00:00"
+        "last_date": "2026-12-18",
+        "accessed_at_utc": "2026-12-18T18:57:54.676643+00:00"
       }
     }
   },

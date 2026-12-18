@@ -3,11 +3,11 @@
   "asset_name": "Long-Term U.S. Treasury / TLT-like Total Return",
   "source": "Federal Reserve nominal yield curve; Yahoo ^TYX 30y yield; Yahoo Finance chart API (VUSTX and TLT adjusted close)",
   "build_timestamp_utc": "2026-07-23T02:33:29.733297+00:00",
-  "row_count": 14303,
+  "row_count": 14304,
   "first_date": "1969-12-31",
-  "last_date": "2026-12-16",
+  "last_date": "2026-12-17",
   "csv_path": "data/processed/long_term_us_treasury.csv",
-  "csv_sha256": "8b567ee0ff33f3fee72fadccb6e66e13dc96916a15c790a1ba7296d817770071",
+  "csv_sha256": "644fb10188033bd906c32afb297812ac18232363f230afba6d8c7d83ece1feda",
   "parquet_written": true,
   "quality_flags": [
     "model_fed_yield_curve_25y_par_treasury_total_return",
@@ -15,17 +15,17 @@
     "observed_yahoo_vustx_long_treasury_total_return_proxy"
   ],
   "notes": "TLT-like long Treasury total-return proxy. Federal Reserve nominal yield curves are used for a synthetic 25-year par Treasury segment before VUSTX; VUSTX is used before TLT daily history is available.",
-  "last_incremental_update_utc": "2026-12-17T19:02:46.125578+00:00",
+  "last_incremental_update_utc": "2026-12-18T18:57:48.495560+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-12-15",
-    "requested_end_date": "2026-12-16",
+    "overlap_anchor": "2026-12-16",
+    "requested_end_date": "2026-12-17",
     "recent_sources": {
       "TLT": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT",
         "path": "sources/raw/incremental/long_term_us_treasury_tlt.json",
-        "sha256": "040ff8ca16aa0b403e9d4f5d339bbb9ff638f32977825cb866a83f12e73d3be9",
-        "first_date": "2026-11-16",
-        "last_date": "2026-12-16"
+        "sha256": "88d9ff2cea8d26f9d9c8953491ccabd84e6d21d78d82ac3a51741973956b3579",
+        "first_date": "2026-11-17",
+        "last_date": "2026-12-17"
       }
     }
   },
