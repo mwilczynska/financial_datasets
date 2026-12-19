@@ -1577,9 +1577,9 @@ GLBOND2X,2025-03-24,UST,0.007932570612,4.20121999362,,2025-03-31,modeled_current
 GLBOND2X,2025-06-23,UST,0.00709546906,3.923197197408,,2025-06-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
 GLBOND2X,2025-09-24,UST,0.00915203491,5.155664717393,,2025-10-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
 GLBOND2X,2025-12-23,UST,0.010928182407,5.923051800242,,2025-12-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
-GLBOND2X,2026-03-23,UST,0.006924352268,3.579448265145,,2026-03-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
-GLBOND2X,2026-06-23,UST,0.006193645123,3.15903401701,,2026-06-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
-GLBOND2X,2026-09-24,UST,0.007988824404,3.865523359139,,2026-10-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
+GLBOND2X,2026-03-23,UST,0.007538624975,3.896988056507,,2026-03-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
+GLBOND2X,2026-06-23,UST,0.006743095383,3.437178419068,,2026-06-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
+GLBOND2X,2026-09-24,UST,0.008697528497,4.203543010008,,2026-10-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
 GLSTBOND,1970-02-02,BWZ,0.000479495446,0.04802680568,,1970-02-09,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 GLSTBOND,1970-02-02,ISHG,0.0001888295,0.018913376107,,1970-02-09,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 GLSTBOND,1970-02-02,SHY,0.002224762446,0.222834720418,,1970-02-09,modeled_current_fund_payment_lag,modeled,modeled_treasury_income_calendar,usd_cash_v1:c85300c888bc
@@ -3357,6 +3357,8 @@ GLSTBOND,2026-11-02,BWZ,0.000549781334,0.177038086252,2026-11-05,,observed,obser
 GLSTBOND,2026-11-02,SHY,0.00144228072,0.464436681572,2026-11-05,,observed,observed,observed_issuer,
 GLSTBOND,2026-12-01,BWZ,0.000521615671,0.165762069424,2026-12-04,,observed,observed,observed_issuer,
 GLSTBOND,2026-12-01,SHY,0.001433892769,0.455670805565,2026-12-04,,observed,observed,observed_issuer,
+GLSTBOND,2026-12-18,ISHG,0.006658221535,2.097935614784,2026-12-23,,observed,observed,observed_issuer,
+GLSTBOND,2026-12-18,SHY,0.001515382052,0.477480954934,2026-12-23,,observed,observed,observed_issuer,
 GLSTOCK,1970-03-23,VT,0.004471771643,0.433883465887,,1970-03-26,modeled_current_fund_payment_lag,modeled,modeled_vt_scaled_index_income,usd_cash_v1:c85300c888bc
 GLSTOCK,1970-06-22,VT,0.007952290837,0.718085399419,,1970-06-25,modeled_current_fund_payment_lag,modeled,modeled_vt_scaled_index_income,usd_cash_v1:c85300c888bc
 GLSTOCK,1970-09-22,VT,0.006568240289,0.601403220004,,1970-09-25,modeled_current_fund_payment_lag,modeled,modeled_vt_scaled_index_income,usd_cash_v1:c85300c888bc
@@ -3572,6 +3574,7 @@ GLSTOCK,2025-12-19,VT,0.007940757481,35.683205373774,2025-12-23,,observed,observ
 GLSTOCK,2026-03-20,VT,0.002344679275,10.470149490601,2026-03-24,,observed,observed,observed_issuer,
 GLSTOCK,2026-06-18,VT,0.003597595977,18.005040421858,2026-06-23,,observed,observed,observed_issuer,
 GLSTOCK,2026-09-18,VT,0.002565004377,13.068382092627,2026-09-22,,observed,observed,observed_issuer,
+GLSTOCK,2026-12-18,VT,0.007864091143,37.252954110451,2026-12-22,,observed,observed,observed_issuer,
 GLSTOCK2X,1970-03-23,WLDU,0.00705931352,0.650333430081,,1970-03-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 GLSTOCK2X,1970-06-24,WLDU,0.005617923609,0.40944727444,,1970-07-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 GLSTOCK2X,1970-09-24,WLDU,0.004686422719,0.372769730347,,1970-10-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
@@ -4479,6 +4482,7 @@ ITT,2026-09-01,IEF,0.003580375325,0.461235144704,2026-09-04,,observed,observed,o
 ITT,2026-10-01,IEF,0.003436614135,0.426336160836,2026-10-06,,observed,observed,observed_issuer,
 ITT,2026-11-02,IEF,0.00339435476,0.432650578839,2026-11-05,,observed,observed,observed_issuer,
 ITT,2026-12-01,IEF,0.003337171332,0.424757898612,2026-12-04,,observed,observed,observed_issuer,
+ITT,2026-12-18,IEF,0.003662542577,0.463818446199,2026-12-23,,observed,observed,observed_issuer,
 ITT2X,1970-03-23,UST,0.014240865324,1.57387267071,,1970-03-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 ITT2X,1970-06-23,UST,0.012738067424,1.271119368663,,1970-06-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 ITT2X,1970-09-24,UST,0.01643009599,1.752974912221,,1970-10-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
@@ -5569,6 +5573,7 @@ LTT,2026-09-01,TLT,0.00381345144,0.363904398768,2026-09-04,,observed,observed,ob
 LTT,2026-10-01,TLT,0.004005927036,0.360309487005,2026-10-06,,observed,observed,observed_issuer,
 LTT,2026-11-02,TLT,0.004193267539,0.396853953421,2026-11-05,,observed,observed,observed_issuer,
 LTT,2026-12-01,TLT,0.003990712691,0.376164806511,2026-12-04,,observed,observed,observed_issuer,
+LTT,2026-12-18,TLT,0.004041213609,0.376552886784,2026-12-23,,observed,observed,observed_issuer,
 LTT2X,1970-03-23,UBT,0.014298278443,1.513106474556,,1970-03-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 LTT2X,1970-06-24,UBT,0.02140857953,2.002548752546,,1970-07-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 LTT2X,1970-09-24,UBT,0.017406539324,1.818086283219,,1970-10-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
@@ -6668,6 +6673,7 @@ STT,2026-09-01,SHY,0.002979399216,0.351578191013,2026-09-04,,observed,observed,o
 STT,2026-10-01,SHY,0.002967992722,0.347280525868,2026-10-06,,observed,observed,observed_issuer,
 STT,2026-11-02,SHY,0.003114149443,0.366627712788,2026-11-05,,observed,observed,observed_issuer,
 STT,2026-12-01,SHY,0.003096038314,0.36373533687,2026-12-04,,observed,observed,observed_issuer,
+STT,2026-12-18,SHY,0.003271988668,0.383601027088,2026-12-23,,observed,observed,observed_issuer,
 STT2X,1970-03-23,UST,0.014240865324,1.51385297817,,1970-03-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 STT2X,1970-06-23,UST,0.012738067424,1.326193331913,,1970-06-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 STT2X,1970-09-24,UST,0.01643009599,1.79665467627,,1970-10-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
@@ -6892,9 +6898,9 @@ STT2X,2025-03-24,UST,0.007932570612,1.475965912639,,2025-03-31,modeled_current_f
 STT2X,2025-06-23,UST,0.00709546906,1.318090274089,,2025-06-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
 STT2X,2025-09-24,UST,0.00915203491,1.716288278088,,2025-10-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
 STT2X,2025-12-23,UST,0.010928182407,2.047385458609,,2025-12-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
-STT2X,2026-03-23,UST,0.006924352268,1.271850406273,,2026-03-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
-STT2X,2026-06-23,UST,0.006193645123,1.126388975449,,2026-06-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
-STT2X,2026-09-24,UST,0.007988824404,1.425513677629,,2026-10-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
+STT2X,2026-03-23,UST,0.007538624975,1.38467872023,,2026-03-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
+STT2X,2026-06-23,UST,0.006743095383,1.22555653465,,2026-06-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
+STT2X,2026-09-24,UST,0.008697528497,1.550159890348,,2026-10-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state,usd_cash_v1:c85300c888bc
 USLCAP,1970-01-02,INDEX,0.000119605779,0.011960577857,,1970-01-23,assumed_index_lag_21_calendar_days,modeled,modeled_index_benchmark_mismatch,usd_cash_v1:c85300c888bc
 USLCAP,1970-01-05,INDEX,0.000119605779,0.012076360966,,1970-01-26,assumed_index_lag_21_calendar_days,modeled,modeled_index_benchmark_mismatch,usd_cash_v1:c85300c888bc
 USLCAP,1970-01-06,INDEX,0.000119605779,0.012141336549,,1970-01-27,assumed_index_lag_21_calendar_days,modeled,modeled_index_benchmark_mismatch,usd_cash_v1:c85300c888bc
@@ -20639,6 +20645,7 @@ USLCAP,2026-12-14,INDEX,0.0000336455,0.300074121343,,2027-01-04,assumed_index_la
 USLCAP,2026-12-15,INDEX,0.0001131181,0.997217479547,,2027-01-05,assumed_index_lag_21_calendar_days,inferred,inferred_matching_index_dividend,usd_cash_v1:c85300c888bc
 USLCAP,2026-12-16,INDEX,0.000071542,0.6224662571,,2027-01-06,assumed_index_lag_21_calendar_days,inferred,inferred_matching_index_dividend,usd_cash_v1:c85300c888bc
 USLCAP,2026-12-17,INDEX,0.0000125692,0.110639969175,,2027-01-07,assumed_index_lag_21_calendar_days,inferred,inferred_matching_index_dividend,usd_cash_v1:c85300c888bc
+USLCAP,2026-12-18,INDEX,0.0000278456,0.252930632607,,2027-01-08,assumed_index_lag_21_calendar_days,inferred,inferred_matching_index_dividend,usd_cash_v1:c85300c888bc
 USLCAP2X,1970-03-23,SSO,0.00705931352,0.623728793891,,1970-03-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 USLCAP2X,1970-06-24,SSO,0.005617923609,0.355391914568,,1970-07-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 USLCAP2X,1970-09-24,SSO,0.004686422719,0.357678313859,,1970-10-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc

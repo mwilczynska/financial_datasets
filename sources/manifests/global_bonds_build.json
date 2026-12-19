@@ -3,11 +3,11 @@
   "asset_name": "Unhedged Global Bonds Total-Return Proxy",
   "alias": "GLBOND",
   "build_timestamp_utc": "2026-07-23T02:33:58.448738+00:00",
-  "row_count": 14363,
+  "row_count": 14364,
   "first_date": "1969-12-31",
-  "last_date": "2026-12-17",
+  "last_date": "2026-12-18",
   "csv_path": "data/processed/global_bonds.csv",
-  "csv_sha256": "90f39b06f35a34ba061190db2ae00b6c457bce27a5a661af758ba439413092dc",
+  "csv_sha256": "05922ccbdd2521d0cd0c99d0ad4fb75d8ea87d54fcd37a9af2c59d2f136d0695",
   "parquet_written": true,
   "quality_flags": [
     "model_jst_anchored_daily_fx_monthly_yield_global_govt_bond_unhedged",
@@ -65,24 +65,24 @@
   },
   "bnd_weight": "0.45",
   "bwx_weight": "0.55",
-  "last_incremental_update_utc": "2026-12-18T18:57:58.229484+00:00",
+  "last_incremental_update_utc": "2026-12-19T18:28:23.937117+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-12-16",
-    "requested_end_date": "2026-12-17",
+    "overlap_anchor": "2026-12-17",
+    "requested_end_date": "2026-12-18",
     "recent_sources": {
       "BND": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/BND",
         "path": "sources/raw/incremental/global_bonds_bnd.json",
-        "sha256": "c722097f443cce9638c38501d8d42297fce296e263446a7f729ddb23da44cf9f",
-        "first_date": "2026-11-17",
-        "last_date": "2026-12-17"
+        "sha256": "9bf2828ef3da6a90132da4b2d59cf02593c9cf296ef30ee19a060becea479b1f",
+        "first_date": "2026-11-18",
+        "last_date": "2026-12-18"
       },
       "BWX": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/BWX",
         "path": "sources/raw/incremental/global_bonds_bwx.json",
-        "sha256": "f010ce9b9cf2e6ac9204bfac0f3bd6db2eb9c8427d9cd3bbcd51dc5892a168e1",
-        "first_date": "2026-11-17",
-        "last_date": "2026-12-17"
+        "sha256": "52760f9b8b587888ffbef0fdec6c704c4464a678e579da981d81e4b60b5f3118",
+        "first_date": "2026-11-18",
+        "last_date": "2026-12-18"
       }
     }
   },
