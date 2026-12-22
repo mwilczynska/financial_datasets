@@ -20646,6 +20646,7 @@ USLCAP,2026-12-15,INDEX,0.0001131181,0.997217479547,,2027-01-05,assumed_index_la
 USLCAP,2026-12-16,INDEX,0.000071542,0.6224662571,,2027-01-06,assumed_index_lag_21_calendar_days,inferred,inferred_matching_index_dividend,usd_cash_v1:c85300c888bc
 USLCAP,2026-12-17,INDEX,0.0000125692,0.110639969175,,2027-01-07,assumed_index_lag_21_calendar_days,inferred,inferred_matching_index_dividend,usd_cash_v1:c85300c888bc
 USLCAP,2026-12-18,INDEX,0.0000278456,0.252930632607,,2027-01-08,assumed_index_lag_21_calendar_days,inferred,inferred_matching_index_dividend,usd_cash_v1:c85300c888bc
+USLCAP,2026-12-21,INDEX,0.0000629788,0.580381877894,,2027-01-11,assumed_index_lag_21_calendar_days,inferred,inferred_matching_index_dividend,usd_cash_v1:c85300c888bc
 USLCAP2X,1970-03-23,SSO,0.00705931352,0.623728793891,,1970-03-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 USLCAP2X,1970-06-24,SSO,0.005617923609,0.355391914568,,1970-07-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 USLCAP2X,1970-09-24,SSO,0.004686422719,0.357678313859,,1970-10-01,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
