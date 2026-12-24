@@ -8,13 +8,13 @@
   "financing_benchmark": "^IRX",
   "observed_etf": "TYD",
   "build_timestamp_utc": "2026-07-23T02:34:12.150762+00:00",
-  "row_count": 14290,
+  "row_count": 14292,
   "first_date": "1969-12-31",
-  "last_date": "2026-12-21",
+  "last_date": "2026-12-23",
   "synthetic_rows": 9841,
   "observed_etf_rows": 4342,
   "csv_path": "data/processed/intermediate_term_us_treasury_3x.csv",
-  "csv_sha256": "c15136ab46578ed3669c593fd6779388934a4a1407fc9a9c8ac19f521f0c13c6",
+  "csv_sha256": "1acab414cfd2522b1f8fc263c86d991330cbc8e371ce5b306b496b058ab88b9e",
   "parquet_written": true,
   "quality_flags": [
     "model_3x_daily_reset_synthetic_from_itt_total_return_minus_financing_and_fee",
@@ -31,17 +31,17 @@
     "etf_inception": "2009-04-16"
   },
   "notes": "Synthetic 3x daily-reset intermediate-Treasury total-return NAV: lev_ret = 3*ITT_total_return - 2*(^IRX/100)*days/360 - 0.0109*days/365. Close == Adj Close. Model-derived, not observed TYD history.",
-  "last_incremental_update_utc": "2026-12-22T20:26:50.585038+00:00",
+  "last_incremental_update_utc": "2026-12-24T20:00:01.403287+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-12-18",
-    "requested_end_date": "2026-12-21",
+    "overlap_anchor": "2026-12-21",
+    "requested_end_date": "2026-12-23",
     "recent_sources": {
       "TYD": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/TYD",
         "path": "sources/raw/incremental/intermediate_term_us_treasury_3x_tyd.json",
-        "sha256": "731e40ea3de706c0e8ebb157431a1ab484ceb62158b2e2e9b2a1a6d7d211842b",
-        "first_date": "2026-11-19",
-        "last_date": "2026-12-21"
+        "sha256": "c0210fa7f3aeff6b888efeda1ff81fd67461c0d426b178f9d1197e6c69854024",
+        "first_date": "2026-11-20",
+        "last_date": "2026-12-23"
       }
     }
   },

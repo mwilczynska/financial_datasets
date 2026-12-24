@@ -3,11 +3,11 @@
   "asset_name": "Global All-World Stocks Total-Return Proxy",
   "alias": "GLSTOCK",
   "build_timestamp_utc": "2026-07-23T02:33:54.008767+00:00",
-  "row_count": 14525,
+  "row_count": 14527,
   "first_date": "1969-12-31",
-  "last_date": "2026-12-21",
+  "last_date": "2026-12-23",
   "csv_path": "data/processed/global_stocks.csv",
-  "csv_sha256": "d60ebf100ea258b72363b13724a9b5c3d6a06aa764ba77420d0a8adf60f11106",
+  "csv_sha256": "b6d6f935b6d09158bd289efce8314d0c94718a329d23d399219ed48849d3ac1f",
   "parquet_written": true,
   "quality_flags": [
     "model_msci_world_annual_anchored_us_daily_exus_monthly_path",
@@ -23,17 +23,17 @@
     "observed_fama_french_developed_market_total_return": 4694,
     "observed_vt_etf_adjusted_total_return": 4645
   },
-  "last_incremental_update_utc": "2026-12-22T20:26:44.076693+00:00",
+  "last_incremental_update_utc": "2026-12-24T19:59:56.067899+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-12-18",
-    "requested_end_date": "2026-12-21",
+    "overlap_anchor": "2026-12-21",
+    "requested_end_date": "2026-12-23",
     "recent_sources": {
       "VT": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/VT",
         "path": "sources/raw/incremental/global_stocks_vt.json",
-        "sha256": "253224972e35b66290f60c4c2b556fe12f001c5d313204f1a6667be41cec05e9",
-        "first_date": "2026-11-19",
-        "last_date": "2026-12-21"
+        "sha256": "94784195f1d9b8d64f788f550addc0a5d10212e463c07a728b3ee4c50c946c92",
+        "first_date": "2026-11-20",
+        "last_date": "2026-12-23"
       }
     }
   },
