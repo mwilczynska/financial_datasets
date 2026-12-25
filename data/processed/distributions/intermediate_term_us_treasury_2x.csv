@@ -14291,3 +14291,4 @@ Date,Asset,Currency,Unit Price USD,Total Return,Distribution Return,Return Ex Di
 2026-12-21,ITT2X,USD,371.38492852,-0.0060211387,0,-0.0060211387,0,0,0,0,observed,observed_no_vendor_cash_event,
 2026-12-22,ITT2X,USD,371.94735501,0.0015144031,0,0.0015144031,0,0,0,0,observed,observed_no_vendor_cash_event,
 2026-12-23,ITT2X,USD,370.16552384,0.0007349825,0.005525529191,-0.004790546691,2.055205967613,0,0,2.055205967613,observed,observed_issuer,
+2026-12-24,ITT2X,USD,369.41561453,-0.0020258756,0,-0.0020258756,0,0,0,2.055205967613,observed,observed_no_vendor_cash_event,
