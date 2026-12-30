@@ -9,14 +9,14 @@
   "financing_benchmark": "^IRX",
   "observed_etf": "UGL",
   "build_timestamp_utc": "2026-07-23T02:34:14.923561+00:00",
-  "row_count": 14333,
+  "row_count": 14334,
   "first_date": "1969-12-31",
-  "last_date": "2026-12-28",
+  "last_date": "2026-12-29",
   "synthetic_rows": 9789,
   "observed_etf_rows": 4433,
   "us_holiday_flat_rows": 0,
   "csv_path": "data/processed/gold_2x.csv",
-  "csv_sha256": "4882b0b5381e09be6369f8f8d2c5743698deea5576b1bb54f1739ce29c7013c0",
+  "csv_sha256": "469815393d8da0571473346e64ce4b80a43c4e2c19bbbb8ca0acda534b284b79",
   "parquet_written": true,
   "quality_flags": [
     "model_2x_daily_reset_synthetic_from_goldpm_spot_price_return_minus_financing_and_fee",
@@ -33,17 +33,17 @@
     "etf_inception": "2008-12-03"
   },
   "notes": "Synthetic 2x daily-reset gold total-return NAV: lev_ret = 2*GOLDPM_spot_price_return - 1*(^IRX/100)*days/360 - 0.0095*days/365. Uses preserved historical spot inputs so fund fees are applied once. Close == Adj Close. Model-derived, not observed UGL history.",
-  "last_incremental_update_utc": "2026-12-29T21:14:32.683533+00:00",
+  "last_incremental_update_utc": "2026-12-30T23:37:36.552530+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-12-24",
-    "requested_end_date": "2026-12-28",
+    "overlap_anchor": "2026-12-28",
+    "requested_end_date": "2026-12-29",
     "recent_sources": {
       "UGL": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/UGL",
         "path": "sources/raw/incremental/gold_2x_ugl.json",
-        "sha256": "64e12d451f8f5ae1a44c9f8f5520aed25b3b73996425fd0ab418126ca1b82535",
-        "first_date": "2026-11-25",
-        "last_date": "2026-12-28"
+        "sha256": "543f9f1c5e3f34c1a2152871fe2ee8d45b0199418e238480e8867c3ef11ec65b",
+        "first_date": "2026-11-27",
+        "last_date": "2026-12-29"
       }
     }
   },
