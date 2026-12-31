@@ -30,13 +30,13 @@
   },
   "etf_source": "https://query1.finance.yahoo.com/v8/finance/chart/GLD",
   "build_timestamp_utc": "2026-09-30T19:56:28.120632+00:00",
-  "row_count": 14334,
+  "row_count": 14335,
   "first_date": "1969-12-31",
-  "last_date": "2026-12-29",
+  "last_date": "2026-12-30",
   "model_rows": 8771,
   "observed_gld_rows": 5552,
   "csv_path": "data/processed/gold.csv",
-  "csv_sha256": "9a231bf59347b4a067649c9ed2630524424679a524ddb31514ac107442e7bd69",
+  "csv_sha256": "ed5ff473c650ea1e4be8ebde3b5dccc7ec0f0a490a71d82f5593dc74dad31f53",
   "parquet_written": true,
   "quality_flags": [
     "model_gld_tracking_lbma_pm_spot_minus_gld_expense",
@@ -44,17 +44,17 @@
     "secondary_lbma_pm_transcription_base_close"
   ],
   "notes": "Close = continuously scaled GLD market close; Adj Close = continuously scaled GLD adjusted close. GLD fees are already included. These are index levels, not USD/oz spot quotes. NYSE (GLD) calendar from 2004-11-18; first GLD observation anchors both indices to the prior modeled levels with zero splice return.",
-  "last_incremental_update_utc": "2026-12-30T23:37:24.678242+00:00",
+  "last_incremental_update_utc": "2026-12-31T20:56:26.036529+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-12-28",
-    "requested_end_date": "2026-12-29",
+    "overlap_anchor": "2026-12-29",
+    "requested_end_date": "2026-12-30",
     "recent_sources": {
       "GLD": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD",
         "path": "sources/raw/incremental/gold_gld.json",
-        "sha256": "556c9ad7f2d0a8c8c746270441d1eb5126de306a9d6facaf7643fff274133258",
-        "first_date": "2026-11-27",
-        "last_date": "2026-12-29"
+        "sha256": "e05bef984431536fa9a526d9c9a9793f78ef4623dd247b8f29380ec02de52adb",
+        "first_date": "2026-11-30",
+        "last_date": "2026-12-30"
       }
     }
   },
