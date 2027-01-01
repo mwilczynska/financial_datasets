@@ -8,13 +8,13 @@
   "financing_benchmark": "^IRX",
   "observed_etf": "UPRO",
   "build_timestamp_utc": "2026-07-23T02:34:06.613813+00:00",
-  "row_count": 14372,
+  "row_count": 14373,
   "first_date": "1969-12-31",
-  "last_date": "2026-12-30",
+  "last_date": "2026-12-31",
   "synthetic_rows": 9966,
   "observed_upro_rows": 4293,
   "csv_path": "data/processed/us_large_cap_3x_sp500.csv",
-  "csv_sha256": "175bc3012d9d4ec4193aee4bab5eb37da63996360a7a52188693b80d9a4c7534",
+  "csv_sha256": "a0727858bf42bdd388067d687e3095ea86e06a75f9aeaddf71e61c891c1656f5",
   "parquet_written": true,
   "quality_flags": [
     "model_3x_daily_reset_synthetic_from_uslcap_total_return_minus_financing_and_fee",
@@ -31,17 +31,17 @@
     "upro_inception": "2009-06-25"
   },
   "notes": "Synthetic 3x daily-reset S&P 500 total-return NAV: lev_ret = 3*USLCAP_total_return - 2*(^IRX/100)*days/360 - 0.0091*days/365. Close == Adj Close. Model-derived, not observed UPRO history.",
-  "last_incremental_update_utc": "2026-12-31T20:56:40.212918+00:00",
+  "last_incremental_update_utc": "2027-01-01T21:21:32.927592+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-12-29",
-    "requested_end_date": "2026-12-30",
+    "overlap_anchor": "2026-12-30",
+    "requested_end_date": "2026-12-31",
     "recent_sources": {
       "UPRO": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/UPRO",
         "path": "sources/raw/incremental/us_large_cap_3x_sp500_upro.json",
-        "sha256": "a034bbd94f37f5753820f3e2a5a60ec6832888f7c5bf84410834311bb073dd21",
-        "first_date": "2026-11-30",
-        "last_date": "2026-12-30"
+        "sha256": "7e5bd97e150b5e65b5b79c952e4d6be954aa2ff8aafc9ba179f7d46ae2f77df0",
+        "first_date": "2026-12-01",
+        "last_date": "2026-12-31"
       }
     }
   },

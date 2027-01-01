@@ -14311,3 +14311,4 @@ Date,Asset,Currency,Unit Price USD,Total Return,Distribution Return,Return Ex Di
 2026-12-28,LTT,USD,92.1267007,0,0,0,0,0,0,0,observed,observed_no_vendor_cash_event,
 2026-12-29,LTT,USD,91.87230146,-0.0027614061,0,-0.0027614061,0,0,0,0,observed,observed_no_vendor_cash_event,
 2026-12-30,LTT,USD,91.54852383,-0.0035242138,0,-0.0035242138,0,0,0,0,observed,observed_no_vendor_cash_event,
+2026-12-31,LTT,USD,89.95275884,-0.0174308107,0,-0.0174308107,0,0,0,0,observed,observed_no_vendor_cash_event,

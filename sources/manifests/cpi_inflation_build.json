@@ -6,12 +6,12 @@
   "source_url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
   "source_series": "CUUR0000SA0",
   "build_timestamp_utc": "2026-12-16T03:30:02.755914+00:00",
-  "row_count": 20819,
+  "row_count": 20820,
   "first_date": "1969-12-31",
-  "last_date": "2026-12-30",
+  "last_date": "2026-12-31",
   "latest_monthly_observation": "2026-11-30",
   "csv_path": "data/processed/cpi_inflation.csv",
-  "csv_sha256": "6775e8e13aadcee004052cdff516ce5b5bb6b0887d92b28ce3edf3ee342a9afb",
+  "csv_sha256": "28b24ce8413cabbad2863c57be85644c7fd0971660beac5abbba39c9e2111789",
   "parquet_written": true,
   "quality_flags": [
     "carried_forward_latest_monthly_cpi_u_level",
@@ -20,21 +20,21 @@
   ],
   "notes": "Calendar-daily CPI deflator from monthly BLS CUUR0000SA0 (not seasonally adjusted), each month placed on its last day.",
   "incremental_update": {
-    "overlap_anchor": "2026-12-29",
-    "requested_end_date": "2026-12-30",
+    "overlap_anchor": "2026-12-30",
+    "requested_end_date": "2026-12-31",
     "recent_sources": {
       "BLS_CUUR0000SA0": {
         "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
         "path": "sources/raw/incremental/cpi_bls_recent.json",
         "series_id": "CUUR0000SA0",
-        "sha256": "234cf62abade01437022dab3f8d1b7bddf4188aa26910f2f4f3e3d52d2f16a78",
-        "accessed_at_utc": "2026-12-31T20:56:28.144891+00:00",
-        "requested_end_date": "2026-12-30",
+        "sha256": "18d3a30f8767a060638b9f6fa76d8378a1f05243ddbcceb0e827657c70e3dc9d",
+        "accessed_at_utc": "2027-01-01T21:21:21.551454+00:00",
+        "requested_end_date": "2026-12-31",
         "first_date": "2025-01-31",
         "last_date": "2026-11-30"
       }
     }
   },
   "last_source_check_utc": "2026-12-16T22:13:14.951070+00:00",
-  "last_incremental_update_utc": "2026-12-31T20:56:28.807267+00:00"
+  "last_incremental_update_utc": "2027-01-01T21:21:22.218787+00:00"
 }

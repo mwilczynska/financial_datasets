@@ -9,13 +9,13 @@
   "observed_etf": "SSO",
   "reference_fund": "ProShares Ultra S&P500",
   "build_timestamp_utc": "2026-10-31T17:56:40.811000+00:00",
-  "row_count": 14372,
+  "row_count": 14373,
   "first_date": "1969-12-31",
-  "last_date": "2026-12-30",
+  "last_date": "2026-12-31",
   "synthetic_rows": 9208,
   "observed_etf_rows": 5119,
   "csv_path": "data/processed/us_large_cap_2x_sp500.csv",
-  "csv_sha256": "162f42a4c35274c81fbf7971271771daf0f894573f5172bd47448827343566b9",
+  "csv_sha256": "935f4bc4d88a9ae7fdd8c818b07437504c699f27f454e7e9d4c542422f922b80",
   "parquet_written": true,
   "quality_flags": [
     "model_2x_daily_reset_synthetic_from_uslcap_total_return_minus_financing_and_sso_fee",
@@ -32,17 +32,17 @@
     "etf_inception": "2006-06-21"
   },
   "notes": "Synthetic 2x daily-reset total-return NAV: lev_ret = 2*USLCAP_total_return - 1*(^IRX/100+0.0080)*days/360 - 0.0084*days/365. Close == Adj Close. Model-derived, not observed SSO history.",
-  "last_incremental_update_utc": "2026-12-31T20:56:45.459021+00:00",
+  "last_incremental_update_utc": "2027-01-01T21:21:37.620092+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-12-29",
-    "requested_end_date": "2026-12-30",
+    "overlap_anchor": "2026-12-30",
+    "requested_end_date": "2026-12-31",
     "recent_sources": {
       "SSO": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/SSO",
         "path": "sources/raw/incremental/us_large_cap_2x_sp500_sso.json",
-        "sha256": "5fc0b3cae21e1511cc2723f083d3728b7afa8bd9a393406f3c9178f30877f36a",
-        "first_date": "2026-11-30",
-        "last_date": "2026-12-30"
+        "sha256": "c62a96026c398b1651580937c9739d1edc6a65bc34e573655c81a512a34648fa",
+        "first_date": "2026-12-01",
+        "last_date": "2026-12-31"
       }
     }
   },

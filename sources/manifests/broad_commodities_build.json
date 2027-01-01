@@ -3,11 +3,11 @@
   "asset_name": "Broad Commodities / DBC-like Total Return",
   "source": "Pinned Trading_Commo public GSCI daily ER/TR workbook (author-claimed Bloomberg PX_LAST; provider back-calculated before 1991-05-01), on preserved CMDTY dates through 1991-01-02; Yahoo ^BCOM excess return plus ^IRX collateral through 2006-02-06; Yahoo DBC ETF thereafter",
   "build_timestamp_utc": "2026-10-01T02:13:40.386407+00:00",
-  "row_count": 14294,
+  "row_count": 14295,
   "first_date": "1969-12-31",
-  "last_date": "2026-12-30",
+  "last_date": "2026-12-31",
   "csv_path": "data/processed/broad_commodities.csv",
-  "csv_sha256": "14409279a6c7faa87d74068a45a36bc696fc30cfd7bc83f98056fbdf6be95fa1",
+  "csv_sha256": "30cf35bdb5ccedcbfc4e15e9b780fb9f4f6fc09a6a0685ff79489746e2228f1f",
   "parquet_written": true,
   "quality_flags": [
     "backcalculated_gsci_daily_excess_and_total_return",
@@ -17,20 +17,20 @@
   "segment_row_counts": {
     "backcalculated_gsci_daily_excess_and_total_return": 5256,
     "model_bcom_excess_return_plus_tbill_collateral": 3781,
-    "observed_yahoo_dbc_dblci_total_return_etf": 5257
+    "observed_yahoo_dbc_dblci_total_return_etf": 5258
   },
   "coverage_note": "Daily GSCI ER and TR sampled on preserved CMDTY dates through 1991-01-02. Provider back-calculation before the 1991-05-01 launch; weekday holiday fills may occur. Close uses ER, Adj Close uses TR; no sparse-anchor smoothing, spot overlay or additional IRX accrual in this segment. Later BCOM plus collateral and DBC ETF definitions remain distinct.",
-  "last_incremental_update_utc": "2026-12-31T20:56:27.299930+00:00",
+  "last_incremental_update_utc": "2027-01-01T21:21:20.943134+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-12-29",
-    "requested_end_date": "2026-12-30",
+    "overlap_anchor": "2026-12-30",
+    "requested_end_date": "2026-12-31",
     "recent_sources": {
       "DBC": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/DBC",
         "path": "sources/raw/incremental/broad_commodities_dbc.json",
-        "sha256": "9cfaeb4e9200c33c964ccf797eb2a43c3c87d14ccfd61705148a7e181a320c32",
-        "first_date": "2026-11-30",
-        "last_date": "2026-12-30"
+        "sha256": "51aab0f98cba8e0dd34371aed8887f853ce19c5c8d57602ba0d187821935e4d8",
+        "first_date": "2026-12-01",
+        "last_date": "2026-12-31"
       }
     }
   },
@@ -143,7 +143,7 @@
       }
     }
   },
-  "parquet_sha256": "7f71a876cbcac6b08231dd84aa6a9a3f7fbc190fa8deec4b18e293d7b8e444b9",
+  "parquet_sha256": "2b0fcaedc95f0e3d0e92d4fa82821e2548cfb964d95648f81669c75dedeee1ee",
   "model_rechains": [
     {
       "timestamp_utc": "2026-12-16T03:44:44.019177+00:00",

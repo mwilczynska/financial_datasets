@@ -9,13 +9,13 @@
   "observed_etf": "WLDU",
   "reference_fund": "Leverage Shares 2x Long World Stock Daily ETF",
   "build_timestamp_utc": "2026-10-31T17:56:46.399744+00:00",
-  "row_count": 14531,
+  "row_count": 14532,
   "first_date": "1969-12-31",
-  "last_date": "2026-12-30",
+  "last_date": "2026-12-31",
   "synthetic_rows": 14326,
   "observed_etf_rows": 160,
   "csv_path": "data/processed/global_stocks_2x.csv",
-  "csv_sha256": "bc837920b788e612a4c20a01533f7d8aedaac9c9c9b23458d3804ccd0b8f0ee1",
+  "csv_sha256": "25f59b31e18fdfa5c8716c6935a247024bedd74179bca6a16f08ad76d47bdf1d",
   "parquet_written": true,
   "quality_flags": [
     "model_2x_daily_reset_synthetic_from_glstock_total_return_minus_financing_and_wldu_fee",
@@ -32,17 +32,17 @@
     "etf_inception": "2026-03-10"
   },
   "notes": "Synthetic 2x daily-reset total-return NAV: lev_ret = 2*GLSTOCK_total_return - 1*(^IRX/100+0.0080)*days/360 - 0.0075*days/365. Close == Adj Close. Model-derived, not observed WLDU history.",
-  "last_incremental_update_utc": "2026-12-31T20:56:46.849217+00:00",
+  "last_incremental_update_utc": "2027-01-01T21:21:38.818348+00:00",
   "incremental_update": {
-    "overlap_anchor": "2026-12-29",
-    "requested_end_date": "2026-12-30",
+    "overlap_anchor": "2026-12-30",
+    "requested_end_date": "2026-12-31",
     "recent_sources": {
       "WLDU": {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/WLDU",
         "path": "sources/raw/incremental/global_stocks_2x_wldu.json",
-        "sha256": "18028e43a2cf1585bd4fb4a9b22c5944c1e40d1cce617c6d3c7fbafa602ce8d7",
-        "first_date": "2026-11-30",
-        "last_date": "2026-12-30"
+        "sha256": "f1019cc710364db29a167c7c0fd4b145fc08a02e89027f1c082726ae6ed81997",
+        "first_date": "2026-12-01",
+        "last_date": "2026-12-31"
       }
     }
   },

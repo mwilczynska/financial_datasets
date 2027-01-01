@@ -14370,3 +14370,4 @@ Date,Asset,Currency,Unit Price USD,Total Return,Distribution Return,Return Ex Di
 2026-12-28,GLBOND,USD,370.28780976,-0.003362302,0,-0.003362302,0,0.40992793165,0,-0,observed,observed_no_vendor_cash_event,
 2026-12-29,GLBOND,USD,369.53228803,-0.0020403635,0,-0.0020403635,0,0,0,-0,observed,observed_no_vendor_cash_event,
 2026-12-30,GLBOND,USD,369.01616646,-0.0013966887,0,-0.0013966887,0,0,0,-0,observed,observed_no_vendor_cash_event,
+2026-12-31,GLBOND,USD,366.14551733,-0.0077791961,0,-0.0077791961,0,0,0,-0,observed,observed_no_vendor_cash_event,
