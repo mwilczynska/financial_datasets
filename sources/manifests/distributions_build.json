@@ -2,19 +2,19 @@
   "artifacts": {
     "data/processed/distributions/annual_calibration.csv": {
       "row_count": 308,
-      "sha256": "78971227ec995f95ac4c4c200bdf8e1e1b33007addaf26da0578ede8dff8dfbe"
+      "sha256": "20bbece7a13cd4a77256f18d92fccde5fbfa0d4fba1c65dc1887ccb0e653b999"
     },
     "data/processed/distributions/annual_calibration.parquet": {
       "row_count": 308,
-      "sha256": "387e3d69ce4eb0cf856c87ec6b5d546664c981be03cf66f4969a6f0935298e8b"
+      "sha256": "ad36dda5d9a204699a870ff8df1ad3ab1bbf81c2233a5da3e922dff7856ad8b7"
     },
     "data/processed/distributions/asset_cash_events.csv": {
       "row_count": 21086,
-      "sha256": "7d0ea9d36f14f8968d7505515ab12a583d0f1b3be5d00f401a92b7beacfc3a7d"
+      "sha256": "7530e9417f592b632dcb81801b118344e75dbdcdb8937c0f58a3dd5458fe1c9a"
     },
     "data/processed/distributions/asset_cash_events.parquet": {
       "row_count": 21086,
-      "sha256": "4a628b9e38abd2e6911015a108b28c51707594ae332c21397b7589aabc16a223"
+      "sha256": "66b2d8426ecaa415d5db8aa569c60653ea902a73d377bcd7b185cf528983cb1e"
     },
     "data/processed/distributions/broad_commodities.csv": {
       "row_count": 14295,
@@ -26,11 +26,11 @@
     },
     "data/processed/distributions/calibration_summary.csv": {
       "row_count": 18,
-      "sha256": "4ef402c94d5d97f0104a16167ed8fe1440d25732203e074dc38ef033a6ae1093"
+      "sha256": "601ff0c5aafff5049f8322fb4c557047a5b9a765c108facc470ec245c6399feb"
     },
     "data/processed/distributions/calibration_summary.parquet": {
       "row_count": 18,
-      "sha256": "a1ebe8a4d4c51b3ce6b98f4196aea11454efbd6dd08f0b7e486aea42b8ac3ef3"
+      "sha256": "8cea8b59d7689c5d07140c09b0dc206772b0ffb043e8e163db04ff6481269f77"
     },
     "data/processed/distributions/fund_coverage.csv": {
       "row_count": 18,
@@ -42,19 +42,19 @@
     },
     "data/processed/distributions/fund_events.csv": {
       "row_count": 1875,
-      "sha256": "bfbf0f7c3426b222602ad8c2da9b46785a06a86cfb67a85b4a06f4ed183c4e47"
+      "sha256": "1bc46a57259c9ed118fc5525e01af90b567b96d1b9a6b26f8c383274064f836d"
     },
     "data/processed/distributions/fund_events.parquet": {
       "row_count": 1875,
-      "sha256": "93edde24d40d1b636b7c738e9de610bebd6950af603ce70f8dd345f5c55488d1"
+      "sha256": "8ad762e99d621a9c660529d4849ec37453361c7709ce7f7492b68d05d9ddef90"
     },
     "data/processed/distributions/fund_prices.csv": {
       "row_count": 84493,
-      "sha256": "84a310d794bf553a4d1b2a84efbed5149ab8f891f799efe4fffc7e7d2686afdd"
+      "sha256": "7d569f0d6c81bf041969d4613024dd92f8163ddff473b298bcfbcf6c12f264fa"
     },
     "data/processed/distributions/fund_prices.parquet": {
       "row_count": 84493,
-      "sha256": "c4055902baf1ccd426eb3a3663eed4d0b95a9ade1737f6fa88e3dae011071bce"
+      "sha256": "abf29cd77125bf8e33e4618f090b8da1e333b688d0f8a0dfe2a7271ddfd15653"
     },
     "data/processed/distributions/global_bonds.csv": {
       "row_count": 14372,
@@ -146,11 +146,11 @@
     },
     "data/processed/distributions/long_term_us_treasury_2x.csv": {
       "row_count": 14313,
-      "sha256": "0dbb285159ef217d8c086cfd07a6cd13d404c528bcdb2db688ac0474d07cb416"
+      "sha256": "76659cff8fad73f7f2f7ae4bb6032ad22c12506e4388d51b7cef1c6699631ca0"
     },
     "data/processed/distributions/long_term_us_treasury_2x.parquet": {
       "row_count": 14313,
-      "sha256": "7b610cd0c80981a83b73f9ed69d29e793c2ebde5485cea462303d6c65076cd02"
+      "sha256": "f6201bc172c7647905ed9258ae7f6405e735749fabb02f585caf29e9b55e2e61"
     },
     "data/processed/distributions/long_term_us_treasury_3x.csv": {
       "row_count": 14313,
@@ -791,7 +791,7 @@
       "rounding_rule": "max(2e-6, 0.02/price-index level), an explicit conservative measurement allowance."
     }
   },
-  "full_reconciliation": true,
+  "full_reconciliation": false,
   "full_reconciliation_interval_days": 31,
   "full_sources": {
     "funds": {
@@ -2702,25 +2702,9 @@
   "latest_sources": {
     "funds": {
       "BND": {
-        "amount_conflicts": [
-          {
-            "ex_date": "2017-07-03",
-            "issuer_usd": "0.169673",
-            "vendor_usd": "0.339"
-          },
-          {
-            "ex_date": "2017-08-01",
-            "issuer_usd": "0.17107",
-            "vendor_usd": "0.342"
-          },
-          {
-            "ex_date": "2018-06-01",
-            "issuer_usd": "0.18462",
-            "vendor_usd": "0.369"
-          }
-        ],
-        "cash_event_count": 235,
-        "first_quote": "2007-04-10",
+        "amount_conflicts": [],
+        "cash_event_count": 14,
+        "first_quote": "2025-11-20",
         "fund": "BND",
         "issuer_delivery": {
           "delivery": "available",
@@ -2728,40 +2712,19 @@
             "issuer_BND.json"
           ]
         },
-        "issuer_event_count": 120,
+        "issuer_event_count": 14,
         "issuer_only_events": [
           "2026-12-17"
         ],
         "last_quote": "2026-12-31",
-        "missing_payment_dates": 115,
+        "missing_payment_dates": 0,
         "unknown_adjustment_dates": [],
         "zero_policy": false
       },
       "BWX": {
-        "amount_conflicts": [
-          {
-            "ex_date": "2012-12-27",
-            "issuer_usd": "0.00343",
-            "vendor_usd": "0.143"
-          },
-          {
-            "ex_date": "2013-03-01",
-            "issuer_usd": "0.1675",
-            "vendor_usd": "0.166"
-          },
-          {
-            "ex_date": "2018-11-01",
-            "issuer_usd": "0.028025",
-            "vendor_usd": "0.056"
-          },
-          {
-            "ex_date": "2021-11-01",
-            "issuer_usd": "0.022208",
-            "vendor_usd": "0.044"
-          }
-        ],
-        "cash_event_count": 175,
-        "first_quote": "2007-10-11",
+        "amount_conflicts": [],
+        "cash_event_count": 14,
+        "first_quote": "2025-11-20",
         "fund": "BWX",
         "issuer_delivery": {
           "delivery": "available",
@@ -2769,19 +2732,17 @@
             "issuer_ssga_distributions.xlsx"
           ]
         },
-        "issuer_event_count": 175,
-        "issuer_only_events": [
-          "2012-11-01"
-        ],
+        "issuer_event_count": 14,
+        "issuer_only_events": [],
         "last_quote": "2026-12-31",
-        "missing_payment_dates": 1,
+        "missing_payment_dates": 0,
         "unknown_adjustment_dates": [],
         "zero_policy": false
       },
       "BWZ": {
         "amount_conflicts": [],
-        "cash_event_count": 123,
-        "first_quote": "2009-01-30",
+        "cash_event_count": 14,
+        "first_quote": "2025-11-20",
         "fund": "BWZ",
         "issuer_delivery": {
           "delivery": "available",
@@ -2789,21 +2750,17 @@
             "issuer_ssga_distributions.xlsx"
           ]
         },
-        "issuer_event_count": 122,
-        "issuer_only_events": [
-          "2020-09-01",
-          "2020-10-01",
-          "2020-11-02"
-        ],
+        "issuer_event_count": 14,
+        "issuer_only_events": [],
         "last_quote": "2026-12-31",
-        "missing_payment_dates": 1,
+        "missing_payment_dates": 0,
         "unknown_adjustment_dates": [],
         "zero_policy": false
       },
       "DBC": {
         "amount_conflicts": [],
-        "cash_event_count": 9,
-        "first_quote": "2006-02-06",
+        "cash_event_count": 1,
+        "first_quote": "2025-11-20",
         "fund": "DBC",
         "issuer_delivery": {
           "delivery": "unavailable",
@@ -2813,14 +2770,14 @@
         "issuer_event_count": 1,
         "issuer_only_events": [],
         "last_quote": "2026-12-31",
-        "missing_payment_dates": 8,
+        "missing_payment_dates": 0,
         "unknown_adjustment_dates": [],
         "zero_policy": false
       },
       "GLD": {
         "amount_conflicts": [],
         "cash_event_count": 0,
-        "first_quote": "2004-11-18",
+        "first_quote": "2025-11-20",
         "fund": "GLD",
         "issuer_delivery": {
           "delivery": "documented_zero_routine_policy",
@@ -2836,35 +2793,9 @@
         "zero_policy": true
       },
       "IEF": {
-        "amount_conflicts": [
-          {
-            "ex_date": "2003-07-01",
-            "issuer_usd": "0.2403",
-            "vendor_usd": "0.663"
-          },
-          {
-            "ex_date": "2003-08-01",
-            "issuer_usd": "0.252948",
-            "vendor_usd": "0.717"
-          },
-          {
-            "ex_date": "2003-09-02",
-            "issuer_usd": "0.275762",
-            "vendor_usd": "0.764"
-          },
-          {
-            "ex_date": "2003-10-01",
-            "issuer_usd": "0.274101",
-            "vendor_usd": "0.731"
-          },
-          {
-            "ex_date": "2003-12-01",
-            "issuer_usd": "0.26621",
-            "vendor_usd": "0.226"
-          }
-        ],
-        "cash_event_count": 294,
-        "first_quote": "2002-07-30",
+        "amount_conflicts": [],
+        "cash_event_count": 14,
+        "first_quote": "2025-11-20",
         "fund": "IEF",
         "issuer_delivery": {
           "delivery": "available",
@@ -2872,17 +2803,17 @@
             "issuer_IEF.html"
           ]
         },
-        "issuer_event_count": 293,
+        "issuer_event_count": 14,
         "issuer_only_events": [],
         "last_quote": "2026-12-31",
-        "missing_payment_dates": 1,
+        "missing_payment_dates": 0,
         "unknown_adjustment_dates": [],
         "zero_policy": false
       },
       "ISHG": {
         "amount_conflicts": [],
-        "cash_event_count": 76,
-        "first_quote": "2009-01-28",
+        "cash_event_count": 2,
+        "first_quote": "2025-11-20",
         "fund": "ISHG",
         "issuer_delivery": {
           "delivery": "available",
@@ -2890,7 +2821,7 @@
             "issuer_ISHG.html"
           ]
         },
-        "issuer_event_count": 76,
+        "issuer_event_count": 2,
         "issuer_only_events": [],
         "last_quote": "2026-12-31",
         "missing_payment_dates": 0,
@@ -2898,15 +2829,9 @@
         "zero_policy": false
       },
       "SHY": {
-        "amount_conflicts": [
-          {
-            "ex_date": "2009-12-01",
-            "issuer_usd": "0.580181",
-            "vendor_usd": "0.581"
-          }
-        ],
-        "cash_event_count": 294,
-        "first_quote": "2002-07-30",
+        "amount_conflicts": [],
+        "cash_event_count": 14,
+        "first_quote": "2025-11-20",
         "fund": "SHY",
         "issuer_delivery": {
           "delivery": "available",
@@ -2914,59 +2839,36 @@
             "issuer_SHY.html"
           ]
         },
-        "issuer_event_count": 293,
-        "issuer_only_events": [
-          "2012-11-01"
-        ],
+        "issuer_event_count": 14,
+        "issuer_only_events": [],
         "last_quote": "2026-12-31",
-        "missing_payment_dates": 1,
+        "missing_payment_dates": 0,
         "unknown_adjustment_dates": [],
         "zero_policy": false
       },
       "SSO": {
         "amount_conflicts": [],
-        "cash_event_count": 72,
-        "first_quote": "2006-06-21",
+        "cash_event_count": 5,
+        "first_quote": "2025-11-20",
         "fund": "SSO",
         "issuer_delivery": {
           "delivery": "available",
           "sources": [
-            "issuer_SSO_2006.json",
-            "issuer_SSO_2007.json",
-            "issuer_SSO_2008.json",
-            "issuer_SSO_2009.json",
-            "issuer_SSO_2010.json",
-            "issuer_SSO_2011.json",
-            "issuer_SSO_2012.json",
-            "issuer_SSO_2013.json",
-            "issuer_SSO_2014.json",
-            "issuer_SSO_2015.json",
-            "issuer_SSO_2016.json",
-            "issuer_SSO_2017.json",
-            "issuer_SSO_2018.json",
-            "issuer_SSO_2019.json",
-            "issuer_SSO_2020.json",
-            "issuer_SSO_2021.json",
-            "issuer_SSO_2022.json",
-            "issuer_SSO_2023.json",
-            "issuer_SSO_2024.json",
-            "issuer_SSO_2025.json",
-            "issuer_SSO_2026.json"
+            "issuer_SSO_2026.json",
+            "issuer_SSO_2027.json"
           ]
         },
-        "issuer_event_count": 47,
-        "issuer_only_events": [
-          "2016-03-23"
-        ],
+        "issuer_event_count": 4,
+        "issuer_only_events": [],
         "last_quote": "2026-12-31",
-        "missing_payment_dates": 25,
+        "missing_payment_dates": 1,
         "unknown_adjustment_dates": [],
         "zero_policy": false
       },
       "TLT": {
         "amount_conflicts": [],
-        "cash_event_count": 293,
-        "first_quote": "2002-07-30",
+        "cash_event_count": 14,
+        "first_quote": "2025-11-20",
         "fund": "TLT",
         "issuer_delivery": {
           "delivery": "available",
@@ -2974,10 +2876,8 @@
             "issuer_TLT.html"
           ]
         },
-        "issuer_event_count": 293,
-        "issuer_only_events": [
-          "2012-11-01"
-        ],
+        "issuer_event_count": 14,
+        "issuer_only_events": [],
         "last_quote": "2026-12-31",
         "missing_payment_dates": 0,
         "unknown_adjustment_dates": [],
@@ -2985,8 +2885,8 @@
       },
       "TMF": {
         "amount_conflicts": [],
-        "cash_event_count": 51,
-        "first_quote": "2009-04-16",
+        "cash_event_count": 5,
+        "first_quote": "2025-11-20",
         "fund": "TMF",
         "issuer_delivery": {
           "delivery": "unavailable",
@@ -2995,97 +2895,49 @@
         "issuer_event_count": 4,
         "issuer_only_events": [],
         "last_quote": "2026-12-31",
-        "missing_payment_dates": 47,
+        "missing_payment_dates": 1,
         "unknown_adjustment_dates": [],
         "zero_policy": false
       },
       "TYD": {
         "amount_conflicts": [],
-        "cash_event_count": 41,
-        "first_quote": "2009-04-16",
+        "cash_event_count": 5,
+        "first_quote": "2025-11-20",
         "fund": "TYD",
         "issuer_delivery": {
           "delivery": "unavailable",
           "error": "403 Client Error: Forbidden for url: https://www.direxion.com/product/daily-7-10-year-treasury-bull-bear-3x-etfs"
         },
-        "issuer_event_count": 5,
+        "issuer_event_count": 4,
         "issuer_only_events": [],
         "last_quote": "2026-12-31",
-        "missing_payment_dates": 36,
+        "missing_payment_dates": 1,
         "unknown_adjustment_dates": [],
         "zero_policy": false
       },
       "UBT": {
-        "amount_conflicts": [
-          {
-            "ex_date": "2023-03-22",
-            "issuer_usd": "0.274908",
-            "vendor_usd": "0.137"
-          },
-          {
-            "ex_date": "2023-06-21",
-            "issuer_usd": "0.472654",
-            "vendor_usd": "0.236"
-          },
-          {
-            "ex_date": "2023-12-20",
-            "issuer_usd": "0.440788",
-            "vendor_usd": "0.22"
-          },
-          {
-            "ex_date": "2024-03-20",
-            "issuer_usd": "0.299356",
-            "vendor_usd": "0.15"
-          },
-          {
-            "ex_date": "2025-03-26",
-            "issuer_usd": "0.27519",
-            "vendor_usd": "0.138"
-          },
-          {
-            "ex_date": "2025-12-24",
-            "issuer_usd": "0.349322",
-            "vendor_usd": "0.175"
-          }
-        ],
-        "cash_event_count": 50,
-        "first_quote": "2010-01-21",
+        "amount_conflicts": [],
+        "cash_event_count": 5,
+        "first_quote": "2025-11-20",
         "fund": "UBT",
         "issuer_delivery": {
           "delivery": "available",
           "sources": [
-            "issuer_UBT_2010.json",
-            "issuer_UBT_2011.json",
-            "issuer_UBT_2012.json",
-            "issuer_UBT_2013.json",
-            "issuer_UBT_2014.json",
-            "issuer_UBT_2015.json",
-            "issuer_UBT_2016.json",
-            "issuer_UBT_2017.json",
-            "issuer_UBT_2018.json",
-            "issuer_UBT_2019.json",
-            "issuer_UBT_2020.json",
-            "issuer_UBT_2021.json",
-            "issuer_UBT_2022.json",
-            "issuer_UBT_2023.json",
-            "issuer_UBT_2024.json",
-            "issuer_UBT_2025.json",
-            "issuer_UBT_2026.json"
+            "issuer_UBT_2026.json",
+            "issuer_UBT_2027.json"
           ]
         },
-        "issuer_event_count": 43,
-        "issuer_only_events": [
-          "2016-03-23"
-        ],
+        "issuer_event_count": 4,
+        "issuer_only_events": [],
         "last_quote": "2026-12-31",
-        "missing_payment_dates": 7,
+        "missing_payment_dates": 1,
         "unknown_adjustment_dates": [],
         "zero_policy": false
       },
       "UGL": {
         "amount_conflicts": [],
         "cash_event_count": 0,
-        "first_quote": "2008-12-03",
+        "first_quote": "2025-11-20",
         "fund": "UGL",
         "issuer_delivery": {
           "delivery": "documented_zero_routine_policy",
@@ -3102,79 +2954,46 @@
       },
       "UPRO": {
         "amount_conflicts": [],
-        "cash_event_count": 48,
-        "first_quote": "2009-06-25",
+        "cash_event_count": 5,
+        "first_quote": "2025-11-20",
         "fund": "UPRO",
         "issuer_delivery": {
           "delivery": "available",
           "sources": [
-            "issuer_UPRO_2009.json",
-            "issuer_UPRO_2010.json",
-            "issuer_UPRO_2011.json",
-            "issuer_UPRO_2012.json",
-            "issuer_UPRO_2013.json",
-            "issuer_UPRO_2014.json",
-            "issuer_UPRO_2015.json",
-            "issuer_UPRO_2016.json",
-            "issuer_UPRO_2017.json",
-            "issuer_UPRO_2018.json",
-            "issuer_UPRO_2019.json",
-            "issuer_UPRO_2020.json",
-            "issuer_UPRO_2021.json",
-            "issuer_UPRO_2022.json",
-            "issuer_UPRO_2023.json",
-            "issuer_UPRO_2024.json",
-            "issuer_UPRO_2025.json",
-            "issuer_UPRO_2026.json"
+            "issuer_UPRO_2026.json",
+            "issuer_UPRO_2027.json"
           ]
         },
-        "issuer_event_count": 40,
+        "issuer_event_count": 4,
         "issuer_only_events": [],
         "last_quote": "2026-12-31",
-        "missing_payment_dates": 8,
+        "missing_payment_dates": 1,
         "unknown_adjustment_dates": [],
         "zero_policy": false
       },
       "UST": {
         "amount_conflicts": [],
-        "cash_event_count": 52,
-        "first_quote": "2010-02-02",
+        "cash_event_count": 5,
+        "first_quote": "2025-11-20",
         "fund": "UST",
         "issuer_delivery": {
           "delivery": "available",
           "sources": [
-            "issuer_UST_2010.json",
-            "issuer_UST_2011.json",
-            "issuer_UST_2012.json",
-            "issuer_UST_2013.json",
-            "issuer_UST_2014.json",
-            "issuer_UST_2015.json",
-            "issuer_UST_2016.json",
-            "issuer_UST_2017.json",
-            "issuer_UST_2018.json",
-            "issuer_UST_2019.json",
-            "issuer_UST_2020.json",
-            "issuer_UST_2021.json",
-            "issuer_UST_2022.json",
-            "issuer_UST_2023.json",
-            "issuer_UST_2024.json",
-            "issuer_UST_2025.json",
-            "issuer_UST_2026.json"
+            "issuer_UST_2026.json",
+            "issuer_UST_2027.json"
           ]
         },
-        "issuer_event_count": 49,
-        "issuer_only_events": [
-          "2016-03-23"
-        ],
+        "issuer_event_count": 4,
+        "issuer_only_events": [],
         "last_quote": "2026-12-31",
-        "missing_payment_dates": 3,
+        "missing_payment_dates": 1,
         "unknown_adjustment_dates": [],
         "zero_policy": false
       },
       "VT": {
         "amount_conflicts": [],
-        "cash_event_count": 62,
-        "first_quote": "2008-06-26",
+        "cash_event_count": 5,
+        "first_quote": "2025-11-20",
         "fund": "VT",
         "issuer_delivery": {
           "delivery": "available",
@@ -3182,12 +3001,12 @@
             "issuer_VT.json"
           ]
         },
-        "issuer_event_count": 40,
+        "issuer_event_count": 5,
         "issuer_only_events": [
           "2026-12-18"
         ],
         "last_quote": "2026-12-31",
-        "missing_payment_dates": 22,
+        "missing_payment_dates": 0,
         "unknown_adjustment_dates": [],
         "zero_policy": false
       },
@@ -3208,8 +3027,8 @@
         "zero_policy": false
       }
     },
-    "requested_end_date": "2026-12-31",
-    "requested_start_date": "1970-01-01",
+    "requested_end_date": "2027-01-01",
+    "requested_start_date": "2025-11-20",
     "sources": {
       "cash_policy_evidence": {
         "accepted": true,
@@ -3225,7 +3044,7 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/c1e5170e1666c67727b818bc4d4deffd0fc52dd9e75af5d177f2a90e5309ae5a",
-        "retrieved_at_utc": "2027-01-01T21:21:49.040849+00:00",
+        "retrieved_at_utc": "2027-01-02T19:29:17.381214+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "c1e5170e1666c67727b818bc4d4deffd0fc52dd9e75af5d177f2a90e5309ae5a",
         "url": "https://advisors.vanguard.com/investments/products/api/funds/0928/pricing/distributions?hasDistributionYield=true"
@@ -3234,7 +3053,7 @@
         "accepted": false,
         "http_status": 406,
         "path": "sources/raw/distributions/objects/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "retrieved_at_utc": "2027-01-01T21:21:49.623216+00:00",
+        "retrieved_at_utc": "2027-01-02T19:29:17.852350+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-db-commodity-index-tracking-fund.html"
@@ -3246,10 +3065,10 @@
           "IEF": 293
         },
         "http_status": 200,
-        "path": "sources/raw/distributions/objects/1722be2b6addcdb26b282d7be2044eab2709b2644e1ab514c99fd1f004ca3ff2",
-        "retrieved_at_utc": "2027-01-01T21:21:48.027483+00:00",
+        "path": "sources/raw/distributions/objects/bad46c4550fde4bf8ce5504aa726a71cf5f5e50f036e8cc94e3aa8ee1cb92ef1",
+        "retrieved_at_utc": "2027-01-02T19:29:16.151472+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "1722be2b6addcdb26b282d7be2044eab2709b2644e1ab514c99fd1f004ca3ff2",
+        "sha256": "bad46c4550fde4bf8ce5504aa726a71cf5f5e50f036e8cc94e3aa8ee1cb92ef1",
         "url": "https://www.ishares.com/us/products/239456/ishares-710-year-treasury-bond-etf"
       },
       "issuer_ISHG.html": {
@@ -3259,10 +3078,10 @@
           "ISHG": 76
         },
         "http_status": 200,
-        "path": "sources/raw/distributions/objects/53c6eb077f8dcde192b5c8c83fd7a6f03b729f6f5e6bd9d2b3785c6008c82dd8",
-        "retrieved_at_utc": "2027-01-01T21:21:49.403293+00:00",
+        "path": "sources/raw/distributions/objects/3044a02e09bb606b501922936014f2e5b4d7779b2abe8923b658022979775929",
+        "retrieved_at_utc": "2027-01-02T19:29:17.600092+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "53c6eb077f8dcde192b5c8c83fd7a6f03b729f6f5e6bd9d2b3785c6008c82dd8",
+        "sha256": "3044a02e09bb606b501922936014f2e5b4d7779b2abe8923b658022979775929",
         "url": "https://www.ishares.com/us/products/239829/ishares-13-year-international-treasury-bond-etf"
       },
       "issuer_SHY.html": {
@@ -3272,271 +3091,11 @@
           "SHY": 293
         },
         "http_status": 200,
-        "path": "sources/raw/distributions/objects/15369d6591ec9018924d38fbb5ca47ac0a4e12b12646c6a71a3c2aefb28bafeb",
-        "retrieved_at_utc": "2027-01-01T21:21:47.525588+00:00",
+        "path": "sources/raw/distributions/objects/2dcc021efcd44333bee19df83a8ab99606e43f056ae90343ffa1edd7458a92f4",
+        "retrieved_at_utc": "2027-01-02T19:29:15.822547+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "15369d6591ec9018924d38fbb5ca47ac0a4e12b12646c6a71a3c2aefb28bafeb",
+        "sha256": "2dcc021efcd44333bee19df83a8ab99606e43f056ae90343ffa1edd7458a92f4",
         "url": "https://www.ishares.com/us/products/239452/ishares-13-year-treasury-bond-etf"
-      },
-      "issuer_SSO_2006.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2006.json",
-        "fund_event_counts": {
-          "SSO": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:51.531544+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2006"
-      },
-      "issuer_SSO_2007.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2007.json",
-        "fund_event_counts": {
-          "SSO": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:51.568140+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2007"
-      },
-      "issuer_SSO_2008.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2008.json",
-        "fund_event_counts": {
-          "SSO": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:51.607082+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2008"
-      },
-      "issuer_SSO_2009.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2009.json",
-        "fund_event_counts": {
-          "SSO": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:51.645831+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2009"
-      },
-      "issuer_SSO_2010.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2010.json",
-        "fund_event_counts": {
-          "SSO": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:51.686655+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2010"
-      },
-      "issuer_SSO_2011.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2011.json",
-        "fund_event_counts": {
-          "SSO": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:51.723192+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2011"
-      },
-      "issuer_SSO_2012.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2012.json",
-        "fund_event_counts": {
-          "SSO": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:51.759830+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2012"
-      },
-      "issuer_SSO_2013.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2013.json",
-        "fund_event_counts": {
-          "SSO": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/b1a82f57b13e6b40833993c98eb4312d00ac47f6cd1c5b990c3a6671ac2ac481",
-        "retrieved_at_utc": "2027-01-01T21:21:51.802195+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "b1a82f57b13e6b40833993c98eb4312d00ac47f6cd1c5b990c3a6671ac2ac481",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2013"
-      },
-      "issuer_SSO_2014.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2014.json",
-        "fund_event_counts": {
-          "SSO": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/ddc0d294cd265e63ab1a343e92cb989e4b7754194b9f3edaa4bc539329093626",
-        "retrieved_at_utc": "2027-01-01T21:21:51.844973+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "ddc0d294cd265e63ab1a343e92cb989e4b7754194b9f3edaa4bc539329093626",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2014"
-      },
-      "issuer_SSO_2015.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2015.json",
-        "fund_event_counts": {
-          "SSO": 3
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/b9d7c650e23a5169916386bf97adb0182b6cf13aadbb629db2f462b0063ff7c8",
-        "retrieved_at_utc": "2027-01-01T21:21:51.884810+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "b9d7c650e23a5169916386bf97adb0182b6cf13aadbb629db2f462b0063ff7c8",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2015"
-      },
-      "issuer_SSO_2016.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2016.json",
-        "fund_event_counts": {
-          "SSO": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/c4341b81f7071d5107d9cd228ab3fe72160c7863707f73480151c94f23cb0631",
-        "retrieved_at_utc": "2027-01-01T21:21:51.927287+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "c4341b81f7071d5107d9cd228ab3fe72160c7863707f73480151c94f23cb0631",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2016"
-      },
-      "issuer_SSO_2017.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2017.json",
-        "fund_event_counts": {
-          "SSO": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/784f46ca58ab51d14fb8d1c3f7d940c723db91e8cdb6441178d357c1bd851f76",
-        "retrieved_at_utc": "2027-01-01T21:21:51.964718+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "784f46ca58ab51d14fb8d1c3f7d940c723db91e8cdb6441178d357c1bd851f76",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2017"
-      },
-      "issuer_SSO_2018.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2018.json",
-        "fund_event_counts": {
-          "SSO": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/22441a886968e0ba5d5328a1b0151d6772bb059e1aabda17cca4caf20420d901",
-        "retrieved_at_utc": "2027-01-01T21:21:52.002004+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "22441a886968e0ba5d5328a1b0151d6772bb059e1aabda17cca4caf20420d901",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2018"
-      },
-      "issuer_SSO_2019.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2019.json",
-        "fund_event_counts": {
-          "SSO": 3
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/b714c68a7cf3c789ca087270311d8541fd2529efc6c21d358a4a67eff5963edc",
-        "retrieved_at_utc": "2027-01-01T21:21:52.040687+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "b714c68a7cf3c789ca087270311d8541fd2529efc6c21d358a4a67eff5963edc",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2019"
-      },
-      "issuer_SSO_2020.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2020.json",
-        "fund_event_counts": {
-          "SSO": 2
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/8ae583c6bfe1486687b52b41f17b4c8090eb984f38d80244728a0b060f5763b7",
-        "retrieved_at_utc": "2027-01-01T21:21:52.078650+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "8ae583c6bfe1486687b52b41f17b4c8090eb984f38d80244728a0b060f5763b7",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2020"
-      },
-      "issuer_SSO_2021.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2021.json",
-        "fund_event_counts": {
-          "SSO": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/369b3418bb533deb421af3d5d78063d8b5ed19558788fbd3021bcc2c0b0889f5",
-        "retrieved_at_utc": "2027-01-01T21:21:52.116516+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "369b3418bb533deb421af3d5d78063d8b5ed19558788fbd3021bcc2c0b0889f5",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2021"
-      },
-      "issuer_SSO_2022.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2022.json",
-        "fund_event_counts": {
-          "SSO": 2
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/1079f570b5a6d43fcaf2f1cf280226a68502338106c0d297446085253fca8ca1",
-        "retrieved_at_utc": "2027-01-01T21:21:52.154927+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "1079f570b5a6d43fcaf2f1cf280226a68502338106c0d297446085253fca8ca1",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2022"
-      },
-      "issuer_SSO_2023.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2023.json",
-        "fund_event_counts": {
-          "SSO": 1
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/faaa708b144f5d39dede4f33908d86315cf385647ac521d7d37b283bd5c5d243",
-        "retrieved_at_utc": "2027-01-01T21:21:52.193502+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "faaa708b144f5d39dede4f33908d86315cf385647ac521d7d37b283bd5c5d243",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2023"
-      },
-      "issuer_SSO_2024.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2024.json",
-        "fund_event_counts": {
-          "SSO": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/30fa4aa2adcda928d7d8d7260a6b1f1ada04f22d1f5a7e7af34e167c0bcfde4b",
-        "retrieved_at_utc": "2027-01-01T21:21:52.231537+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "30fa4aa2adcda928d7d8d7260a6b1f1ada04f22d1f5a7e7af34e167c0bcfde4b",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2024"
-      },
-      "issuer_SSO_2025.json": {
-        "accepted": true,
-        "cache_key": "issuer_SSO_2025.json",
-        "fund_event_counts": {
-          "SSO": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/d2f5e112165df3b1771d1d2b772e3c28bd8355eb025b59d1d52b25b58540009c",
-        "retrieved_at_utc": "2027-01-01T21:21:52.269519+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "d2f5e112165df3b1771d1d2b772e3c28bd8355eb025b59d1d52b25b58540009c",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2025"
       },
       "issuer_SSO_2026.json": {
         "accepted": true,
@@ -3546,10 +3105,23 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/f42224a4104684d5c1e78e04e2bef6606dfcbbc7a7565af09fc778d1a9bab55e",
-        "retrieved_at_utc": "2027-01-01T21:21:52.309372+00:00",
+        "retrieved_at_utc": "2027-01-02T19:29:19.533939+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "f42224a4104684d5c1e78e04e2bef6606dfcbbc7a7565af09fc778d1a9bab55e",
         "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2026"
+      },
+      "issuer_SSO_2027.json": {
+        "accepted": true,
+        "cache_key": "issuer_SSO_2027.json",
+        "fund_event_counts": {
+          "SSO": 0
+        },
+        "http_status": 200,
+        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "retrieved_at_utc": "2027-01-02T19:29:19.699780+00:00",
+        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "url": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2027"
       },
       "issuer_TLT.html": {
         "accepted": true,
@@ -3558,237 +3130,29 @@
           "TLT": 293
         },
         "http_status": 200,
-        "path": "sources/raw/distributions/objects/5d16d845f5565c38354cd166568597d0941260ff90976c1a510611d6d2488486",
-        "retrieved_at_utc": "2027-01-01T21:21:48.303738+00:00",
+        "path": "sources/raw/distributions/objects/329d3ef5909454384df9f069e760c541f44940359faec5d605e5aa701fcb79a3",
+        "retrieved_at_utc": "2027-01-02T19:29:16.392738+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "5d16d845f5565c38354cd166568597d0941260ff90976c1a510611d6d2488486",
+        "sha256": "329d3ef5909454384df9f069e760c541f44940359faec5d605e5aa701fcb79a3",
         "url": "https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf"
       },
       "issuer_TMF.html": {
         "accepted": false,
         "http_status": 403,
-        "path": "sources/raw/distributions/objects/8a2819537d186d0b9d6705d1a7e9ff952babfe827b7afeebd1281d03919c886f",
-        "retrieved_at_utc": "2027-01-01T21:21:53.921070+00:00",
+        "path": "sources/raw/distributions/objects/3b13df7005ba097a58e9df3db41a8ecd77a5ef1f35625dcab70bebab0b611335",
+        "retrieved_at_utc": "2027-01-02T19:29:20.876056+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "8a2819537d186d0b9d6705d1a7e9ff952babfe827b7afeebd1281d03919c886f",
+        "sha256": "3b13df7005ba097a58e9df3db41a8ecd77a5ef1f35625dcab70bebab0b611335",
         "url": "https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs"
       },
       "issuer_TYD.html": {
         "accepted": false,
         "http_status": 403,
-        "path": "sources/raw/distributions/objects/9ded9bcf215525c0b114bf9b919169fd08a69644321c1c50bf0de93c1792fc1e",
-        "retrieved_at_utc": "2027-01-01T21:21:53.872010+00:00",
+        "path": "sources/raw/distributions/objects/e74631f5668df685d8e6a404d87dcc451d960dc706758b26b08f0bf4f731e71a",
+        "retrieved_at_utc": "2027-01-02T19:29:20.832031+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "9ded9bcf215525c0b114bf9b919169fd08a69644321c1c50bf0de93c1792fc1e",
+        "sha256": "e74631f5668df685d8e6a404d87dcc451d960dc706758b26b08f0bf4f731e71a",
         "url": "https://www.direxion.com/product/daily-7-10-year-treasury-bull-bear-3x-etfs"
-      },
-      "issuer_UBT_2010.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2010.json",
-        "fund_event_counts": {
-          "UBT": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:52.988958+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2010"
-      },
-      "issuer_UBT_2011.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2011.json",
-        "fund_event_counts": {
-          "UBT": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:53.109441+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2011"
-      },
-      "issuer_UBT_2012.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2012.json",
-        "fund_event_counts": {
-          "UBT": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:53.147265+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2012"
-      },
-      "issuer_UBT_2013.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2013.json",
-        "fund_event_counts": {
-          "UBT": 2
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/a0c1f46910cf685e15581cceabd96ccf949dd09a1d00cc329ab44a000cae80dc",
-        "retrieved_at_utc": "2027-01-01T21:21:53.184325+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "a0c1f46910cf685e15581cceabd96ccf949dd09a1d00cc329ab44a000cae80dc",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2013"
-      },
-      "issuer_UBT_2014.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2014.json",
-        "fund_event_counts": {
-          "UBT": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/c89236a95dff962e4455cf0d9b23dc7e4c385366ea9df9c19702ac2be97dfd65",
-        "retrieved_at_utc": "2027-01-01T21:21:53.224139+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "c89236a95dff962e4455cf0d9b23dc7e4c385366ea9df9c19702ac2be97dfd65",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2014"
-      },
-      "issuer_UBT_2015.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2015.json",
-        "fund_event_counts": {
-          "UBT": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/c351900decf763ead29a85200feba1cdf0e255f202e04bec61f26867487dec6f",
-        "retrieved_at_utc": "2027-01-01T21:21:53.260497+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "c351900decf763ead29a85200feba1cdf0e255f202e04bec61f26867487dec6f",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2015"
-      },
-      "issuer_UBT_2016.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2016.json",
-        "fund_event_counts": {
-          "UBT": 3
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/ce575d5a731d0e3cc46e9150757d5b3f0ae3de27e0d104f2c290c7bbe4755dd1",
-        "retrieved_at_utc": "2027-01-01T21:21:53.299153+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "ce575d5a731d0e3cc46e9150757d5b3f0ae3de27e0d104f2c290c7bbe4755dd1",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2016"
-      },
-      "issuer_UBT_2017.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2017.json",
-        "fund_event_counts": {
-          "UBT": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/068041985c93bd0d1c68c5af5be5d2b53220e0d33bec14267cf1940ee3c6dc8e",
-        "retrieved_at_utc": "2027-01-01T21:21:53.337404+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "068041985c93bd0d1c68c5af5be5d2b53220e0d33bec14267cf1940ee3c6dc8e",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2017"
-      },
-      "issuer_UBT_2018.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2018.json",
-        "fund_event_counts": {
-          "UBT": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4c4f29b5fe5996536fa22ac268fee7d6f93776e346ad8cd4eaee00a5f7a5869f",
-        "retrieved_at_utc": "2027-01-01T21:21:53.376653+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4c4f29b5fe5996536fa22ac268fee7d6f93776e346ad8cd4eaee00a5f7a5869f",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2018"
-      },
-      "issuer_UBT_2019.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2019.json",
-        "fund_event_counts": {
-          "UBT": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/1939a8a3d4078a40e4626e19073e1cc47bf2444dc771ae5031bd511e280e3c06",
-        "retrieved_at_utc": "2027-01-01T21:21:53.413528+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "1939a8a3d4078a40e4626e19073e1cc47bf2444dc771ae5031bd511e280e3c06",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2019"
-      },
-      "issuer_UBT_2020.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2020.json",
-        "fund_event_counts": {
-          "UBT": 1
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/040027d3cfb2dff3957899ef4147ffa7b7ce56e0e756a227a089d6011a0aaea5",
-        "retrieved_at_utc": "2027-01-01T21:21:53.452046+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "040027d3cfb2dff3957899ef4147ffa7b7ce56e0e756a227a089d6011a0aaea5",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2020"
-      },
-      "issuer_UBT_2021.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2021.json",
-        "fund_event_counts": {
-          "UBT": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:53.489643+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2021"
-      },
-      "issuer_UBT_2022.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2022.json",
-        "fund_event_counts": {
-          "UBT": 1
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/970652c21ed0423decec4ebd283a8c1d1befb04ac98cc6dc0b47597883500044",
-        "retrieved_at_utc": "2027-01-01T21:21:53.530456+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "970652c21ed0423decec4ebd283a8c1d1befb04ac98cc6dc0b47597883500044",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2022"
-      },
-      "issuer_UBT_2023.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2023.json",
-        "fund_event_counts": {
-          "UBT": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/36f80ce6734b70deb85154d921252b920a8023abcd286908f0034d0d3509a66d",
-        "retrieved_at_utc": "2027-01-01T21:21:53.568825+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "36f80ce6734b70deb85154d921252b920a8023abcd286908f0034d0d3509a66d",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2023"
-      },
-      "issuer_UBT_2024.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2024.json",
-        "fund_event_counts": {
-          "UBT": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/cc7452998ffae38bf6b3701006a97411999da4a6c2e0e018611534deb8a43ef4",
-        "retrieved_at_utc": "2027-01-01T21:21:53.606778+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "cc7452998ffae38bf6b3701006a97411999da4a6c2e0e018611534deb8a43ef4",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2024"
-      },
-      "issuer_UBT_2025.json": {
-        "accepted": true,
-        "cache_key": "issuer_UBT_2025.json",
-        "fund_event_counts": {
-          "UBT": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/f8ac492fea1f30395d30917846e4fd51594041cfb2c01bd588f12402b87a1969",
-        "retrieved_at_utc": "2027-01-01T21:21:53.643499+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "f8ac492fea1f30395d30917846e4fd51594041cfb2c01bd588f12402b87a1969",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2025"
       },
       "issuer_UBT_2026.json": {
         "accepted": true,
@@ -3798,231 +3162,23 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/c362eed38d54908f0cefe485fe62a61650ff534604f569b73b2641cb55327f4e",
-        "retrieved_at_utc": "2027-01-01T21:21:53.749334+00:00",
+        "retrieved_at_utc": "2027-01-02T19:29:20.559961+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "c362eed38d54908f0cefe485fe62a61650ff534604f569b73b2641cb55327f4e",
         "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2026"
       },
-      "issuer_UPRO_2009.json": {
+      "issuer_UBT_2027.json": {
         "accepted": true,
-        "cache_key": "issuer_UPRO_2009.json",
+        "cache_key": "issuer_UBT_2027.json",
         "fund_event_counts": {
-          "UPRO": 0
+          "UBT": 0
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:50.704725+00:00",
+        "retrieved_at_utc": "2027-01-02T19:29:20.727009+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2009"
-      },
-      "issuer_UPRO_2010.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2010.json",
-        "fund_event_counts": {
-          "UPRO": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:50.749541+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2010"
-      },
-      "issuer_UPRO_2011.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2011.json",
-        "fund_event_counts": {
-          "UPRO": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:50.792700+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2011"
-      },
-      "issuer_UPRO_2012.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2012.json",
-        "fund_event_counts": {
-          "UPRO": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:50.836050+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2012"
-      },
-      "issuer_UPRO_2013.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2013.json",
-        "fund_event_counts": {
-          "UPRO": 3
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/307d6e95b33dc0bdf167c63a5b67e5ca18e7251b7601d82976f89577ed38bf80",
-        "retrieved_at_utc": "2027-01-01T21:21:50.873324+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "307d6e95b33dc0bdf167c63a5b67e5ca18e7251b7601d82976f89577ed38bf80",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2013"
-      },
-      "issuer_UPRO_2014.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2014.json",
-        "fund_event_counts": {
-          "UPRO": 3
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/48b4f0d37ca7477e9ba67222f90cb5f5765f947d051c7a0a960f88426ce0b047",
-        "retrieved_at_utc": "2027-01-01T21:21:50.910463+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "48b4f0d37ca7477e9ba67222f90cb5f5765f947d051c7a0a960f88426ce0b047",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2014"
-      },
-      "issuer_UPRO_2015.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2015.json",
-        "fund_event_counts": {
-          "UPRO": 3
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/82d8442f5e61ccb6d3a3fb3d54c8b0e68a73e41d0b91d93bef2c48e06d72a2ad",
-        "retrieved_at_utc": "2027-01-01T21:21:50.948684+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "82d8442f5e61ccb6d3a3fb3d54c8b0e68a73e41d0b91d93bef2c48e06d72a2ad",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2015"
-      },
-      "issuer_UPRO_2016.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2016.json",
-        "fund_event_counts": {
-          "UPRO": 2
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/ff2ee1c6d5bfc24ee3e354422797e7bc970ddfa4723f9d214e139c1606364ed4",
-        "retrieved_at_utc": "2027-01-01T21:21:50.992357+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "ff2ee1c6d5bfc24ee3e354422797e7bc970ddfa4723f9d214e139c1606364ed4",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2016"
-      },
-      "issuer_UPRO_2017.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2017.json",
-        "fund_event_counts": {
-          "UPRO": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:51.032822+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2017"
-      },
-      "issuer_UPRO_2018.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2018.json",
-        "fund_event_counts": {
-          "UPRO": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/6483dc83929625c9ed96388bbf9c11f5ad700a7c99e296c5ed2d97f3677b7c9b",
-        "retrieved_at_utc": "2027-01-01T21:21:51.080596+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "6483dc83929625c9ed96388bbf9c11f5ad700a7c99e296c5ed2d97f3677b7c9b",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2018"
-      },
-      "issuer_UPRO_2019.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2019.json",
-        "fund_event_counts": {
-          "UPRO": 3
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/3ce0a890e0b340f59114db81cc14d9f1467c2c5c3ae0d41262d9c1147c813926",
-        "retrieved_at_utc": "2027-01-01T21:21:51.123292+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "3ce0a890e0b340f59114db81cc14d9f1467c2c5c3ae0d41262d9c1147c813926",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2019"
-      },
-      "issuer_UPRO_2020.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2020.json",
-        "fund_event_counts": {
-          "UPRO": 2
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/55ba29d552aeee18fd6460705ad4b1f84dafef8d0b4523e2166c05dc42efae0e",
-        "retrieved_at_utc": "2027-01-01T21:21:51.161692+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "55ba29d552aeee18fd6460705ad4b1f84dafef8d0b4523e2166c05dc42efae0e",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2020"
-      },
-      "issuer_UPRO_2021.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2021.json",
-        "fund_event_counts": {
-          "UPRO": 2
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/16275281f43ab4b2c7a8473640efc92167747a95f85503e9d3b083c2f45b2a2a",
-        "retrieved_at_utc": "2027-01-01T21:21:51.203839+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "16275281f43ab4b2c7a8473640efc92167747a95f85503e9d3b083c2f45b2a2a",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2021"
-      },
-      "issuer_UPRO_2022.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2022.json",
-        "fund_event_counts": {
-          "UPRO": 2
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/87029c9dc06dad5355c687db25ebfcf6c3f4be3d41cf6ec6e3720d052b50fdb4",
-        "retrieved_at_utc": "2027-01-01T21:21:51.331425+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "87029c9dc06dad5355c687db25ebfcf6c3f4be3d41cf6ec6e3720d052b50fdb4",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2022"
-      },
-      "issuer_UPRO_2023.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2023.json",
-        "fund_event_counts": {
-          "UPRO": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4ac1a02afef7a4dbc0a2cf28d0327e0e3c6d1b44a20f23e509b23ebe1f473e99",
-        "retrieved_at_utc": "2027-01-01T21:21:51.375319+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4ac1a02afef7a4dbc0a2cf28d0327e0e3c6d1b44a20f23e509b23ebe1f473e99",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2023"
-      },
-      "issuer_UPRO_2024.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2024.json",
-        "fund_event_counts": {
-          "UPRO": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4582b95c1931703471e3b5b7c247acccdaac09187501b37c552666ecf7dd3b07",
-        "retrieved_at_utc": "2027-01-01T21:21:51.413348+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4582b95c1931703471e3b5b7c247acccdaac09187501b37c552666ecf7dd3b07",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2024"
-      },
-      "issuer_UPRO_2025.json": {
-        "accepted": true,
-        "cache_key": "issuer_UPRO_2025.json",
-        "fund_event_counts": {
-          "UPRO": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/d959d8289519ee44d63b0e53739a444976a8fe9aa84346ddffd8423f45e82cc9",
-        "retrieved_at_utc": "2027-01-01T21:21:51.452998+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "d959d8289519ee44d63b0e53739a444976a8fe9aa84346ddffd8423f45e82cc9",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2025"
+        "url": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2027"
       },
       "issuer_UPRO_2026.json": {
         "accepted": true,
@@ -4032,218 +3188,23 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/d46db772523ecd10c70806714c2effd293ba5ebbeb3998ab5e6cfb1b453c54be",
-        "retrieved_at_utc": "2027-01-01T21:21:51.491516+00:00",
+        "retrieved_at_utc": "2027-01-02T19:29:19.190417+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "d46db772523ecd10c70806714c2effd293ba5ebbeb3998ab5e6cfb1b453c54be",
         "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2026"
       },
-      "issuer_UST_2010.json": {
+      "issuer_UPRO_2027.json": {
         "accepted": true,
-        "cache_key": "issuer_UST_2010.json",
+        "cache_key": "issuer_UPRO_2027.json",
         "fund_event_counts": {
-          "UST": 0
+          "UPRO": 0
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:52.346857+00:00",
+        "retrieved_at_utc": "2027-01-02T19:29:19.364540+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2010"
-      },
-      "issuer_UST_2011.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2011.json",
-        "fund_event_counts": {
-          "UST": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:52.384424+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2011"
-      },
-      "issuer_UST_2012.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2012.json",
-        "fund_event_counts": {
-          "UST": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:52.421712+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2012"
-      },
-      "issuer_UST_2013.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2013.json",
-        "fund_event_counts": {
-          "UST": 0
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "retrieved_at_utc": "2027-01-01T21:21:52.459497+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2013"
-      },
-      "issuer_UST_2014.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2014.json",
-        "fund_event_counts": {
-          "UST": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/183ce6a17865e411badf774fae6e09b5bed867d27bf604ba6b2cf7a74802218a",
-        "retrieved_at_utc": "2027-01-01T21:21:52.497183+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "183ce6a17865e411badf774fae6e09b5bed867d27bf604ba6b2cf7a74802218a",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2014"
-      },
-      "issuer_UST_2015.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2015.json",
-        "fund_event_counts": {
-          "UST": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/7baf7c1df9881f0121036267992e62c8092c40cfe755781adc1a5fe16af10298",
-        "retrieved_at_utc": "2027-01-01T21:21:52.535155+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "7baf7c1df9881f0121036267992e62c8092c40cfe755781adc1a5fe16af10298",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2015"
-      },
-      "issuer_UST_2016.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2016.json",
-        "fund_event_counts": {
-          "UST": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/7b53ffe1432aaa2fe0c580d8bac61edd596918a1ec5aa175c0cb20508e56d85c",
-        "retrieved_at_utc": "2027-01-01T21:21:52.572614+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "7b53ffe1432aaa2fe0c580d8bac61edd596918a1ec5aa175c0cb20508e56d85c",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2016"
-      },
-      "issuer_UST_2017.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2017.json",
-        "fund_event_counts": {
-          "UST": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/e31f36c49f544eee943256404f299f562542b40827fc4cd33d8db6fbb7943764",
-        "retrieved_at_utc": "2027-01-01T21:21:52.610586+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "e31f36c49f544eee943256404f299f562542b40827fc4cd33d8db6fbb7943764",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2017"
-      },
-      "issuer_UST_2018.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2018.json",
-        "fund_event_counts": {
-          "UST": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/3fa1135e91c834a0153e5ddf8e2d8de839107bd7e12923e129df181e4db259cb",
-        "retrieved_at_utc": "2027-01-01T21:21:52.648689+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "3fa1135e91c834a0153e5ddf8e2d8de839107bd7e12923e129df181e4db259cb",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2018"
-      },
-      "issuer_UST_2019.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2019.json",
-        "fund_event_counts": {
-          "UST": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/929d1d08e0346628c95b52d06208318a169cf20c708f8cbf910d07707a68996a",
-        "retrieved_at_utc": "2027-01-01T21:21:52.687729+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "929d1d08e0346628c95b52d06208318a169cf20c708f8cbf910d07707a68996a",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2019"
-      },
-      "issuer_UST_2020.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2020.json",
-        "fund_event_counts": {
-          "UST": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/4ae10a034aea8f60005e4629512114257d295346fc4c791f5197c6956b46fc4a",
-        "retrieved_at_utc": "2027-01-01T21:21:52.724853+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4ae10a034aea8f60005e4629512114257d295346fc4c791f5197c6956b46fc4a",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2020"
-      },
-      "issuer_UST_2021.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2021.json",
-        "fund_event_counts": {
-          "UST": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/0bb96a955584e1eaafa8639be8452f0e052814e22c6ffa8538aea40cc7138fda",
-        "retrieved_at_utc": "2027-01-01T21:21:52.763704+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "0bb96a955584e1eaafa8639be8452f0e052814e22c6ffa8538aea40cc7138fda",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2021"
-      },
-      "issuer_UST_2022.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2022.json",
-        "fund_event_counts": {
-          "UST": 1
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/442768496ee93fe3f67741f9394030ff3fe8c77b416a07c944eb0ae9f8126c9c",
-        "retrieved_at_utc": "2027-01-01T21:21:52.802096+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "442768496ee93fe3f67741f9394030ff3fe8c77b416a07c944eb0ae9f8126c9c",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2022"
-      },
-      "issuer_UST_2023.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2023.json",
-        "fund_event_counts": {
-          "UST": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/d4eaf64f137b96f425b13513cb9ebf8b0b3a56e84ebe2d15732fe9aa1bf6ad66",
-        "retrieved_at_utc": "2027-01-01T21:21:52.840999+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "d4eaf64f137b96f425b13513cb9ebf8b0b3a56e84ebe2d15732fe9aa1bf6ad66",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2023"
-      },
-      "issuer_UST_2024.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2024.json",
-        "fund_event_counts": {
-          "UST": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/182f97aea9215ce4a44070db72a1e294da896979fe2e2ed2f0cbfb441018c81e",
-        "retrieved_at_utc": "2027-01-01T21:21:52.877700+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "182f97aea9215ce4a44070db72a1e294da896979fe2e2ed2f0cbfb441018c81e",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2024"
-      },
-      "issuer_UST_2025.json": {
-        "accepted": true,
-        "cache_key": "issuer_UST_2025.json",
-        "fund_event_counts": {
-          "UST": 4
-        },
-        "http_status": 200,
-        "path": "sources/raw/distributions/objects/2e5fa49d12ccfa87cfbe294860bfb97ab61cf5018fae26e73e9e26a9c69af4fa",
-        "retrieved_at_utc": "2027-01-01T21:21:52.915679+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "2e5fa49d12ccfa87cfbe294860bfb97ab61cf5018fae26e73e9e26a9c69af4fa",
-        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2025"
+        "url": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2027"
       },
       "issuer_UST_2026.json": {
         "accepted": true,
@@ -4253,10 +3214,23 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/53f8fbb3e263da29477ad0e64c20f26817432f9990d1424fe7c4e8972c85ac9f",
-        "retrieved_at_utc": "2027-01-01T21:21:52.952434+00:00",
+        "retrieved_at_utc": "2027-01-02T19:29:19.862803+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "53f8fbb3e263da29477ad0e64c20f26817432f9990d1424fe7c4e8972c85ac9f",
         "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2026"
+      },
+      "issuer_UST_2027.json": {
+        "accepted": true,
+        "cache_key": "issuer_UST_2027.json",
+        "fund_event_counts": {
+          "UST": 0
+        },
+        "http_status": 200,
+        "path": "sources/raw/distributions/objects/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "retrieved_at_utc": "2027-01-02T19:29:20.365894+00:00",
+        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "url": "https://www.proshares.com/api/distributionsummary?fund=UST&year=2027"
       },
       "issuer_VT.json": {
         "accepted": true,
@@ -4266,7 +3240,7 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/416e6bb6bf5b37973740da11ad13de7ab15d2a20fa2c47b078a7e4bda7acc2b3",
-        "retrieved_at_utc": "2027-01-01T21:21:48.877923+00:00",
+        "retrieved_at_utc": "2027-01-02T19:29:17.110049+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "416e6bb6bf5b37973740da11ad13de7ab15d2a20fa2c47b078a7e4bda7acc2b3",
         "url": "https://advisors.vanguard.com/investments/products/api/funds/3141/pricing/distributions?hasDistributionYield=true"
@@ -4280,7 +3254,7 @@
         },
         "http_status": 200,
         "path": "sources/raw/distributions/objects/cda51ef2c83cf024abc960ef072cdb7e4b452598d762bc793a99bd1a7c50e663",
-        "retrieved_at_utc": "2027-01-01T21:21:49.809508+00:00",
+        "retrieved_at_utc": "2027-01-02T19:29:18.134498+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
         "sha256": "cda51ef2c83cf024abc960ef072cdb7e4b452598d762bc793a99bd1a7c50e663",
         "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx"
@@ -4293,293 +3267,293 @@
         "sha256": "e2ca2253b395677b83533f4ec01c3e6a44bedc69eff2c0208f332bdf17b677ee",
         "verified_date": "2026-10-28"
       },
-      "yahoo_BND_1970-01-01.json": {
+      "yahoo_BND_2025-11-20.json": {
         "accepted": true,
-        "cache_key": "yahoo_BND_1970-01-01.json",
-        "cash_events": 234,
+        "cache_key": "yahoo_BND_2025-11-20.json",
+        "cash_events": 13,
         "currency": "USD",
-        "first_quote": "2007-04-10",
+        "first_quote": "2025-11-20",
         "http_status": 200,
         "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/fe96c28cd3cfe95a30ec0ed2f5b4001c88351f8fb6dfff36ced8dde756b7598f",
-        "quote_count": 4965,
-        "retrieved_at_utc": "2027-01-01T21:21:46.243017+00:00",
+        "path": "sources/raw/distributions/objects/b7d33d9ebdfe3c3746e0bb0078562be104ea73699cfa47b94d2f0e3355913cc6",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.297415+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "fe96c28cd3cfe95a30ec0ed2f5b4001c88351f8fb6dfff36ced8dde756b7598f",
+        "sha256": "b7d33d9ebdfe3c3746e0bb0078562be104ea73699cfa47b94d2f0e3355913cc6",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
-      "yahoo_BWX_1970-01-01.json": {
+      "yahoo_BWX_2025-11-20.json": {
         "accepted": true,
-        "cache_key": "yahoo_BWX_1970-01-01.json",
-        "cash_events": 174,
+        "cache_key": "yahoo_BWX_2025-11-20.json",
+        "cash_events": 14,
         "currency": "USD",
-        "first_quote": "2007-10-11",
+        "first_quote": "2025-11-20",
         "http_status": 200,
         "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/11fb3fe262ca24f94d98327a24d53c9cfc3113e7d44d2a55da2dc847284c908d",
-        "quote_count": 4836,
-        "retrieved_at_utc": "2027-01-01T21:21:46.291207+00:00",
+        "path": "sources/raw/distributions/objects/b0c703caea46378cce4d4b84a0a6ce9a332ea5f52494a58addde29592e8fb7c9",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.303786+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "11fb3fe262ca24f94d98327a24d53c9cfc3113e7d44d2a55da2dc847284c908d",
-        "split_events": 1,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/BWX?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      "yahoo_BWZ_1970-01-01.json": {
-        "accepted": true,
-        "cache_key": "yahoo_BWZ_1970-01-01.json",
-        "cash_events": 120,
-        "currency": "USD",
-        "first_quote": "2009-01-30",
-        "http_status": 200,
-        "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/d4f35e3e7296a98c848da63a3680e5ac120e3f2cce88f3235d5563a989a805d0",
-        "quote_count": 4508,
-        "retrieved_at_utc": "2027-01-01T21:21:46.362177+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "d4f35e3e7296a98c848da63a3680e5ac120e3f2cce88f3235d5563a989a805d0",
+        "sha256": "b0c703caea46378cce4d4b84a0a6ce9a332ea5f52494a58addde29592e8fb7c9",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/BWZ?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/BWX?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
-      "yahoo_DBC_1970-01-01.json": {
+      "yahoo_BWZ_2025-11-20.json": {
         "accepted": true,
-        "cache_key": "yahoo_DBC_1970-01-01.json",
-        "cash_events": 9,
+        "cache_key": "yahoo_BWZ_2025-11-20.json",
+        "cash_events": 14,
         "currency": "USD",
-        "first_quote": "2006-02-06",
+        "first_quote": "2025-11-20",
         "http_status": 200,
         "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/14037d0e7d8ea95c0f4cc6ab7a5c6c81e06e7ce63db0276a599a8e82e7ce9f19",
-        "quote_count": 5259,
-        "retrieved_at_utc": "2027-01-01T21:21:46.649884+00:00",
+        "path": "sources/raw/distributions/objects/d58ba1796f8ee869c1dd6a7c8325e909518f9bbd138d3a1083a701bc1cda76b1",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.316712+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "14037d0e7d8ea95c0f4cc6ab7a5c6c81e06e7ce63db0276a599a8e82e7ce9f19",
+        "sha256": "d58ba1796f8ee869c1dd6a7c8325e909518f9bbd138d3a1083a701bc1cda76b1",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/BWZ?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
-      "yahoo_GLD_1970-01-01.json": {
+      "yahoo_DBC_2025-11-20.json": {
         "accepted": true,
-        "cache_key": "yahoo_GLD_1970-01-01.json",
+        "cache_key": "yahoo_DBC_2025-11-20.json",
+        "cash_events": 1,
+        "currency": "USD",
+        "first_quote": "2025-11-20",
+        "http_status": 200,
+        "last_quote": "2026-12-31",
+        "path": "sources/raw/distributions/objects/1438e49e6137a787c6d50948b476502b4dc8e08f5f11e666f2d32770eedffe85",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.404266+00:00",
+        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
+        "sha256": "1438e49e6137a787c6d50948b476502b4dc8e08f5f11e666f2d32770eedffe85",
+        "split_events": 0,
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+      },
+      "yahoo_GLD_2025-11-20.json": {
+        "accepted": true,
+        "cache_key": "yahoo_GLD_2025-11-20.json",
         "cash_events": 0,
         "currency": "USD",
-        "first_quote": "2004-11-18",
+        "first_quote": "2025-11-20",
         "http_status": 200,
         "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/b66b2875196cb1e070b68370752a077a4af7d34e4a87cb9678d9edcbf4b8fc56",
-        "quote_count": 5564,
-        "retrieved_at_utc": "2027-01-01T21:21:46.491130+00:00",
+        "path": "sources/raw/distributions/objects/83b63154b255466f3e94d4abbd426542396c498840dbfa390bf2924c1d4fe210",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.359200+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "b66b2875196cb1e070b68370752a077a4af7d34e4a87cb9678d9edcbf4b8fc56",
+        "sha256": "83b63154b255466f3e94d4abbd426542396c498840dbfa390bf2924c1d4fe210",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
-      "yahoo_IEF_1970-01-01.json": {
+      "yahoo_IEF_2025-11-20.json": {
         "accepted": true,
-        "cache_key": "yahoo_IEF_1970-01-01.json",
-        "cash_events": 294,
+        "cache_key": "yahoo_IEF_2025-11-20.json",
+        "cash_events": 14,
         "currency": "USD",
-        "first_quote": "2002-07-30",
+        "first_quote": "2025-11-20",
         "http_status": 200,
         "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/a9f235dc7a067f136e47eb53cbfac1bf64ddfff5cdba9ec1663cb5ffff5bbb46",
-        "quote_count": 6146,
-        "retrieved_at_utc": "2027-01-01T21:21:46.115611+00:00",
+        "path": "sources/raw/distributions/objects/96e070d7c5ff07d266d0922d50f504d8f766d972664d10cc9fbf9f8a15f5732b",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.260497+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "a9f235dc7a067f136e47eb53cbfac1bf64ddfff5cdba9ec1663cb5ffff5bbb46",
+        "sha256": "96e070d7c5ff07d266d0922d50f504d8f766d972664d10cc9fbf9f8a15f5732b",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/IEF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/IEF?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
-      "yahoo_ISHG_1970-01-01.json": {
+      "yahoo_ISHG_2025-11-20.json": {
         "accepted": true,
-        "cache_key": "yahoo_ISHG_1970-01-01.json",
-        "cash_events": 76,
+        "cache_key": "yahoo_ISHG_2025-11-20.json",
+        "cash_events": 2,
         "currency": "USD",
-        "first_quote": "2009-01-28",
+        "first_quote": "2025-11-20",
         "http_status": 200,
         "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/416b5048a5a33736238ac2953e46cba25ffcfc08482e6011757b61c3d5cdc753",
-        "quote_count": 4510,
-        "retrieved_at_utc": "2027-01-01T21:21:46.332000+00:00",
+        "path": "sources/raw/distributions/objects/e00f8837a2e482c5c7075f86c37b22c5b6dae9e3c0b47606c5ebf3fb1da2f507",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.301016+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "416b5048a5a33736238ac2953e46cba25ffcfc08482e6011757b61c3d5cdc753",
+        "sha256": "e00f8837a2e482c5c7075f86c37b22c5b6dae9e3c0b47606c5ebf3fb1da2f507",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/ISHG?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/ISHG?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
-      "yahoo_SHY_1970-01-01.json": {
+      "yahoo_SHY_2025-11-20.json": {
         "accepted": true,
-        "cache_key": "yahoo_SHY_1970-01-01.json",
-        "cash_events": 293,
+        "cache_key": "yahoo_SHY_2025-11-20.json",
+        "cash_events": 14,
         "currency": "USD",
-        "first_quote": "2002-07-30",
+        "first_quote": "2025-11-20",
         "http_status": 200,
         "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/aa9b221e86b79b9a2a96a5ab23d0fb5193d65ada9000e8311800432697830ea7",
-        "quote_count": 6146,
-        "retrieved_at_utc": "2027-01-01T21:21:46.197612+00:00",
+        "path": "sources/raw/distributions/objects/4973ef3df586debd42645da5d3a65735f98596cb65b58a90651fb81a878223e9",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.251661+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "aa9b221e86b79b9a2a96a5ab23d0fb5193d65ada9000e8311800432697830ea7",
+        "sha256": "4973ef3df586debd42645da5d3a65735f98596cb65b58a90651fb81a878223e9",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/SHY?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/SHY?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
-      "yahoo_SSO_1970-01-01.json": {
+      "yahoo_SSO_2025-11-20.json": {
         "accepted": true,
-        "cache_key": "yahoo_SSO_1970-01-01.json",
-        "cash_events": 71,
+        "cache_key": "yahoo_SSO_2025-11-20.json",
+        "cash_events": 5,
         "currency": "USD",
-        "first_quote": "2006-06-21",
+        "first_quote": "2025-11-20",
         "http_status": 200,
         "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/f218d72556cdb436da0d326dfa546593b182adff7aec4fb3b766ec58942cecea",
-        "quote_count": 5165,
-        "retrieved_at_utc": "2027-01-01T21:21:46.714131+00:00",
+        "path": "sources/raw/distributions/objects/a5143912e32b987818497b0a9455bae7f13e07809d3952ab3381880736155627",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.414225+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "f218d72556cdb436da0d326dfa546593b182adff7aec4fb3b766ec58942cecea",
-        "split_events": 4,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      "yahoo_TLT_1970-01-01.json": {
-        "accepted": true,
-        "cache_key": "yahoo_TLT_1970-01-01.json",
-        "cash_events": 292,
-        "currency": "USD",
-        "first_quote": "2002-07-30",
-        "http_status": 200,
-        "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/36b682cc89288c7b2faade41f623b63ebd02d8e1e05ebaf0d4d9e29b3f459922",
-        "quote_count": 6146,
-        "retrieved_at_utc": "2027-01-01T21:21:46.158873+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "36b682cc89288c7b2faade41f623b63ebd02d8e1e05ebaf0d4d9e29b3f459922",
-        "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      "yahoo_TMF_1970-01-01.json": {
-        "accepted": true,
-        "cache_key": "yahoo_TMF_1970-01-01.json",
-        "cash_events": 51,
-        "currency": "USD",
-        "first_quote": "2009-04-16",
-        "http_status": 200,
-        "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/f2e55a21f23c9c0664a0ca987c950060a5ded7eb1bc00f64013f52202bf7c57f",
-        "quote_count": 4456,
-        "retrieved_at_utc": "2027-01-01T21:21:46.490415+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "f2e55a21f23c9c0664a0ca987c950060a5ded7eb1bc00f64013f52202bf7c57f",
-        "split_events": 2,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      "yahoo_TYD_1970-01-01.json": {
-        "accepted": true,
-        "cache_key": "yahoo_TYD_1970-01-01.json",
-        "cash_events": 41,
-        "currency": "USD",
-        "first_quote": "2009-04-16",
-        "http_status": 200,
-        "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/4c6368f9a5f81935d82b15ab21e0216ddbc518dd8087b9ff73bc516e84a10213",
-        "quote_count": 4456,
-        "retrieved_at_utc": "2027-01-01T21:21:46.458328+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "4c6368f9a5f81935d82b15ab21e0216ddbc518dd8087b9ff73bc516e84a10213",
+        "sha256": "a5143912e32b987818497b0a9455bae7f13e07809d3952ab3381880736155627",
         "split_events": 1,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
-      "yahoo_UBT_1970-01-01.json": {
+      "yahoo_TLT_2025-11-20.json": {
         "accepted": true,
-        "cache_key": "yahoo_UBT_1970-01-01.json",
-        "cash_events": 49,
+        "cache_key": "yahoo_TLT_2025-11-20.json",
+        "cash_events": 14,
         "currency": "USD",
-        "first_quote": "2010-01-21",
+        "first_quote": "2025-11-20",
         "http_status": 200,
         "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/20826dd8b6ac5cfb44480a548f589dee879592fee8e6af19bbb2d32e1cc489c5",
-        "quote_count": 4263,
-        "retrieved_at_utc": "2027-01-01T21:21:46.747672+00:00",
+        "path": "sources/raw/distributions/objects/3a52f7dbae9df944e8801b2cf83cf21020b75c76f0904cf6e4df6c4d8f1d1307",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.248750+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "20826dd8b6ac5cfb44480a548f589dee879592fee8e6af19bbb2d32e1cc489c5",
-        "split_events": 3,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UBT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "sha256": "3a52f7dbae9df944e8801b2cf83cf21020b75c76f0904cf6e4df6c4d8f1d1307",
+        "split_events": 0,
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
-      "yahoo_UGL_1970-01-01.json": {
+      "yahoo_TMF_2025-11-20.json": {
         "accepted": true,
-        "cache_key": "yahoo_UGL_1970-01-01.json",
+        "cache_key": "yahoo_TMF_2025-11-20.json",
+        "cash_events": 5,
+        "currency": "USD",
+        "first_quote": "2025-11-20",
+        "http_status": 200,
+        "last_quote": "2026-12-31",
+        "path": "sources/raw/distributions/objects/8fcb44d58fb05ec8f3fcdbd56e873890abae3218c0c559dd4b27fc0f1cdcfe85",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.356295+00:00",
+        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
+        "sha256": "8fcb44d58fb05ec8f3fcdbd56e873890abae3218c0c559dd4b27fc0f1cdcfe85",
+        "split_events": 0,
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+      },
+      "yahoo_TYD_2025-11-20.json": {
+        "accepted": true,
+        "cache_key": "yahoo_TYD_2025-11-20.json",
+        "cash_events": 5,
+        "currency": "USD",
+        "first_quote": "2025-11-20",
+        "http_status": 200,
+        "last_quote": "2026-12-31",
+        "path": "sources/raw/distributions/objects/b7848efce019b87d6a5b9e8b2f92bf22709e809a45e158afe1ff1d973d6d35bc",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.350551+00:00",
+        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
+        "sha256": "b7848efce019b87d6a5b9e8b2f92bf22709e809a45e158afe1ff1d973d6d35bc",
+        "split_events": 0,
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+      },
+      "yahoo_UBT_2025-11-20.json": {
+        "accepted": true,
+        "cache_key": "yahoo_UBT_2025-11-20.json",
+        "cash_events": 5,
+        "currency": "USD",
+        "first_quote": "2025-11-20",
+        "http_status": 200,
+        "last_quote": "2026-12-31",
+        "path": "sources/raw/distributions/objects/e3a0d6f55a2a1a0208f244b135d694e438661d4722419f17d922c73f5f1a2678",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.444730+00:00",
+        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
+        "sha256": "e3a0d6f55a2a1a0208f244b135d694e438661d4722419f17d922c73f5f1a2678",
+        "split_events": 1,
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UBT?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+      },
+      "yahoo_UGL_2025-11-20.json": {
+        "accepted": true,
+        "cache_key": "yahoo_UGL_2025-11-20.json",
         "cash_events": 0,
         "currency": "USD",
-        "first_quote": "2008-12-03",
+        "first_quote": "2025-11-20",
         "http_status": 200,
         "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/5a70183ee7f0b6864c159ecbdbd1a0c289fd7c6208c21125ee3cd85a08d110e4",
-        "quote_count": 4547,
-        "retrieved_at_utc": "2027-01-01T21:21:46.552620+00:00",
+        "path": "sources/raw/distributions/objects/47deaa19491e569acd1bcb0c00e0a15419a9122ac7569d9c34f8c2224cb6a6c8",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.386451+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "5a70183ee7f0b6864c159ecbdbd1a0c289fd7c6208c21125ee3cd85a08d110e4",
-        "split_events": 1,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UGL?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      "yahoo_UPRO_1970-01-01.json": {
-        "accepted": true,
-        "cache_key": "yahoo_UPRO_1970-01-01.json",
-        "cash_events": 48,
-        "currency": "USD",
-        "first_quote": "2009-06-25",
-        "http_status": 200,
-        "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/e02ab1fce0f51f50c52530d84a4f96851cb4a672ae18fb503666ec0eb4f6aefd",
-        "quote_count": 4407,
-        "retrieved_at_utc": "2027-01-01T21:21:46.392367+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "e02ab1fce0f51f50c52530d84a4f96851cb4a672ae18fb503666ec0eb4f6aefd",
-        "split_events": 5,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UPRO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      "yahoo_UST_1970-01-01.json": {
-        "accepted": true,
-        "cache_key": "yahoo_UST_1970-01-01.json",
-        "cash_events": 51,
-        "currency": "USD",
-        "first_quote": "2010-02-02",
-        "http_status": 200,
-        "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/204e9fba4b9fe7bd53c6c2cf7eea9c3a540442cbd0e8b5c1881934fe1a06cf35",
-        "quote_count": 4255,
-        "retrieved_at_utc": "2027-01-01T21:21:46.747387+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "204e9fba4b9fe7bd53c6c2cf7eea9c3a540442cbd0e8b5c1881934fe1a06cf35",
-        "split_events": 1,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UST?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      "yahoo_VT_1970-01-01.json": {
-        "accepted": true,
-        "cache_key": "yahoo_VT_1970-01-01.json",
-        "cash_events": 61,
-        "currency": "USD",
-        "first_quote": "2008-06-26",
-        "http_status": 200,
-        "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/b54522d69b6bbfe198b1da758964db485c5a520ba03eeb112b6d1b91f09d3036",
-        "quote_count": 4658,
-        "retrieved_at_utc": "2027-01-01T21:21:46.080552+00:00",
-        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "b54522d69b6bbfe198b1da758964db485c5a520ba03eeb112b6d1b91f09d3036",
+        "sha256": "47deaa19491e569acd1bcb0c00e0a15419a9122ac7569d9c34f8c2224cb6a6c8",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UGL?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
-      "yahoo_WLDU_1970-01-01.json": {
+      "yahoo_UPRO_2025-11-20.json": {
         "accepted": true,
-        "cache_key": "yahoo_WLDU_1970-01-01.json",
+        "cache_key": "yahoo_UPRO_2025-11-20.json",
+        "cash_events": 5,
+        "currency": "USD",
+        "first_quote": "2025-11-20",
+        "http_status": 200,
+        "last_quote": "2026-12-31",
+        "path": "sources/raw/distributions/objects/c6d3be45e188ff1f883e37c7a081bdebd587343e404ec9ecc94576b27b7f39a1",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.353478+00:00",
+        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
+        "sha256": "c6d3be45e188ff1f883e37c7a081bdebd587343e404ec9ecc94576b27b7f39a1",
+        "split_events": 0,
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UPRO?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+      },
+      "yahoo_UST_2025-11-20.json": {
+        "accepted": true,
+        "cache_key": "yahoo_UST_2025-11-20.json",
+        "cash_events": 5,
+        "currency": "USD",
+        "first_quote": "2025-11-20",
+        "http_status": 200,
+        "last_quote": "2026-12-31",
+        "path": "sources/raw/distributions/objects/09d7b27e9ef1b12255432a45862fe612e104ce64e0bb9c83512617ec8d29df8a",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.438505+00:00",
+        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
+        "sha256": "09d7b27e9ef1b12255432a45862fe612e104ce64e0bb9c83512617ec8d29df8a",
+        "split_events": 0,
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/UST?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+      },
+      "yahoo_VT_2025-11-20.json": {
+        "accepted": true,
+        "cache_key": "yahoo_VT_2025-11-20.json",
+        "cash_events": 4,
+        "currency": "USD",
+        "first_quote": "2025-11-20",
+        "http_status": 200,
+        "last_quote": "2026-12-31",
+        "path": "sources/raw/distributions/objects/35919756a712e2b8a2c5ce30bad4e6e45d8661e4017d2bc3606407629491e2a1",
+        "quote_count": 279,
+        "retrieved_at_utc": "2027-01-02T19:29:15.245156+00:00",
+        "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
+        "sha256": "35919756a712e2b8a2c5ce30bad4e6e45d8661e4017d2bc3606407629491e2a1",
+        "split_events": 0,
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+      },
+      "yahoo_WLDU_2025-11-20.json": {
+        "accepted": true,
+        "cache_key": "yahoo_WLDU_2025-11-20.json",
         "cash_events": 0,
         "currency": "USD",
         "first_quote": "2026-03-10",
         "http_status": 200,
         "last_quote": "2026-12-31",
-        "path": "sources/raw/distributions/objects/7880aa0264e647a6c7ed7d3ba3f43dcfcb70b5f250b67a1364bae658117f0696",
+        "path": "sources/raw/distributions/objects/84a459560a5e14202edb36bf121ebd2e23a5ea60693a17f77aebd0960e9e9d9d",
         "quote_count": 206,
-        "retrieved_at_utc": "2027-01-01T21:21:46.608749+00:00",
+        "retrieved_at_utc": "2027-01-02T19:29:15.397149+00:00",
         "rights": "Third-party source terms apply; no blanket redistribution license is asserted.",
-        "sha256": "7880aa0264e647a6c7ed7d3ba3f43dcfcb70b5f250b67a1364bae658117f0696",
+        "sha256": "84a459560a5e14202edb36bf121ebd2e23a5ea60693a17f77aebd0960e9e9d9d",
         "split_events": 0,
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/WLDU?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/WLDU?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       }
     }
   },
@@ -5822,1944 +4796,61 @@
     "version": "usd_cash_v1:c85300c888bc"
   },
   "reconciliation_days": 400,
-  "requested_end_date": "2026-12-31",
+  "requested_end_date": "2027-01-01",
   "revision_audit": {
     "cached_primary_events_retained": [
       {
-        "ex_date": "2016-11-01",
-        "fund": "BND"
+        "ex_date": "2025-12-24",
+        "fund": "SSO"
       },
       {
-        "ex_date": "2016-12-01",
-        "fund": "BND"
+        "ex_date": "2025-12-24",
+        "fund": "UBT"
       },
       {
-        "ex_date": "2016-12-22",
-        "fund": "BND"
+        "ex_date": "2025-12-24",
+        "fund": "UPRO"
       },
       {
-        "ex_date": "2016-12-20",
-        "fund": "VT"
+        "ex_date": "2025-12-24",
+        "fund": "UST"
       }
     ],
     "revised_events": [
       {
-        "ex_date": "2007-05-01",
-        "fund": "BND",
-        "new_cash_usd": "0.127",
-        "old_cash_usd": "0.127",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2007-06-01",
-        "fund": "BND",
-        "new_cash_usd": "0.258",
-        "old_cash_usd": "0.258",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2007-07-02",
-        "fund": "BND",
-        "new_cash_usd": "0.233",
-        "old_cash_usd": "0.233",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2007-08-01",
-        "fund": "BND",
-        "new_cash_usd": "0.304",
-        "old_cash_usd": "0.304",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2007-09-04",
-        "fund": "BND",
-        "new_cash_usd": "0.294",
-        "old_cash_usd": "0.294",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2007-10-01",
-        "fund": "BND",
-        "new_cash_usd": "0.283",
-        "old_cash_usd": "0.283",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2007-11-01",
-        "fund": "BND",
-        "new_cash_usd": "0.285",
-        "old_cash_usd": "0.285",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2007-12-03",
-        "fund": "BND",
-        "new_cash_usd": "0.307",
-        "old_cash_usd": "0.307",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2007-12-24",
-        "fund": "BND",
-        "new_cash_usd": "0.261",
-        "old_cash_usd": "0.261",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-02-01",
-        "fund": "BND",
-        "new_cash_usd": "0.3",
-        "old_cash_usd": "0.3",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-03-03",
-        "fund": "BND",
-        "new_cash_usd": "0.291",
-        "old_cash_usd": "0.291",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-04-01",
-        "fund": "BND",
-        "new_cash_usd": "0.301",
-        "old_cash_usd": "0.301",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-05-01",
-        "fund": "BND",
-        "new_cash_usd": "0.302",
-        "old_cash_usd": "0.302",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-06-02",
-        "fund": "BND",
-        "new_cash_usd": "0.282",
-        "old_cash_usd": "0.282",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-07-01",
-        "fund": "BND",
-        "new_cash_usd": "0.296",
-        "old_cash_usd": "0.296",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-08-01",
-        "fund": "BND",
-        "new_cash_usd": "0.304",
-        "old_cash_usd": "0.304",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-09-02",
-        "fund": "BND",
-        "new_cash_usd": "0.288",
-        "old_cash_usd": "0.288",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-10-01",
-        "fund": "BND",
-        "new_cash_usd": "0.269",
-        "old_cash_usd": "0.269",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-11-03",
-        "fund": "BND",
-        "new_cash_usd": "0.3",
-        "old_cash_usd": "0.3",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-12-01",
-        "fund": "BND",
-        "new_cash_usd": "0.296",
-        "old_cash_usd": "0.296",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-12-24",
-        "fund": "BND",
-        "new_cash_usd": "0.294",
-        "old_cash_usd": "0.294",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-02-02",
-        "fund": "BND",
-        "new_cash_usd": "0.289",
-        "old_cash_usd": "0.289",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-03-02",
-        "fund": "BND",
-        "new_cash_usd": "0.275",
-        "old_cash_usd": "0.275",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-04-01",
-        "fund": "BND",
-        "new_cash_usd": "0.278",
-        "old_cash_usd": "0.278",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-05-01",
-        "fund": "BND",
-        "new_cash_usd": "0.268",
-        "old_cash_usd": "0.268",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-06-01",
-        "fund": "BND",
-        "new_cash_usd": "0.268",
-        "old_cash_usd": "0.268",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-07-01",
-        "fund": "BND",
-        "new_cash_usd": "0.264",
-        "old_cash_usd": "0.264",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-08-03",
-        "fund": "BND",
-        "new_cash_usd": "0.26",
-        "old_cash_usd": "0.26",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-09-01",
-        "fund": "BND",
-        "new_cash_usd": "0.261",
-        "old_cash_usd": "0.261",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-10-01",
-        "fund": "BND",
-        "new_cash_usd": "0.248",
-        "old_cash_usd": "0.248",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-11-02",
-        "fund": "BND",
-        "new_cash_usd": "0.253",
-        "old_cash_usd": "0.253",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-12-01",
-        "fund": "BND",
-        "new_cash_usd": "0.245",
-        "old_cash_usd": "0.245",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-12-28",
-        "fund": "BND",
-        "new_cash_usd": "0.255",
-        "old_cash_usd": "0.255",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-02-01",
-        "fund": "BND",
-        "new_cash_usd": "0.248",
-        "old_cash_usd": "0.248",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-03-01",
-        "fund": "BND",
-        "new_cash_usd": "0.234",
-        "old_cash_usd": "0.234",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-04-01",
-        "fund": "BND",
-        "new_cash_usd": "0.245",
-        "old_cash_usd": "0.245",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-05-03",
-        "fund": "BND",
-        "new_cash_usd": "0.237",
-        "old_cash_usd": "0.237",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-06-01",
-        "fund": "BND",
-        "new_cash_usd": "0.244",
-        "old_cash_usd": "0.244",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-07-01",
-        "fund": "BND",
-        "new_cash_usd": "0.229",
-        "old_cash_usd": "0.229",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-08-02",
-        "fund": "BND",
-        "new_cash_usd": "0.232",
-        "old_cash_usd": "0.232",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-09-01",
-        "fund": "BND",
-        "new_cash_usd": "0.226",
-        "old_cash_usd": "0.226",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-10-01",
-        "fund": "BND",
-        "new_cash_usd": "0.223",
-        "old_cash_usd": "0.223",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-11-01",
-        "fund": "BND",
-        "new_cash_usd": "0.228",
-        "old_cash_usd": "0.228",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-12-01",
-        "fund": "BND",
-        "new_cash_usd": "0.22",
-        "old_cash_usd": "0.22",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-12-27",
-        "fund": "BND",
-        "new_cash_usd": "0.583",
-        "old_cash_usd": "0.583",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-02-01",
-        "fund": "BND",
-        "new_cash_usd": "0.225",
-        "old_cash_usd": "0.225",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-03-01",
-        "fund": "BND",
-        "new_cash_usd": "0.212",
-        "old_cash_usd": "0.212",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-04-01",
-        "fund": "BND",
-        "new_cash_usd": "0.228",
-        "old_cash_usd": "0.228",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-05-02",
-        "fund": "BND",
-        "new_cash_usd": "0.223",
-        "old_cash_usd": "0.223",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-06-01",
-        "fund": "BND",
-        "new_cash_usd": "0.224",
-        "old_cash_usd": "0.224",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-07-01",
-        "fund": "BND",
-        "new_cash_usd": "0.217",
-        "old_cash_usd": "0.217",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-08-01",
-        "fund": "BND",
-        "new_cash_usd": "0.221",
-        "old_cash_usd": "0.221",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-09-01",
-        "fund": "BND",
-        "new_cash_usd": "0.213",
-        "old_cash_usd": "0.213",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-10-03",
-        "fund": "BND",
-        "new_cash_usd": "0.214",
-        "old_cash_usd": "0.214",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-11-01",
-        "fund": "BND",
-        "new_cash_usd": "0.21",
-        "old_cash_usd": "0.21",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-12-01",
-        "fund": "BND",
-        "new_cash_usd": "0.203",
-        "old_cash_usd": "0.203",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-12-23",
-        "fund": "BND",
-        "new_cash_usd": "0.596",
-        "old_cash_usd": "0.596",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-02-01",
-        "fund": "BND",
-        "new_cash_usd": "0.204",
-        "old_cash_usd": "0.204",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-03-01",
-        "fund": "BND",
-        "new_cash_usd": "0.195",
-        "old_cash_usd": "0.195",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-04-02",
-        "fund": "BND",
-        "new_cash_usd": "0.276",
-        "old_cash_usd": "0.276",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-05-01",
-        "fund": "BND",
-        "new_cash_usd": "0.19",
-        "old_cash_usd": "0.19",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-06-01",
-        "fund": "BND",
-        "new_cash_usd": "0.186",
-        "old_cash_usd": "0.186",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-07-02",
-        "fund": "BND",
-        "new_cash_usd": "0.187",
-        "old_cash_usd": "0.187",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-08-01",
-        "fund": "BND",
-        "new_cash_usd": "0.187",
-        "old_cash_usd": "0.187",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-09-04",
-        "fund": "BND",
-        "new_cash_usd": "0.184",
-        "old_cash_usd": "0.184",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-10-01",
-        "fund": "BND",
-        "new_cash_usd": "0.174",
-        "old_cash_usd": "0.174",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-12-03",
-        "fund": "BND",
-        "new_cash_usd": "0.167",
-        "old_cash_usd": "0.167",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-02-01",
-        "fund": "BND",
-        "new_cash_usd": "0.166",
-        "old_cash_usd": "0.166",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-03-01",
-        "fund": "BND",
-        "new_cash_usd": "0.156",
-        "old_cash_usd": "0.156",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-04-01",
-        "fund": "BND",
-        "new_cash_usd": "0.306",
-        "old_cash_usd": "0.306",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-05-01",
-        "fund": "BND",
-        "new_cash_usd": "0.162",
-        "old_cash_usd": "0.162",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-06-03",
-        "fund": "BND",
-        "new_cash_usd": "0.165",
-        "old_cash_usd": "0.165",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-07-01",
-        "fund": "BND",
-        "new_cash_usd": "0.167",
-        "old_cash_usd": "0.167",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-08-01",
-        "fund": "BND",
-        "new_cash_usd": "0.166",
-        "old_cash_usd": "0.166",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-09-03",
-        "fund": "BND",
-        "new_cash_usd": "0.171",
-        "old_cash_usd": "0.171",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-10-01",
-        "fund": "BND",
-        "new_cash_usd": "0.172",
-        "old_cash_usd": "0.172",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-11-01",
-        "fund": "BND",
-        "new_cash_usd": "0.181",
-        "old_cash_usd": "0.181",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-12-02",
-        "fund": "BND",
-        "new_cash_usd": "0.175",
-        "old_cash_usd": "0.175",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-12-24",
-        "fund": "BND",
-        "new_cash_usd": "0.241",
-        "old_cash_usd": "0.241",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-02-03",
-        "fund": "BND",
-        "new_cash_usd": "0.171",
-        "old_cash_usd": "0.171",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-03-03",
-        "fund": "BND",
-        "new_cash_usd": "0.172",
-        "old_cash_usd": "0.172",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-04-01",
-        "fund": "BND",
-        "new_cash_usd": "0.19",
-        "old_cash_usd": "0.19",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-05-01",
-        "fund": "BND",
-        "new_cash_usd": "0.178",
-        "old_cash_usd": "0.178",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-06-02",
-        "fund": "BND",
-        "new_cash_usd": "0.179",
-        "old_cash_usd": "0.179",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-07-01",
-        "fund": "BND",
-        "new_cash_usd": "0.172",
-        "old_cash_usd": "0.172",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-08-01",
-        "fund": "BND",
-        "new_cash_usd": "0.172",
-        "old_cash_usd": "0.172",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-09-02",
-        "fund": "BND",
-        "new_cash_usd": "0.179",
-        "old_cash_usd": "0.179",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-10-01",
-        "fund": "BND",
-        "new_cash_usd": "0.161",
-        "old_cash_usd": "0.161",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-11-03",
-        "fund": "BND",
-        "new_cash_usd": "0.173",
-        "old_cash_usd": "0.173",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-12-01",
-        "fund": "BND",
-        "new_cash_usd": "0.166",
-        "old_cash_usd": "0.166",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-12-23",
-        "fund": "BND",
-        "new_cash_usd": "0.381",
-        "old_cash_usd": "0.381",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-02-02",
-        "fund": "BND",
-        "new_cash_usd": "0.17",
-        "old_cash_usd": "0.17",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-03-02",
-        "fund": "BND",
-        "new_cash_usd": "0.162",
-        "old_cash_usd": "0.162",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-04-01",
-        "fund": "BND",
-        "new_cash_usd": "0.191",
-        "old_cash_usd": "0.191",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-05-01",
-        "fund": "BND",
-        "new_cash_usd": "0.159",
-        "old_cash_usd": "0.159",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-06-01",
-        "fund": "BND",
-        "new_cash_usd": "0.166",
-        "old_cash_usd": "0.166",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-07-01",
-        "fund": "BND",
-        "new_cash_usd": "0.163",
-        "old_cash_usd": "0.163",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-08-03",
-        "fund": "BND",
-        "new_cash_usd": "0.169",
-        "old_cash_usd": "0.169",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-09-01",
-        "fund": "BND",
-        "new_cash_usd": "0.168",
-        "old_cash_usd": "0.168",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-10-01",
-        "fund": "BND",
-        "new_cash_usd": "0.164",
-        "old_cash_usd": "0.164",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-11-02",
-        "fund": "BND",
-        "new_cash_usd": "0.169",
-        "old_cash_usd": "0.169",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-12-01",
-        "fund": "BND",
-        "new_cash_usd": "0.167",
-        "old_cash_usd": "0.167",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-12-23",
-        "fund": "BND",
-        "new_cash_usd": "0.23",
-        "old_cash_usd": "0.23",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-02-01",
-        "fund": "BND",
-        "new_cash_usd": "0.174",
-        "old_cash_usd": "0.174",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-03-01",
-        "fund": "BND",
-        "new_cash_usd": "0.165",
-        "old_cash_usd": "0.165",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-04-01",
-        "fund": "BND",
-        "new_cash_usd": "0.173",
-        "old_cash_usd": "0.173",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-05-02",
-        "fund": "BND",
-        "new_cash_usd": "0.164",
-        "old_cash_usd": "0.164",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-06-01",
-        "fund": "BND",
-        "new_cash_usd": "0.169",
-        "old_cash_usd": "0.169",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-07-01",
-        "fund": "BND",
-        "new_cash_usd": "0.164",
-        "old_cash_usd": "0.164",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-08-01",
-        "fund": "BND",
-        "new_cash_usd": "0.165",
-        "old_cash_usd": "0.165",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-09-01",
-        "fund": "BND",
-        "new_cash_usd": "0.166",
-        "old_cash_usd": "0.166",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-10-03",
-        "fund": "BND",
-        "new_cash_usd": "0.161",
-        "old_cash_usd": "0.161",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-11-01",
-        "fund": "BND",
-        "new_cash_usd": "0.162502",
-        "old_cash_usd": "0.162502",
-        "source": "https://advisors.vanguard.com/investments/products/api/funds/0928/pricing/distributions?hasDistributionYield=true"
-      },
-      {
-        "ex_date": "2016-12-01",
-        "fund": "BND",
-        "new_cash_usd": "0.160291",
-        "old_cash_usd": "0.160291",
-        "source": "https://advisors.vanguard.com/investments/products/api/funds/0928/pricing/distributions?hasDistributionYield=true"
-      },
-      {
-        "ex_date": "2016-12-22",
-        "fund": "BND",
-        "new_cash_usd": "0.205469",
-        "old_cash_usd": "0.205469",
-        "source": "https://advisors.vanguard.com/investments/products/api/funds/0928/pricing/distributions?hasDistributionYield=true"
-      },
-      {
-        "ex_date": "2021-09-01",
-        "fund": "BWZ",
-        "new_cash_usd": "0.001",
-        "old_cash_usd": "0.001",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BWZ?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2006-12-18",
-        "fund": "DBC",
-        "new_cash_usd": "0.61",
-        "old_cash_usd": "0.61",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2007-12-17",
-        "fund": "DBC",
-        "new_cash_usd": "0.76",
-        "old_cash_usd": "0.76",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-12-15",
-        "fund": "DBC",
-        "new_cash_usd": "0.34",
-        "old_cash_usd": "0.34",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2018-12-24",
-        "fund": "DBC",
-        "new_cash_usd": "0.189",
-        "old_cash_usd": "0.189",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2019-12-23",
-        "fund": "DBC",
-        "new_cash_usd": "0.254",
-        "old_cash_usd": "0.254",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2022-12-19",
-        "fund": "DBC",
-        "new_cash_usd": "0.145",
-        "old_cash_usd": "0.145",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2023-12-18",
-        "fund": "DBC",
-        "new_cash_usd": "1.089",
-        "old_cash_usd": "1.089",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2024-12-23",
-        "fund": "DBC",
-        "new_cash_usd": "1.116",
-        "old_cash_usd": "1.116",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2003-12-16",
-        "fund": "IEF",
-        "new_cash_usd": "0.84",
-        "old_cash_usd": "0.84",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/IEF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2003-12-16",
-        "fund": "SHY",
-        "new_cash_usd": "0.335",
-        "old_cash_usd": "0.335",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SHY?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2006-12-20",
+        "ex_date": "2025-12-24",
         "fund": "SSO",
-        "new_cash_usd": "3.797008",
-        "old_cash_usd": "3.797008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2007-03-27",
-        "fund": "SSO",
-        "new_cash_usd": "0.25",
-        "old_cash_usd": "0.25",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2007-06-26",
-        "fund": "SSO",
-        "new_cash_usd": "0.273008",
-        "old_cash_usd": "0.273008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2007-09-25",
-        "fund": "SSO",
-        "new_cash_usd": "0.244",
-        "old_cash_usd": "0.244",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2007-12-20",
-        "fund": "SSO",
-        "new_cash_usd": "3.649008",
-        "old_cash_usd": "3.649008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-03-25",
-        "fund": "SSO",
-        "new_cash_usd": "0.155008",
-        "old_cash_usd": "0.155008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-06-24",
-        "fund": "SSO",
-        "new_cash_usd": "0.214",
-        "old_cash_usd": "0.214",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-09-24",
-        "fund": "SSO",
-        "new_cash_usd": "0.133008",
-        "old_cash_usd": "0.133008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-12-23",
-        "fund": "SSO",
-        "new_cash_usd": "0.059008",
-        "old_cash_usd": "0.059008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-03-24",
-        "fund": "SSO",
-        "new_cash_usd": "0.108",
-        "old_cash_usd": "0.108",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-06-24",
-        "fund": "SSO",
-        "new_cash_usd": "0.086",
-        "old_cash_usd": "0.086",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-09-24",
-        "fund": "SSO",
-        "new_cash_usd": "0.09",
-        "old_cash_usd": "0.09",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-12-23",
-        "fund": "SSO",
-        "new_cash_usd": "0.009008",
-        "old_cash_usd": "0.009008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-03-24",
-        "fund": "SSO",
-        "new_cash_usd": "0.165008",
-        "old_cash_usd": "0.165008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-06-22",
-        "fund": "SSO",
-        "new_cash_usd": "0.081008",
-        "old_cash_usd": "0.081008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-09-21",
-        "fund": "SSO",
-        "new_cash_usd": "0.118",
-        "old_cash_usd": "0.118",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-12-23",
-        "fund": "SSO",
-        "new_cash_usd": "0.01",
-        "old_cash_usd": "0.01",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-03-23",
-        "fund": "SSO",
-        "new_cash_usd": "0.125008",
-        "old_cash_usd": "0.125008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-06-22",
-        "fund": "SSO",
-        "new_cash_usd": "0.042",
-        "old_cash_usd": "0.042",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-09-21",
-        "fund": "SSO",
-        "new_cash_usd": "0.083008",
-        "old_cash_usd": "0.083008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-12-23",
-        "fund": "SSO",
-        "new_cash_usd": "0.009008",
-        "old_cash_usd": "0.009008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-03-21",
-        "fund": "SSO",
-        "new_cash_usd": "0.137008",
-        "old_cash_usd": "0.137008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-06-20",
-        "fund": "SSO",
-        "new_cash_usd": "0.058",
-        "old_cash_usd": "0.058",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-09-25",
-        "fund": "SSO",
-        "new_cash_usd": "0.118",
-        "old_cash_usd": "0.118",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-12-26",
-        "fund": "SSO",
-        "new_cash_usd": "0.112",
-        "old_cash_usd": "0.112",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SSO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-06-23",
-        "fund": "TMF",
-        "new_cash_usd": "0.065",
-        "old_cash_usd": "0.065",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-09-22",
-        "fund": "TMF",
-        "new_cash_usd": "0.317",
-        "old_cash_usd": "0.317",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-11-20",
-        "fund": "TMF",
-        "new_cash_usd": "4.197",
-        "old_cash_usd": "4.197",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-12-22",
-        "fund": "TMF",
-        "new_cash_usd": "0.282",
-        "old_cash_usd": "0.282",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-03-23",
-        "fund": "TMF",
-        "new_cash_usd": "0.156",
-        "old_cash_usd": "0.156",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-06-22",
-        "fund": "TMF",
-        "new_cash_usd": "0.22",
-        "old_cash_usd": "0.22",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-09-22",
-        "fund": "TMF",
-        "new_cash_usd": "0.108",
-        "old_cash_usd": "0.108",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-12-14",
-        "fund": "TMF",
-        "new_cash_usd": "0.987",
-        "old_cash_usd": "0.987",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-12-22",
-        "fund": "TMF",
-        "new_cash_usd": "0.292",
-        "old_cash_usd": "0.292",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-12-13",
-        "fund": "TMF",
-        "new_cash_usd": "0.499",
-        "old_cash_usd": "0.499",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-03-21",
-        "fund": "TMF",
-        "new_cash_usd": "0.047",
-        "old_cash_usd": "0.047",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-12-18",
-        "fund": "TMF",
-        "new_cash_usd": "0.074",
-        "old_cash_usd": "0.074",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-03-19",
-        "fund": "TMF",
-        "new_cash_usd": "0.054",
-        "old_cash_usd": "0.054",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-06-18",
-        "fund": "TMF",
-        "new_cash_usd": "0.118",
-        "old_cash_usd": "0.118",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-09-17",
-        "fund": "TMF",
-        "new_cash_usd": "0.078",
-        "old_cash_usd": "0.078",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2017-06-20",
-        "fund": "TMF",
-        "new_cash_usd": "0.018",
-        "old_cash_usd": "0.018",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2017-12-19",
-        "fund": "TMF",
-        "new_cash_usd": "0.072",
-        "old_cash_usd": "0.072",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2018-03-20",
-        "fund": "TMF",
-        "new_cash_usd": "0.03",
-        "old_cash_usd": "0.03",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2018-06-19",
-        "fund": "TMF",
-        "new_cash_usd": "0.104",
-        "old_cash_usd": "0.104",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2018-09-25",
-        "fund": "TMF",
-        "new_cash_usd": "0.057",
-        "old_cash_usd": "0.057",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2018-12-27",
-        "fund": "TMF",
-        "new_cash_usd": "0.097",
-        "old_cash_usd": "0.097",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2019-03-19",
-        "fund": "TMF",
-        "new_cash_usd": "0.068",
-        "old_cash_usd": "0.068",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2019-06-25",
-        "fund": "TMF",
-        "new_cash_usd": "0.067",
-        "old_cash_usd": "0.067",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2019-09-24",
-        "fund": "TMF",
-        "new_cash_usd": "0.059",
-        "old_cash_usd": "0.059",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2019-12-23",
-        "fund": "TMF",
-        "new_cash_usd": "0.05",
-        "old_cash_usd": "0.05",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2020-03-24",
-        "fund": "TMF",
-        "new_cash_usd": "0.099",
-        "old_cash_usd": "0.099",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2020-12-10",
-        "fund": "TMF",
-        "new_cash_usd": "1.372",
-        "old_cash_usd": "1.372",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2021-03-23",
-        "fund": "TMF",
-        "new_cash_usd": "0.015",
-        "old_cash_usd": "0.015",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2021-06-22",
-        "fund": "TMF",
-        "new_cash_usd": "0.014",
-        "old_cash_usd": "0.014",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2021-09-21",
-        "fund": "TMF",
-        "new_cash_usd": "0.005",
-        "old_cash_usd": "0.005",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2021-12-21",
-        "fund": "TMF",
-        "new_cash_usd": "0.002",
-        "old_cash_usd": "0.002",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2022-03-22",
-        "fund": "TMF",
-        "new_cash_usd": "0.015",
-        "old_cash_usd": "0.015",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2022-06-22",
-        "fund": "TMF",
-        "new_cash_usd": "0.026",
-        "old_cash_usd": "0.026",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2022-09-20",
-        "fund": "TMF",
-        "new_cash_usd": "0.036",
-        "old_cash_usd": "0.036",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2022-12-20",
-        "fund": "TMF",
-        "new_cash_usd": "0.047",
-        "old_cash_usd": "0.047",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2023-03-21",
-        "fund": "TMF",
-        "new_cash_usd": "0.035",
-        "old_cash_usd": "0.035",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2023-06-21",
-        "fund": "TMF",
-        "new_cash_usd": "0.048",
-        "old_cash_usd": "0.048",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2023-09-19",
-        "fund": "TMF",
-        "new_cash_usd": "0.05",
-        "old_cash_usd": "0.05",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2023-12-21",
-        "fund": "TMF",
-        "new_cash_usd": "0.497",
-        "old_cash_usd": "0.497",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2024-03-19",
-        "fund": "TMF",
-        "new_cash_usd": "0.32",
-        "old_cash_usd": "0.32",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2024-06-25",
-        "fund": "TMF",
-        "new_cash_usd": "0.435",
-        "old_cash_usd": "0.435",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2024-09-24",
-        "fund": "TMF",
-        "new_cash_usd": "0.435",
-        "old_cash_usd": "0.435",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2024-12-23",
-        "fund": "TMF",
-        "new_cash_usd": "0.524",
-        "old_cash_usd": "0.524",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2025-03-25",
-        "fund": "TMF",
-        "new_cash_usd": "0.288",
-        "old_cash_usd": "0.288",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2025-06-24",
-        "fund": "TMF",
-        "new_cash_usd": "0.362",
-        "old_cash_usd": "0.362",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2025-09-23",
-        "fund": "TMF",
-        "new_cash_usd": "0.405",
-        "old_cash_usd": "0.405",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "new_cash_usd": "0.116132",
+        "old_cash_usd": "0.116132",
+        "source": "https://www.proshares.com/api/distributionsummary?fund=SSO&year=2025"
       },
       {
         "ex_date": "2026-12-29",
         "fund": "TMF",
         "new_cash_usd": "0.348",
         "old_cash_usd": "0.348",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-06-23",
-        "fund": "TYD",
-        "new_cash_usd": "0.154",
-        "old_cash_usd": "0.154",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-09-22",
-        "fund": "TYD",
-        "new_cash_usd": "0.28",
-        "old_cash_usd": "0.28",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-12-22",
-        "fund": "TYD",
-        "new_cash_usd": "0.284",
-        "old_cash_usd": "0.284",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-03-23",
-        "fund": "TYD",
-        "new_cash_usd": "0.162",
-        "old_cash_usd": "0.162",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-06-22",
-        "fund": "TYD",
-        "new_cash_usd": "0.116",
-        "old_cash_usd": "0.116",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-09-22",
-        "fund": "TYD",
-        "new_cash_usd": "0.138",
-        "old_cash_usd": "0.138",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-12-14",
-        "fund": "TYD",
-        "new_cash_usd": "2.377",
-        "old_cash_usd": "2.377",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-12-22",
-        "fund": "TYD",
-        "new_cash_usd": "0.189",
-        "old_cash_usd": "0.189",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-03-22",
-        "fund": "TYD",
-        "new_cash_usd": "1.123",
-        "old_cash_usd": "1.123",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-06-21",
-        "fund": "TYD",
-        "new_cash_usd": "0.56",
-        "old_cash_usd": "0.56",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-12-13",
-        "fund": "TYD",
-        "new_cash_usd": "1.685",
-        "old_cash_usd": "1.685",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-12-10",
-        "fund": "TYD",
-        "new_cash_usd": "0.727",
-        "old_cash_usd": "0.727",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-12-20",
-        "fund": "TYD",
-        "new_cash_usd": "2.842",
-        "old_cash_usd": "2.842",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2017-12-19",
-        "fund": "TYD",
-        "new_cash_usd": "0.004",
-        "old_cash_usd": "0.004",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2018-03-20",
-        "fund": "TYD",
-        "new_cash_usd": "0.094",
-        "old_cash_usd": "0.094",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2018-06-19",
-        "fund": "TYD",
-        "new_cash_usd": "0.098",
-        "old_cash_usd": "0.098",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2018-09-25",
-        "fund": "TYD",
-        "new_cash_usd": "0.121",
-        "old_cash_usd": "0.121",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2018-12-27",
-        "fund": "TYD",
-        "new_cash_usd": "0.169",
-        "old_cash_usd": "0.169",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2019-03-19",
-        "fund": "TYD",
-        "new_cash_usd": "0.115",
-        "old_cash_usd": "0.115",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2019-06-25",
-        "fund": "TYD",
-        "new_cash_usd": "0.156",
-        "old_cash_usd": "0.156",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2019-09-24",
-        "fund": "TYD",
-        "new_cash_usd": "0.094",
-        "old_cash_usd": "0.094",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2019-12-23",
-        "fund": "TYD",
-        "new_cash_usd": "0.104",
-        "old_cash_usd": "0.104",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2020-03-24",
-        "fund": "TYD",
-        "new_cash_usd": "0.074",
-        "old_cash_usd": "0.074",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2022-12-20",
-        "fund": "TYD",
-        "new_cash_usd": "0.164",
-        "old_cash_usd": "0.164",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2023-03-21",
-        "fund": "TYD",
-        "new_cash_usd": "0.079",
-        "old_cash_usd": "0.079",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2023-06-21",
-        "fund": "TYD",
-        "new_cash_usd": "0.219",
-        "old_cash_usd": "0.219",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2023-09-19",
-        "fund": "TYD",
-        "new_cash_usd": "0.169",
-        "old_cash_usd": "0.169",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2023-12-21",
-        "fund": "TYD",
-        "new_cash_usd": "0.293",
-        "old_cash_usd": "0.293",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2024-03-19",
-        "fund": "TYD",
-        "new_cash_usd": "0.027",
-        "old_cash_usd": "0.027",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2024-06-25",
-        "fund": "TYD",
-        "new_cash_usd": "0.253",
-        "old_cash_usd": "0.253",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2024-09-24",
-        "fund": "TYD",
-        "new_cash_usd": "0.213",
-        "old_cash_usd": "0.213",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2024-12-23",
-        "fund": "TYD",
-        "new_cash_usd": "0.235",
-        "old_cash_usd": "0.235",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2025-03-25",
-        "fund": "TYD",
-        "new_cash_usd": "0.119",
-        "old_cash_usd": "0.119",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2025-06-24",
-        "fund": "TYD",
-        "new_cash_usd": "0.189",
-        "old_cash_usd": "0.189",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2025-09-23",
-        "fund": "TYD",
-        "new_cash_usd": "0.2",
-        "old_cash_usd": "0.2",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TMF?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       {
         "ex_date": "2026-12-29",
         "fund": "TYD",
         "new_cash_usd": "0.194",
         "old_cash_usd": "0.194",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TYD?period1=1763596800&period2=1798934400&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
       },
       {
-        "ex_date": "2010-03-24",
+        "ex_date": "2025-12-24",
         "fund": "UBT",
-        "new_cash_usd": "0.055",
-        "old_cash_usd": "0.055",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UBT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
+        "new_cash_usd": "0.349322",
+        "old_cash_usd": "0.349322",
+        "source": "https://www.proshares.com/api/distributionsummary?fund=UBT&year=2025"
       },
       {
-        "ex_date": "2010-09-21",
-        "fund": "UBT",
-        "new_cash_usd": "0.031",
-        "old_cash_usd": "0.031",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UBT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-12-23",
-        "fund": "UBT",
-        "new_cash_usd": "0.461",
-        "old_cash_usd": "0.461",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UBT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-03-23",
-        "fund": "UBT",
-        "new_cash_usd": "0.172",
-        "old_cash_usd": "0.172",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UBT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-06-22",
-        "fund": "UBT",
-        "new_cash_usd": "0.456",
-        "old_cash_usd": "0.456",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UBT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-09-21",
-        "fund": "UBT",
-        "new_cash_usd": "0.065",
-        "old_cash_usd": "0.065",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UBT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-03-21",
-        "fund": "UBT",
-        "new_cash_usd": "0.093",
-        "old_cash_usd": "0.093",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UBT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-09-24",
+        "ex_date": "2025-12-24",
         "fund": "UPRO",
-        "new_cash_usd": "0.063",
-        "old_cash_usd": "0.063",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UPRO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-12-23",
-        "fund": "UPRO",
-        "new_cash_usd": "0.097992",
-        "old_cash_usd": "0.097992",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UPRO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-03-24",
-        "fund": "UPRO",
-        "new_cash_usd": "0.064008",
-        "old_cash_usd": "0.064008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UPRO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-06-22",
-        "fund": "UPRO",
-        "new_cash_usd": "0.175032",
-        "old_cash_usd": "0.175032",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UPRO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-09-21",
-        "fund": "UPRO",
-        "new_cash_usd": "0.132984",
-        "old_cash_usd": "0.132984",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UPRO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-09-21",
-        "fund": "UPRO",
-        "new_cash_usd": "0.034008",
-        "old_cash_usd": "0.034008",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UPRO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-06-20",
-        "fund": "UPRO",
-        "new_cash_usd": "0.025992",
-        "old_cash_usd": "0.025992",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UPRO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-12-26",
-        "fund": "UPRO",
-        "new_cash_usd": "0.016992",
-        "old_cash_usd": "0.016992",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UPRO?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-03-23",
-        "fund": "UST",
-        "new_cash_usd": "0.005",
-        "old_cash_usd": "0.005",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UST?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-09-21",
-        "fund": "UST",
-        "new_cash_usd": "0.015",
-        "old_cash_usd": "0.015",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UST?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-06-20",
-        "fund": "UST",
-        "new_cash_usd": "0.01",
-        "old_cash_usd": "0.01",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/UST?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2008-12-24",
-        "fund": "VT",
-        "new_cash_usd": "0.203",
-        "old_cash_usd": "0.203",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2009-12-24",
-        "fund": "VT",
-        "new_cash_usd": "0.662",
-        "old_cash_usd": "0.662",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2010-12-22",
-        "fund": "VT",
-        "new_cash_usd": "0.918",
-        "old_cash_usd": "0.918",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2011-12-21",
-        "fund": "VT",
-        "new_cash_usd": "1.018",
-        "old_cash_usd": "1.018",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-09-24",
-        "fund": "VT",
-        "new_cash_usd": "0.584",
-        "old_cash_usd": "0.584",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2012-12-20",
-        "fund": "VT",
-        "new_cash_usd": "0.555",
-        "old_cash_usd": "0.555",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-03-22",
-        "fund": "VT",
-        "new_cash_usd": "0.164",
-        "old_cash_usd": "0.164",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-06-24",
-        "fund": "VT",
-        "new_cash_usd": "0.439",
-        "old_cash_usd": "0.439",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-09-23",
-        "fund": "VT",
-        "new_cash_usd": "0.245",
-        "old_cash_usd": "0.245",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2013-12-20",
-        "fund": "VT",
-        "new_cash_usd": "0.374",
-        "old_cash_usd": "0.374",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-03-25",
-        "fund": "VT",
-        "new_cash_usd": "0.334",
-        "old_cash_usd": "0.334",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-06-24",
-        "fund": "VT",
-        "new_cash_usd": "0.463",
-        "old_cash_usd": "0.463",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-09-24",
-        "fund": "VT",
-        "new_cash_usd": "0.289",
-        "old_cash_usd": "0.289",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2014-12-22",
-        "fund": "VT",
-        "new_cash_usd": "0.378",
-        "old_cash_usd": "0.378",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-03-25",
-        "fund": "VT",
-        "new_cash_usd": "0.314",
-        "old_cash_usd": "0.314",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-06-26",
-        "fund": "VT",
-        "new_cash_usd": "0.453",
-        "old_cash_usd": "0.453",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-09-25",
-        "fund": "VT",
-        "new_cash_usd": "0.279",
-        "old_cash_usd": "0.279",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2015-12-21",
-        "fund": "VT",
-        "new_cash_usd": "0.368",
-        "old_cash_usd": "0.368",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-03-15",
-        "fund": "VT",
-        "new_cash_usd": "0.222",
-        "old_cash_usd": "0.222",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-06-14",
-        "fund": "VT",
-        "new_cash_usd": "0.466",
-        "old_cash_usd": "0.466",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-09-13",
-        "fund": "VT",
-        "new_cash_usd": "0.311",
-        "old_cash_usd": "0.311",
-        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=0&period2=1798848000&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true"
-      },
-      {
-        "ex_date": "2016-12-20",
-        "fund": "VT",
-        "new_cash_usd": "0.457",
-        "old_cash_usd": "0.457",
-        "source": "https://advisors.vanguard.com/investments/products/api/funds/3141/pricing/distributions?hasDistributionYield=true"
+        "new_cash_usd": "0.340167",
+        "old_cash_usd": "0.340167",
+        "source": "https://www.proshares.com/api/distributionsummary?fund=UPRO&year=2025"
       }
     ]
   },
@@ -7822,16 +4913,17 @@
     "2023": "0.4631379278994452669217428412472860334023",
     "2024": "0.4631379278994452669217428412472860334023",
     "2025": "0.4631379278994452669217428412472860334023",
-    "2026": "0.4631379278994452669217428412472860334023"
+    "2026": "0.4631379278994452669217428412472860334023",
+    "2027": "0.4631379278994452669217428412472860334023"
   },
   "weight_source": {
     "accepted": true,
     "cache_key": "jst_macrohistory_r6.xlsx",
     "first_year": 1870,
     "http_status": 200,
-    "last_year": 2026,
+    "last_year": 2027,
     "path": "sources/raw/distributions/objects/c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d",
-    "retrieved_at_utc": "2027-01-01T21:21:56.568379+00:00",
+    "retrieved_at_utc": "2027-01-02T19:29:22.191843+00:00",
     "rights": "JST data and derived weights retain the source non-commercial restrictions.",
     "sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d",
     "url": "https://sfff5b3ac9317c4be.jimcontent.com/download/version/1720600177/module/9834512569/name/JSTdatasetR6.xlsx"

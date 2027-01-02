@@ -5784,11 +5784,11 @@ LTT2X,2024-12-23,UBT,0.012009795354,2.256509769554,2024-12-31,,observed,observed
 LTT2X,2025-03-26,UBT,0.015434099898,2.943685097655,2025-04-01,,observed,observed,observed_issuer_vendor_conflict,
 LTT2X,2025-06-25,UBT,0.011726465788,2.101841333187,2025-07-01,,observed,observed,observed_issuer,
 LTT2X,2025-09-24,UBT,0.011073957594,2.057693938052,2025-09-30,,observed,observed,observed_issuer,
-LTT2X,2025-12-24,UBT,0.020657717513,3.706577133753,2025-12-31,,observed,observed,observed_issuer_vendor_conflict,
-LTT2X,2026-03-25,UBT,0.004555191509,0.774078064492,2026-03-31,,observed,observed,observed_issuer,
-LTT2X,2026-06-24,UBT,0.007217653876,1.241059820542,2026-06-30,,observed,observed,observed_issuer,
-LTT2X,2026-09-23,UBT,0.007669464894,1.190054260252,2026-09-29,,observed,observed,observed_issuer,
-LTT2X,2026-12-23,UBT,0.009832795431,1.472123497043,2026-12-30,,observed,observed,observed_issuer,
+LTT2X,2025-12-24,UBT,0.02065771751,3.706577133215,2025-12-31,,observed,observed,observed_issuer_vendor_conflict,
+LTT2X,2026-03-25,UBT,0.004555191509,0.774078064494,2026-03-31,,observed,observed,observed_issuer,
+LTT2X,2026-06-24,UBT,0.007217653876,1.241059820545,2026-06-30,,observed,observed,observed_issuer,
+LTT2X,2026-09-23,UBT,0.007669464894,1.190054260255,2026-09-29,,observed,observed,observed_issuer,
+LTT2X,2026-12-23,UBT,0.009832795431,1.472123497048,2026-12-30,,observed,observed,observed_issuer,
 LTT3X,1970-03-20,TMF,0.00827744502,0.89520338969,,1970-03-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 LTT3X,1970-06-22,TMF,0.011108688816,0.944162363988,,1970-06-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
 LTT3X,1970-09-22,TMF,0.010087503683,1.05740679414,,1970-09-30,modeled_current_fund_payment_lag,modeled,modeled_current_fund_income_state_extrapolated,usd_cash_v1:c85300c888bc
